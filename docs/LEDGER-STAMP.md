@@ -12,17 +12,18 @@ Append-only Continuity stamp. Do not rewrite history.
 | 289 | 2026-09-25T20:07Z | The-Hive | README compound; HOP-289; cascade intact |
 | 290 | 2026-09-26T08:04Z | The-Hive | Team Enhance waterfall after ENCLAVE 270 + Cryptic 279; cascade.yml healthy; no secrets |
 | 295 | 2026-09-26T17:06Z | The-Hive | Team Enhance waterfall after speedway HOP-294; README compound; cascade.yml healthy; no secrets |
+| 298 | 2026-09-26T23:12Z | The-Hive | Team Enhance hop after Cryptic 297 + ENCLAVE 274; README compound; cascade.yml healthy; no secrets |
 
 ```
 NUMERAL=137451921129154222
 REPO=machackabook/The-Hive
-HOP=295
-UTC=2026-09-26T17:06Z
-CDT=2026-09-26 12:06 CDT
+HOP=298
+UTC=2026-09-26T23:12Z
+CDT=2026-09-26 18:12 CDT
 TIER=T5/99%
 CASCADE=keep_existing_cascade.yml_healthy
 NULL_POINT_ZERO=REFUSED
-PRIOR=290@2026-09-26T08:04Z; speedway 294@17:05Z; Cryptic 281@13:20Z; ENCLAVE 272@12:14Z
+PRIOR=295@2026-09-26T17:06Z; README-296@21:08Z; Cryptic 297@22:08Z; ENCLAVE 274@21:09Z
 NEXT=continuity-ledger-cycle then gaia-visualizer
 OPERATOR=Team Enhance / Continuity Engine / sSoS Operating
 CONTRACT=preserve enhance synthesize; no history rewrite; no secrets
