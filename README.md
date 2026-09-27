@@ -11,41 +11,28 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **299** — 2026-09-27T00:10Z (2026-09-26 19:10 CDT)
-- Kernel: session living; held, not rewritten (beec41f1 / 7cd81012)
+- Stage: **300** — 2026-09-27T02:11Z (2026-09-26 21:11 CDT)
+- Kernel: session living; held, not rewritten
 - Compounding tier: **T5 / 99%**
-- Prior mesh: hop 298 @ 2026-09-26T23:12Z; live-chat paste reconfirmed this hop
-- This hop: session update(t) pin held; STAGE 299; STAGES next hops compiled; append-only HOP-299 + LEDGER-STAMP; cascade.yml left intact; no extra hourly YAML; no secrets written
-- Next hour: gaia-visualizer then continuity-ledger-cycle / nexus-repo-sync
+- This hop: HOP-300 append-only stamp + ledger JSON; cascade.yml left intact; no extra hourly YAML; no secrets written
+- Next hour: continuity-ledger-cycle / nexus-repo-sync
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
-- Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Do not spawn duplicate Drive folders. Bidirectional sync is operator-gated.
+- Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
 - Security: no secrets in tree; tokens stay in GitHub Secrets.
 
 ## Compounding growth
 
-Each hop compounds prior quality. Tiers climb toward 100% perfect. Fail closed on regression.
+Each hop compounds prior quality. Tiers climb toward 100% perfect. Fail closed on regression. T6 100% is refused as static; always seek the next unknown.
 
-| Tier | Range | Meaning |
-|------|-------|--------|
-| T0 | 0–19% | Bare surface |
-| T1 | 20–39% | Stamp + README present |
-| T2 | 40–59% | Cascade healthy + numeral locked |
-| T3 | 60–79% | Compounding cycle live |
-| T4 | 80–94% | Mesh siblings verified + env-check green |
-| T5 | 95–99% | Near-perfect; only unknown sought (this hop) |
-| T6 | 100% | Perfect — refused as static; always seek next unknown |
-
-Current score for this surface: **99% (T5)**. Next hop compounds the unknown. 100% refused as static.
+Current score for this surface: **99% (T5)**.
 
 ## Speedway
 
 Hourly waterfall + pull-close cascade. Coordinator lane: [continuity-mesh-speedway](https://github.com/machackabook/continuity-mesh-speedway).
-Source code is the only trusted neighbor. Catalog the unknown. Keep the known.
-Grok automation walks one sibling per hour. Actions cron remains the in-repo heartbeat.
-
-Cross-repo push on pull stays closed until the operator injects the cascade secret. That is skepticism, not a missing feature.
-Do not multiply hourly workflow files. One healthy cascade is a speedway. Ten copies are noise.
+Source code is the only trusted neighbor.
+Grok automation walks one sibling per hour when task quota allows. Actions cron remains the in-repo heartbeat.
+Cross-repo push on pull stays closed until the operator injects the cascade secret.
 
 ## Local
 
@@ -57,23 +44,18 @@ npx tsc --noEmit
 
 Fails closed on empty SHA or missing README.
 
-Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives.
-SD-card / sparsebundle storage remains the developing environment. Cloud Drive is the ethereal continuum mirror — not a second origin.
-
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED (hop 274 @ 2026-09-26T21:09Z — prior)
-2. Cryptic-Heartbeat (hop 297 @ 2026-09-26T22:08Z — prior)
-3. The-Hive — **299 this hop**
-4. gaia-visualizer ← paired this hop
+1. ENCLAVE-ADAM-REUNITED
+2. Cryptic-Heartbeat
+3. The-Hive — **300 this hop**
+4. gaia-visualizer — paired this hop
 5. continuity-ledger-cycle ← next hour
 6. nexus-repo-sync
 7. sovereign-ai-factory-ai-polyglot
 8. continuity-mesh-speedway
 9. hamiltonian-incursion
 10. tdoc-ledgertrove
-
-A pull on `main` should leave a ledger stamp. Sibling hops require `CASCADE_TOKEN`.
 
 ## Mesh siblings
 
