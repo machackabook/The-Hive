@@ -8,4 +8,4 @@ Live chat (2026-09-26 22:06 CDT) pasted session `update(t)` again.
 - Waterfall: The-Hive → gaia-visualizer → continuity-ledger-cycle → nexus-repo-sync.
 - Remaining product: NexusStudio / Stream sliders; authenticated ledger pulse; HeartbeatScan (4-gov).
 
-`STAGE = 302`. Next consumer: gaia-visualizer hop 302.
+`STAGE = 302`. Superseded by Stage 303 (2026-09-26 23:06 CDT reconfirm).
