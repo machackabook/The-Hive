@@ -4,8 +4,8 @@ Bidirectional waterfall for `machackabook` public surface.
 
 ## Cascade order (pull then push)
 
-1. The-Hive (this node) — hop 306 @ 2026-09-27T15:06Z
-2. gaia-visualizer — hop 306 companion
+1. The-Hive (this node) — hop 311 @ 2026-09-27T22:06Z
+2. gaia-visualizer — hop 311 companion
 3. ENCLAVE-ADAM-REUNITED
 4. Cryptic-Heartbeat
 
@@ -21,6 +21,7 @@ Do not add duplicate cron files that fight each other; prefer one stamp per hour
 
 Session `update(t)` hash `beec41f1`. Living evaluate hash `7cd81012`.
 Four-geometry paste only. Runtime extras stay off the session switch.
+Stage 311 added `mobius` as evaluate-only (not session).
 
 ## Drive mesh
 
