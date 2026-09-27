@@ -1,4 +1,4 @@
-/** Pinned session paste (beec41f1) and living runtime source (7cd81012). Stage 306. Reconfirmed 2026-09-27 10:06 CDT. */
+/** Pinned session paste (beec41f1) and living runtime source (7cd81012). Stage 307. Reconfirmed 2026-09-27 11:06 CDT. */
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
@@ -52,11 +52,13 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
 export const CHAT_KERNEL_SOURCE = `update(t) {
     const pull = Number.isFinite(state.gravityPull) ? state.gravityPull : 1;
     const weave = Number.isFinite(state.toroidalWeave) ? state.toroidalWeave : 1;
+    const blend = Number.isFinite(state.blend) ? state.blend : 0.5;
 
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
         if (this.material.uniforms.uGravity) this.material.uniforms.uGravity.value = pull;
         if (this.material.uniforms.uWeave) this.material.uniforms.uWeave.value = weave;
+        if (this.material.uniforms.uBlend) this.material.uniforms.uBlend.value = blend;
     }
 
     this.theta += (0.01 + this.idx * 0.002) * pull;
