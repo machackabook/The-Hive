@@ -1,20 +1,20 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 310: live chat (2026-09-27 16:06 CDT) reconfirmed session paste hash beec41f1.
+ * Stage 311: live chat (2026-09-27 17:06 CDT) reconfirmed session paste hash beec41f1.
  * Living CHAT_KERNEL_SOURCE remains Stage 45 promotions (phi weave, uniform guards, reused lerp).
- * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil.
+ * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * matchSessionPaste scans the pasted source for extra case labels instead of hardcoding false.
- * Klein / hopf / figure8 / trefoil still not in the session switch (paste has no those cases).
+ * Klein / hopf / figure8 / trefoil / mobius still not in the session switch (paste has no those cases).
  */
 export const CHAT_KERNEL_LERP = 0.05;
 export const CHAT_KERNEL_THETA_BASE = 0.01;
 export const CHAT_KERNEL_THETA_IDX = 0.002;
 export const CHAT_KERNEL_PHI_WEAVE = 0.007;
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
-export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil'] as const;
+export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 310;
+export const STAGE = 311;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -48,6 +48,7 @@ export function matchSessionPaste(source: string) {
     hopfInSession: caseInSource(source, 'hopf'),
     figure8InSession: caseInSource(source, 'figure8'),
     trefoilInSession: caseInSource(source, 'trefoil'),
+    mobiusInSession: caseInSource(source, 'mobius'),
   };
 }
 
@@ -59,7 +60,7 @@ export function shouldSkipCpuInstanceMatrix(count: number) {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
 }
 
-/** Gravity-scaled lerp used by CPU nodes and GPU follow-up (stage 310). */
+/** Gravity-scaled lerp used by CPU nodes and GPU follow-up (stage 311). */
 export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
   const p = Number.isFinite(pull) ? pull : 1;
   const b = Number.isFinite(baseLerp) ? baseLerp : CHAT_KERNEL_LERP;
@@ -180,6 +181,15 @@ export function evaluateChatKernelInto(
       y = minor * 0.55 * Math.sin(3 * u) + Math.sin(t * 0.3 + idx) * 0.4;
       break;
     }
+    case 'mobius': {
+      const u = theta;
+      const v = (Math.sin(phi) * 0.5) * minor * 0.35;
+      const R = major * 0.45;
+      x = (R + v * Math.cos(u / 2)) * Math.cos(u);
+      z = (R + v * Math.cos(u / 2)) * Math.sin(u);
+      y = v * Math.sin(u / 2) + Math.sin(t * 0.25 + idx) * 0.35;
+      break;
+    }
     case 'torus':
     default: {
       x = (major + minor * Math.cos(phi)) * Math.cos(theta);
@@ -229,11 +239,12 @@ export function confirmSessionKernel() {
     hopfInSession: false,
     figure8InSession: false,
     trefoilInSession: false,
+    mobiusInSession: false,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
-    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil'],
+    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'],
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-27 16:06 CDT reconfirmed beec41f1. Klein/hopf/figure8/trefoil stay runtime-only. Stage 310 compiled next hops; GPU/TF auto-enable at count>1024; skip CPU instance matrices at 4096-16384; chatKernelLerpAlpha shared; CPU evaluate zeros non-finite coords; Quine panel weave hook live.',
+    note: 'Session paste 2026-09-27 17:06 CDT reconfirmed beec41f1. Klein/hopf/figure8/trefoil/mobius stay runtime-only. Stage 311 compiled next hops; GPU/TF auto-enable at count>1024; skip CPU instance matrices at 4096-16384; chatKernelLerpAlpha shared; CPU evaluate zeros non-finite coords.',
   };
 }
