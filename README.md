@@ -11,12 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **304** — 2026-09-27T10:07Z (2026-09-27 05:07 CDT)
-- Kernel: session living; held, not rewritten
+- Stage: **307** — 2026-09-27T16:07Z (2026-09-27 11:07 CDT)
+- Kernel: session living; held, not rewritten (`beec41f1` / `7cd81012`)
 - Compounding tier: **T5 / 99%**
-- This hop: HOP-304 append-only stamp + LEDGER-STAMP; cascade.yml left intact; no extra hourly YAML; no secrets written
-- Prior: ledger HOP-303 @ 04:06Z; README stage 301 @ 03:11Z; Cryptic 300 @ 08:07Z; ENCLAVE 277 @ 07:09Z
-- Next hour: continuity-ledger-cycle then gaia-visualizer / nexus-repo-sync
+- This hop: live chat `update(t)` reconfirmed; living source writes optional `uBlend`; cascade.yml left intact; no extra hourly YAML; no secrets written
+- Next hour: HeartbeatScan on HTTP+WS (issue #4), authenticated ledger_pulse, then continuity-ledger-cycle / nexus-repo-sync
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
@@ -49,7 +48,7 @@ Fails closed on empty SHA or missing README.
 
 1. ENCLAVE-ADAM-REUNITED
 2. Cryptic-Heartbeat
-3. The-Hive — **304 this hop**
+3. The-Hive — **307 this hop**
 4. continuity-ledger-cycle ← next hour
 5. gaia-visualizer
 6. nexus-repo-sync
