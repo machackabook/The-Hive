@@ -1,4 +1,4 @@
-/** Pinned session paste (beec41f1) and living runtime source (7cd81012). Stage 305. Reconfirmed 2026-09-27 09:08 CDT. */
+/** Pinned session paste (beec41f1) and living runtime source (7cd81012). Stage 306. Reconfirmed 2026-09-27 10:06 CDT. */
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
