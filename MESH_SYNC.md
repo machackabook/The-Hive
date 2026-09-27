@@ -4,8 +4,8 @@ Bidirectional waterfall for `machackabook` public surface.
 
 ## Cascade order (pull then push)
 
-1. The-Hive (this node) — hop 296 @ 2026-09-26T21:08Z
-2. gaia-visualizer — hop 296 companion
+1. The-Hive (this node) — hop 306 @ 2026-09-27T15:06Z
+2. gaia-visualizer — hop 306 companion
 3. ENCLAVE-ADAM-REUNITED
 4. Cryptic-Heartbeat
 
