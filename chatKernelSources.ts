@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 319. Enhanced 2026-09-28 12:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 319;
+/** Pinned session paste. Stage 321. Enhanced 2026-09-28 13:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 321;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
@@ -51,7 +51,7 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);
 }`;
 
-/** Stage 319 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp. */
+/** Stage 321 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
