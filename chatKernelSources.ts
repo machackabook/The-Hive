@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 318. Enhanced 2026-09-28 10:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 318;
+/** Pinned session paste. Stage 319. Enhanced 2026-09-28 12:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 319;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
@@ -51,10 +51,12 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);
 }`;
 
-/** Stage 318 enhanced session: same four cases + reused target + 315 weave/guards. */
+/** Stage 319 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
-    this.material.uniforms.uTime.value = t;
-    this.material.uniforms.uGravity.value = state.gravityPull;
+    if (this.material && this.material.uniforms) {
+        if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
+        if (this.material.uniforms.uGravity) this.material.uniforms.uGravity.value = state.gravityPull;
+    }
 
     this.theta += (0.01 + this.idx * 0.002) * state.gravityPull;
     this.phi += 0.007 * state.toroidalWeave;
@@ -99,7 +101,8 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (!Number.isFinite(y)) y = 0;
     if (!Number.isFinite(z)) z = 0;
 
+    const pull = Math.min(1.85, Math.max(0.15, Number(state.gravityPull) || 1));
     if (!this._kernelTarget) this._kernelTarget = new THREE.Vector3();
     this._kernelTarget.set(x, y, z);
-    this.mesh.position.lerp(this._kernelTarget, 0.05);
+    this.mesh.position.lerp(this._kernelTarget, 0.05 * pull);
 }`;
