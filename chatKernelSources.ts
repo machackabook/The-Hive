@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 322. Enhanced 2026-09-28 14:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 322;
+/** Pinned session paste. Stage 323. Enhanced 2026-09-28 15:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 323;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
@@ -51,13 +51,14 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);
 }`;
 
-/** Stage 322 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms. */
+/** Stage 323 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
         if (this.material.uniforms.uGravity) this.material.uniforms.uGravity.value = state.gravityPull;
         if (this.material.uniforms.uWeave) this.material.uniforms.uWeave.value = state.toroidalWeave;
         if (this.material.uniforms.uBlend) this.material.uniforms.uBlend.value = state.blend || 0.5;
+        if (this.material.uniforms.uPhi) this.material.uniforms.uPhi.value = this.phi;
     }
 
     this.theta += (0.01 + this.idx * 0.002) * state.gravityPull;
