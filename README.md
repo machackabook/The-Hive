@@ -11,10 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **309** — 2026-09-28T18:11Z (2026-09-28 13:11 CDT)
+- Stage: **322** — 2026-09-28T20:11Z (2026-09-28 15:11 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README status compound after tdoc-ledgertrove ledger stamp; cascade.yml left intact; no extra hourly YAML; no secrets written
-- Next hour: gaia-visualizer
+- This hop: README + STAGE-322 after Cryptic-Heartbeat hop 306. Cataloged attached HUD artifacts as UI surfaces only. cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive stamp: stage 309 @ 2026-09-28T18:11Z
+- Next hour: gaia-visualizer then continuity-ledger-cycle then nexus-repo-sync
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
@@ -43,18 +44,34 @@ npx tsc --noEmit
 
 Fails closed on empty SHA or missing README.
 
+Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives.
+
 ## Waterfall (one repo per hour)
 
 1. ENCLAVE-ADAM-REUNITED
-2. Cryptic-Heartbeat
-3. The-Hive — **309 this hop (status only)**
+2. Cryptic-Heartbeat — hop 306 @ 20:07Z
+3. The-Hive — **322 this hop**
 4. continuity-ledger-cycle
-5. tdoc-ledgertrove — stamped 18:11Z
+5. tdoc-ledgertrove
 6. gaia-visualizer ← next hour
 7. nexus-repo-sync
 8. sovereign-ai-factory-ai-polyglot
 9. continuity-mesh-speedway
 10. hamiltonian-incursion
+
+## Attached HUD catalog (session 2026-09-28)
+
+Session attachments were cataloged, not executed:
+
+- NEXUS EMERGENCY SPHERE.html — 3D HUD + simulated ADB pane
+- GENESIS v6.5 Sovereign Overlord.html — mesh HUD + remedy ledger UI
+- Unified Space-Time Mathematical Engine.html — WebGL field visualizer
+- GaiaSSoul Architectural Explorer.html — identifier / stego / Hamiltonian clock UI
+- notebook verification export dashboard — bibliotheque pipeline preview
+- DeepMind Integration plan — OpenSpiel / MediaPipe research notes (public links only)
+- GeminiNexus Zenith Operational Hub — React terminal panes (source)
+
+ADB / wireless-debug controls inside those HUDs are **UI simulations**. They do not pair, connect, or root any device from this repository. Operator-run device tooling stays on-device and is never committed.
 
 ## Mesh siblings
 
