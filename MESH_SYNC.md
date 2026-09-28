@@ -4,10 +4,10 @@ Bidirectional waterfall for `machackabook` public surface.
 
 ## Cascade order (pull then push)
 
-1. The-Hive (this node) — hop 311 @ 2026-09-27T22:06Z
-2. gaia-visualizer — hop 311 companion
-3. ENCLAVE-ADAM-REUNITED
-4. Cryptic-Heartbeat
+1. The-Hive (this node) — hop 317 @ 2026-09-28T04:06Z
+2. gaia-visualizer — hop 317 companion
+3. Cryptic-Heartbeat
+4. continuity-mesh-speedway
 
 A pull on any node should trigger a no-secret stamp push on the next node.
 Hourly GitHub Actions already exist under `.github/workflows/`.
@@ -21,7 +21,7 @@ Do not add duplicate cron files that fight each other; prefer one stamp per hour
 
 Session `update(t)` hash `beec41f1`. Living evaluate hash `7cd81012`.
 Four-geometry paste only. Runtime extras stay off the session switch.
-Stage 311 added `mobius` as evaluate-only (not session).
+Stage 317 reuses `_kernelTarget` on the enhanced session pin.
 
 ## Drive mesh
 
