@@ -1,11 +1,10 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 317: live chat (2026-09-27 23:06 CDT) reconfirmed session paste hash beec41f1.
- * Living CHAT_KERNEL_SOURCE remains Stage 45 promotions (phi weave, uniform guards, reused lerp).
+ * Stage 324: live chat (2026-09-28 16:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
- * matchSessionPaste scans the pasted source for extra case labels instead of hardcoding false.
- * Klein / hopf / figure8 / trefoil / mobius still not in the session switch (paste has no those cases).
+ * Klein / hopf / figure8 / trefoil / mobius still not in the session switch.
  */
 export const CHAT_KERNEL_LERP = 0.05;
 export const CHAT_KERNEL_THETA_BASE = 0.01;
@@ -15,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 317;
+export const STAGE = 324;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -61,7 +60,6 @@ export function shouldSkipCpuInstanceMatrix(count: number) {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
 }
 
-/** Gravity-scaled lerp used by CPU nodes and GPU follow-up (stage 317). */
 export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
   const p = Number.isFinite(pull) ? pull : 1;
   const b = Number.isFinite(baseLerp) ? baseLerp : CHAT_KERNEL_LERP;
@@ -212,6 +210,50 @@ export function evaluateChatKernelInto(
   return out;
 }
 
+export function applyChatKernelUniforms(
+  material: { uniforms?: Record<string, { value: unknown }> } | null | undefined,
+  input: { t?: number; gravityPull?: number; toroidalWeave?: number; blend?: number; phi?: number } = {},
+): void {
+  const uniforms = material && material.uniforms;
+  if (!uniforms) return;
+  if (uniforms.uTime) uniforms.uTime.value = input.t ?? 0;
+  if (uniforms.uGravity) uniforms.uGravity.value = input.gravityPull ?? 1;
+  if (uniforms.uWeave) uniforms.uWeave.value = input.toroidalWeave ?? 1;
+  if (uniforms.uBlend) uniforms.uBlend.value = input.blend ?? 0.5;
+  if (uniforms.uPhi && Number.isFinite(input.phi as number)) uniforms.uPhi.value = input.phi;
+}
+
+export function advanceAndEvaluateChatKernel(input: {
+  theta?: number;
+  phi?: number;
+  t?: number;
+  idx?: number;
+  gravityPull?: number;
+  toroidalWeave?: number;
+  geometry?: string;
+}) {
+  const gravityPull = input.gravityPull ?? 1;
+  const toroidalWeave = input.toroidalWeave ?? 1;
+  const idx = input.idx ?? 0;
+  const t = input.t ?? 0;
+  const angles = advanceChatKernelAngles({
+    theta: input.theta ?? 0,
+    phi: input.phi ?? 0,
+    idx,
+    gravityPull,
+    toroidalWeave,
+  });
+  const pos = evaluateChatKernel({
+    theta: angles.theta,
+    phi: angles.phi,
+    t,
+    idx,
+    toroidalWeave,
+    geometry: input.geometry ?? 'torus',
+  });
+  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull) };
+}
+
 export function sampleFidelityOnHashMismatch(inboundHash?: string | null) {
   const expected = CHAT_KERNEL_SOURCE_HASH;
   const inbound = inboundHash == null ? '' : String(inboundHash);
@@ -246,6 +288,6 @@ export function confirmSessionKernel() {
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-27 23:06 CDT reconfirmed beec41f1. Enhanced pin reuses _kernelTarget. Klein/hopf/figure8/trefoil/mobius stay runtime-only. GPU/TF auto-enable at count>1024; skip CPU instance matrices at 4096-16384; chatKernelLerpAlpha shared; CPU evaluate zeros non-finite coords.',
+    note: 'Session paste 2026-09-28 16:06 CDT reconfirmed beec41f1. Stage 324. Enhanced pin reuses _kernelTarget. Extras stay runtime-only.',
   };
 }
