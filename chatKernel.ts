@@ -1,7 +1,8 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 313: live chat (2026-09-27 19:07 CDT) reconfirmed session paste hash beec41f1.
+ * Stage 317: live chat (2026-09-27 23:06 CDT) reconfirmed session paste hash beec41f1.
  * Living CHAT_KERNEL_SOURCE remains Stage 45 promotions (phi weave, uniform guards, reused lerp).
+ * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * matchSessionPaste scans the pasted source for extra case labels instead of hardcoding false.
  * Klein / hopf / figure8 / trefoil / mobius still not in the session switch (paste has no those cases).
@@ -14,7 +15,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 313;
+export const STAGE = 317;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -60,7 +61,7 @@ export function shouldSkipCpuInstanceMatrix(count: number) {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
 }
 
-/** Gravity-scaled lerp used by CPU nodes and GPU follow-up (stage 313). */
+/** Gravity-scaled lerp used by CPU nodes and GPU follow-up (stage 317). */
 export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
   const p = Number.isFinite(pull) ? pull : 1;
   const b = Number.isFinite(baseLerp) ? baseLerp : CHAT_KERNEL_LERP;
@@ -245,6 +246,6 @@ export function confirmSessionKernel() {
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-27 19:07 CDT reconfirmed beec41f1. Klein/hopf/figure8/trefoil/mobius stay runtime-only. Stage 313 compiled next hops; GPU/TF auto-enable at count>1024; skip CPU instance matrices at 4096-16384; chatKernelLerpAlpha shared; CPU evaluate zeros non-finite coords.',
+    note: 'Session paste 2026-09-27 23:06 CDT reconfirmed beec41f1. Enhanced pin reuses _kernelTarget. Klein/hopf/figure8/trefoil/mobius stay runtime-only. GPU/TF auto-enable at count>1024; skip CPU instance matrices at 4096-16384; chatKernelLerpAlpha shared; CPU evaluate zeros non-finite coords.',
   };
 }
