@@ -1,6 +1,6 @@
 # The-Hive × gaia-visualizer stages
 
-Stage **321** — live chat (2026-09-28 13:06 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Enhanced session pin reuses `_kernelTarget` (no per-frame `new THREE.Vector3`). Stage 315 weave/guards remain on the enhanced pin only. Do not fold extras into the four-case chat switch. GPU/TF auto-enable at `?nodes=` > 1024. `NODE_CAP` 16384 + instanceOffset bind live. Pair-wise `blend` (`blendFrom`/`blendTo`) is runtime-only.
+Stage **324** — live chat (2026-09-28 16:06 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Enhanced session pin reuses `_kernelTarget` (no per-frame `new THREE.Vector3`). Stage 315 weave/guards remain on the enhanced pin only. Do not fold extras into the four-case chat switch. GPU/TF auto-enable at `?nodes=` > 1024. `NODE_CAP` 16384 + instanceOffset bind live. Pair-wise `blend` (`blendFrom`/`blendTo`) is runtime-only. Living helper `advanceAndEvaluateChatKernel` is the combined CPU step.
 
 Chat kernel pins:
 - `CHAT_KERNEL_SESSION_SOURCE` — verbatim in-session paste (allocates `new THREE.Vector3` by contract; hash `beec41f1`).
@@ -8,7 +8,7 @@ Chat kernel pins:
 - Raw chat paste hash `beec41f1` (this message).
 
 ## Compiled next stages
-1. **321 done** — helpers exported on visualizer; Hive STAGE + blend case aligned.
+1. **324 done** — combined living step + Hive STAGE aligned to visualizer.
 2. GPU shader parity for klein / hopf / figure8 / trefoil / mobius.
 3. HeartbeatScan (4-gov).
 4. Authenticated ledger pulse (13).
