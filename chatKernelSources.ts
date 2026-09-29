@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 329. Enhanced 2026-09-28 21:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 329;
+/** Pinned session paste. Stage 330. Enhanced 2026-09-28 22:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 330;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
@@ -56,7 +56,14 @@ export function isChatKernelGeometry(geometry: string | undefined | null): boole
   return (CHAT_KERNEL_CHAT_GEOMETRIES as readonly string[]).includes(geometry || '');
 }
 
-/** Stage 329 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi. */
+function wrapAngle(angle: number): number {
+  const twoPi = Math.PI * 2;
+  const a = Number.isFinite(angle) ? angle : 0;
+  const wrapped = a % twoPi;
+  return wrapped < 0 ? wrapped + twoPi : wrapped;
+}
+
+/** Stage 330 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
@@ -68,6 +75,9 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
 
     this.theta += (0.01 + this.idx * 0.002) * state.gravityPull;
     this.phi += 0.007 * state.toroidalWeave;
+    const twoPi = Math.PI * 2;
+    this.theta = ((this.theta % twoPi) + twoPi) % twoPi;
+    this.phi = ((this.phi % twoPi) + twoPi) % twoPi;
     
     let x, y, z;
     let major = 10 + (this.idx * 2);
@@ -114,3 +124,5 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     this._kernelTarget.set(x, y, z);
     this.mesh.position.lerp(this._kernelTarget, 0.05 * pull);
 }`;
+
+export { wrapAngle as wrapChatKernelAngle };
