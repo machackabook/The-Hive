@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 327. Enhanced 2026-09-28 19:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 327;
+/** Pinned session paste. Stage 328. Enhanced 2026-09-28 20:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 328;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
@@ -43,7 +43,7 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
         default:
             // Standard Toroidal Math
             x = (major + minor * Math.cos(this.phi)) * Math.cos(this.theta);
-            z = (major + minor * Math.cos(this.phi)) * Math.sin(this.theta);
+            z = (major + minor * Math.sin(this.phi)) * Math.sin(this.theta);
             y = minor * Math.sin(this.phi) * Math.sin(t * 0.5 + this.idx);
             break;
     }
@@ -56,7 +56,7 @@ export function isChatKernelGeometry(geometry: string | undefined | null): boole
   return (CHAT_KERNEL_CHAT_GEOMETRIES as readonly string[]).includes(geometry || '');
 }
 
-/** Stage 327 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi. */
+/** Stage 328 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
