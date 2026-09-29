@@ -1,7 +1,7 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 324: live chat (2026-09-28 16:06 CDT) reconfirmed session paste hash beec41f1.
- * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel.
+ * Stage 328: live chat (2026-09-28 20:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * Klein / hopf / figure8 / trefoil / mobius still not in the session switch.
@@ -14,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 324;
+export const STAGE = 328;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -58,6 +58,10 @@ export function shouldUseGpuPath(count: number) {
 
 export function shouldSkipCpuInstanceMatrix(count: number) {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
+}
+
+export function isChatKernelGeometry(geometry: string | undefined | null): boolean {
+  return (CHAT_KERNEL_CHAT_GEOMETRIES as readonly string[]).includes(geometry || '');
 }
 
 export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
@@ -223,6 +227,17 @@ export function applyChatKernelUniforms(
   if (uniforms.uPhi && Number.isFinite(input.phi as number)) uniforms.uPhi.value = input.phi;
 }
 
+export function applyChatKernelTarget(
+  target: { x: number; y: number; z: number } | null | undefined,
+  step: { x?: number; y?: number; z?: number } | null | undefined,
+) {
+  if (!target || !step) return target;
+  target.x = Number.isFinite(step.x as number) ? (step.x as number) : 0;
+  target.y = Number.isFinite(step.y as number) ? (step.y as number) : 0;
+  target.z = Number.isFinite(step.z as number) ? (step.z as number) : 0;
+  return target;
+}
+
 export function advanceAndEvaluateChatKernel(input: {
   theta?: number;
   phi?: number;
@@ -252,6 +267,19 @@ export function advanceAndEvaluateChatKernel(input: {
     geometry: input.geometry ?? 'torus',
   });
   return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull) };
+}
+
+/** Four governors: session pin, living hash, GPU threshold, node cap. */
+export function heartbeatScan() {
+  return {
+    stage: STAGE,
+    session: CHAT_KERNEL_SESSION_HASH,
+    living: CHAT_KERNEL_SOURCE_HASH,
+    gpu: GPU_AUTO_THRESHOLD,
+    cap: NODE_CAP,
+    geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
+    extrasOffSession: true,
+  };
 }
 
 export function sampleFidelityOnHashMismatch(inboundHash?: string | null) {
@@ -288,6 +316,6 @@ export function confirmSessionKernel() {
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-28 16:06 CDT reconfirmed beec41f1. Stage 324. Enhanced pin reuses _kernelTarget. Extras stay runtime-only.',
+    note: 'Session paste 2026-09-28 20:06 CDT reconfirmed beec41f1. Stage 328. Enhanced pin reuses _kernelTarget. Extras stay runtime-only.',
   };
 }
