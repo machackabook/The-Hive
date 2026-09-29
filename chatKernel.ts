@@ -1,10 +1,10 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 328: live chat (2026-09-28 20:06 CDT) reconfirmed session paste hash beec41f1.
- * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget.
+ * Stage 329: live chat (2026-09-28 21:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
- * Klein / hopf / figure8 / trefoil / mobius still not in the session switch.
+ * Klein / hopf / figure8 / trefoil / mobius / blend still not in the session switch.
  */
 export const CHAT_KERNEL_LERP = 0.05;
 export const CHAT_KERNEL_THETA_BASE = 0.01;
@@ -14,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 328;
+export const STAGE = 329;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -238,6 +238,27 @@ export function applyChatKernelTarget(
   return target;
 }
 
+export function blendChatKernelPositions(
+  from: { x?: number; y?: number; z?: number } | null | undefined,
+  to: { x?: number; y?: number; z?: number } | null | undefined,
+  blend = 0.5,
+  out?: { x: number; y: number; z: number; blend?: number },
+) {
+  const a = Number.isFinite(blend) ? Math.min(1, Math.max(0, blend)) : 0.5;
+  const dest = out || { x: 0, y: 0, z: 0 };
+  const fx = Number.isFinite(from && from.x) ? (from as { x: number }).x : 0;
+  const fy = Number.isFinite(from && from.y) ? (from as { y: number }).y : 0;
+  const fz = Number.isFinite(from && from.z) ? (from as { z: number }).z : 0;
+  const tx = Number.isFinite(to && to.x) ? (to as { x: number }).x : fx;
+  const ty = Number.isFinite(to && to.y) ? (to as { y: number }).y : fy;
+  const tz = Number.isFinite(to && to.z) ? (to as { z: number }).z : fz;
+  dest.x = fx + (tx - fx) * a;
+  dest.y = fy + (ty - fy) * a;
+  dest.z = fz + (tz - fz) * a;
+  dest.blend = a;
+  return dest;
+}
+
 export function advanceAndEvaluateChatKernel(input: {
   theta?: number;
   phi?: number;
@@ -269,7 +290,7 @@ export function advanceAndEvaluateChatKernel(input: {
   return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull) };
 }
 
-/** Four governors: session pin, living hash, GPU threshold, node cap. */
+/** Four governors plus runtime blend flag. */
 export function heartbeatScan() {
   return {
     stage: STAGE,
@@ -279,6 +300,7 @@ export function heartbeatScan() {
     cap: NODE_CAP,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
     extrasOffSession: true,
+    blendRuntime: true,
   };
 }
 
@@ -312,10 +334,10 @@ export function confirmSessionKernel() {
     trefoilInSession: false,
     mobiusInSession: false,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
-    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'],
+    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend'],
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-28 20:06 CDT reconfirmed beec41f1. Stage 328. Enhanced pin reuses _kernelTarget. Extras stay runtime-only.',
+    note: 'Session paste 2026-09-28 21:06 CDT reconfirmed beec41f1. Stage 329. Enhanced pin reuses _kernelTarget. Blend and extras stay runtime-only.',
   };
 }
