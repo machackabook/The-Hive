@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 330. Enhanced 2026-09-28 22:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 330;
+/** Pinned session paste. Stage 331. Enhanced 2026-09-28 23:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 331;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
@@ -63,7 +63,16 @@ function wrapAngle(angle: number): number {
   return wrapped < 0 ? wrapped + twoPi : wrapped;
 }
 
-/** Stage 330 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap. */
+function clampRadii(major: number, minor: number): { major: number; minor: number } {
+  const m = Number.isFinite(major) ? major : 10;
+  const n = Number.isFinite(minor) ? minor : 3;
+  return {
+    major: Math.min(96, Math.max(2, m)),
+    minor: Math.min(24, Math.max(0.25, n)),
+  };
+}
+
+/** Stage 331 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
@@ -82,6 +91,10 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     let x, y, z;
     let major = 10 + (this.idx * 2);
     let minor = 3 + (state.toroidalWeave * 2);
+    if (major > 96) major = 96;
+    if (major < 2) major = 2;
+    if (minor > 24) minor = 24;
+    if (minor < 0.25) minor = 0.25;
 
     switch(targetState.geometry) {
         case 'infinity': {
@@ -122,7 +135,9 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     const pull = Math.min(1.85, Math.max(0.15, Number(state.gravityPull) || 1));
     if (!this._kernelTarget) this._kernelTarget = new THREE.Vector3();
     this._kernelTarget.set(x, y, z);
-    this.mesh.position.lerp(this._kernelTarget, 0.05 * pull);
+    if (this.mesh && this.mesh.position) {
+        this.mesh.position.lerp(this._kernelTarget, 0.05 * pull);
+    }
 }`;
 
-export { wrapAngle as wrapChatKernelAngle };
+export { wrapAngle as wrapChatKernelAngle, clampRadii as clampChatKernelRadii };
