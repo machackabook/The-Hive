@@ -11,10 +11,10 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **322** — 2026-09-28T20:11Z (2026-09-28 15:11 CDT)
+- Stage: **327** — 2026-09-29T01:12Z (2026-09-28 20:12 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README + STAGE-322 after Cryptic-Heartbeat hop 306. Cataloged attached HUD artifacts as UI surfaces only. cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive stamp: stage 309 @ 2026-09-28T18:11Z
+- This hop: README after speedway HOP-326. HUD artifacts remain catalog-only. cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive stamp: stage 322 @ 2026-09-28T20:11Z
 - Next hour: gaia-visualizer then continuity-ledger-cycle then nexus-repo-sync
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
@@ -49,14 +49,14 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 ## Waterfall (one repo per hour)
 
 1. ENCLAVE-ADAM-REUNITED
-2. Cryptic-Heartbeat — hop 306 @ 20:07Z
-3. The-Hive — **322 this hop**
+2. Cryptic-Heartbeat
+3. The-Hive — **327 this hop**
 4. continuity-ledger-cycle
 5. tdoc-ledgertrove
 6. gaia-visualizer ← next hour
 7. nexus-repo-sync
 8. sovereign-ai-factory-ai-polyglot
-9. continuity-mesh-speedway
+9. continuity-mesh-speedway — 326 stamped
 10. hamiltonian-incursion
 
 ## Attached HUD catalog (session 2026-09-28)
@@ -70,6 +70,7 @@ Session attachments were cataloged, not executed:
 - notebook verification export dashboard — bibliotheque pipeline preview
 - DeepMind Integration plan — OpenSpiel / MediaPipe research notes (public links only)
 - GeminiNexus Zenith Operational Hub — React terminal panes (source)
+- immortaladamwrt-tailscalerouter.zip preview HTML — download disabled in artifact; not unpacked
 
 ADB / wireless-debug controls inside those HUDs are **UI simulations**. They do not pair, connect, or root any device from this repository. Operator-run device tooling stays on-device and is never committed.
 
