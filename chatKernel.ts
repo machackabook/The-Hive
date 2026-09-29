@@ -1,7 +1,7 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 333: live chat (2026-09-29 10:07 CDT) reconfirmed session paste hash beec41f1.
- * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii.
+ * Stage 334: live chat (2026-09-29 11:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii, selectChatKernelGeometry, stepChatKernelNode.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * Klein / hopf / figure8 / trefoil / mobius / blend still not in the session switch.
@@ -14,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 333;
+export const STAGE = 334;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -78,6 +78,11 @@ export function shouldSkipCpuInstanceMatrix(count: number) {
 
 export function isChatKernelGeometry(geometry: string | undefined | null): boolean {
   return (CHAT_KERNEL_CHAT_GEOMETRIES as readonly string[]).includes(geometry || '');
+}
+
+export function selectChatKernelGeometry(geometry?: string | null, fallback = 'torus'): string {
+  if (isChatKernelGeometry(geometry)) return geometry as string;
+  return fallback || 'torus';
 }
 
 export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
@@ -289,6 +294,7 @@ export function advanceAndEvaluateChatKernel(input: {
   const toroidalWeave = input.toroidalWeave ?? 1;
   const idx = input.idx ?? 0;
   const t = input.t ?? 0;
+  const geometry = selectChatKernelGeometry(input.geometry, 'torus');
   const angles = advanceChatKernelAngles({
     theta: input.theta ?? 0,
     phi: input.phi ?? 0,
@@ -302,9 +308,31 @@ export function advanceAndEvaluateChatKernel(input: {
     t,
     idx,
     toroidalWeave,
-    geometry: input.geometry ?? 'torus',
+    geometry,
   });
-  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull) };
+  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull), geometry };
+}
+
+export function stepChatKernelNode(
+  node: { theta?: number; phi?: number; idx?: number } | null | undefined,
+  t: number,
+  state?: { gravityPull?: number; toroidalWeave?: number } | null,
+  targetState?: { geometry?: string } | null,
+) {
+  const stepped = advanceAndEvaluateChatKernel({
+    theta: node && node.theta,
+    phi: node && node.phi,
+    t,
+    idx: node && node.idx,
+    gravityPull: state && state.gravityPull,
+    toroidalWeave: state && state.toroidalWeave,
+    geometry: targetState && targetState.geometry,
+  });
+  if (node) {
+    node.theta = stepped.theta;
+    node.phi = stepped.phi;
+  }
+  return stepped;
 }
 
 /** Four governors plus runtime blend flag. */
@@ -320,6 +348,8 @@ export function heartbeatScan() {
     blendRuntime: true,
     angleWrap: true,
     radiiClamp: true,
+    selectGeometry: true,
+    stepNode: true,
   };
 }
 
@@ -353,10 +383,10 @@ export function confirmSessionKernel() {
     trefoilInSession: false,
     mobiusInSession: false,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
-    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend'],
+    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend', 'selectGeometry', 'stepNode'],
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-29 10:07 CDT reconfirmed beec41f1. Stage 333. Living evaluate clamps radii and wraps angles. Blend and extras stay runtime-only.',
+    note: 'Session paste 2026-09-29 11:06 CDT reconfirmed beec41f1. Stage 334. Living path selects four-case geometry and steps the node in one call. Blend and extras stay runtime-only.',
   };
 }
