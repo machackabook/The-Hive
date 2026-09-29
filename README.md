@@ -11,11 +11,12 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **327** — 2026-09-29T01:12Z (2026-09-28 20:12 CDT)
+- Stage: **329** — 2026-09-29T04:07Z (2026-09-28 23:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README after speedway HOP-326. HUD artifacts remain catalog-only. cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive stamp: stage 322 @ 2026-09-28T20:11Z
-- Next hour: gaia-visualizer then continuity-ledger-cycle then nexus-repo-sync
+- This hop: README quality compound; LEDGER-STAMP append hop 329; cascade.yml left intact; no extra hourly YAML; no secrets written.
+- Prior Hive stamp: stage 327 @ 2026-09-29T01:12Z (SHA c80d39aee2cf1ba48974842da4d4040bab3dc4e2)
+- Sibling pulse: ENCLAVE-ADAM-REUNITED @ 2026-09-29T03:07Z; Cryptic-Heartbeat hop 307 @ 2026-09-29T01:07Z
+- Next hour: continuity-ledger-cycle then other recently updated surfaces
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
@@ -48,15 +49,15 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED
-2. Cryptic-Heartbeat
-3. The-Hive — **327 this hop**
-4. continuity-ledger-cycle
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-29T03:07Z
+2. Cryptic-Heartbeat — hop 307 @ 2026-09-29T01:07Z
+3. The-Hive — **329 this hop**
+4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
-6. gaia-visualizer ← next hour
+6. gaia-visualizer
 7. nexus-repo-sync
 8. sovereign-ai-factory-ai-polyglot
-9. continuity-mesh-speedway — 326 stamped
+9. continuity-mesh-speedway
 10. hamiltonian-incursion
 
 ## Attached HUD catalog (session 2026-09-28)
