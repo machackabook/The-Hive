@@ -1,7 +1,7 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 329: live chat (2026-09-28 21:06 CDT) reconfirmed session paste hash beec41f1.
- * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions.
+ * Stage 333: live chat (2026-09-29 10:07 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * Klein / hopf / figure8 / trefoil / mobius / blend still not in the session switch.
@@ -14,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 329;
+export const STAGE = 333;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -49,6 +49,22 @@ export function matchSessionPaste(source: string) {
     figure8InSession: caseInSource(source, 'figure8'),
     trefoilInSession: caseInSource(source, 'trefoil'),
     mobiusInSession: caseInSource(source, 'mobius'),
+  };
+}
+
+export function wrapChatKernelAngle(angle: number): number {
+  const twoPi = Math.PI * 2;
+  const a = Number.isFinite(angle) ? angle : 0;
+  const wrapped = a % twoPi;
+  return wrapped < 0 ? wrapped + twoPi : wrapped;
+}
+
+export function clampChatKernelRadii(major: number, minor: number): { major: number; minor: number } {
+  const m = Number.isFinite(major) ? major : 10;
+  const n = Number.isFinite(minor) ? minor : 3;
+  return {
+    major: Math.min(96, Math.max(2, m)),
+    minor: Math.min(24, Math.max(0.25, n)),
   };
 }
 
@@ -110,14 +126,15 @@ export function evaluateChatKernelInto(
     geometry?: string;
   },
 ): { x: number; y: number; z: number; major: number; minor: number } {
-  const theta = input.theta;
-  const phi = input.phi;
+  const theta = wrapChatKernelAngle(input.theta);
+  const phi = wrapChatKernelAngle(input.phi);
   const t = input.t;
   const idx = input.idx;
   const toroidalWeave = input.toroidalWeave ?? 1;
   const geometry = input.geometry ?? 'torus';
-  const major = 10 + idx * 2;
-  const minor = 3 + toroidalWeave * 2;
+  const radii = clampChatKernelRadii(10 + idx * 2, 3 + toroidalWeave * 2);
+  const major = radii.major;
+  const minor = radii.minor;
   let x = 0;
   let y = 0;
   let z = 0;
@@ -301,6 +318,8 @@ export function heartbeatScan() {
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
     extrasOffSession: true,
     blendRuntime: true,
+    angleWrap: true,
+    radiiClamp: true,
   };
 }
 
@@ -338,6 +357,6 @@ export function confirmSessionKernel() {
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-28 21:06 CDT reconfirmed beec41f1. Stage 329. Enhanced pin reuses _kernelTarget. Blend and extras stay runtime-only.',
+    note: 'Session paste 2026-09-29 10:07 CDT reconfirmed beec41f1. Stage 333. Living evaluate clamps radii and wraps angles. Blend and extras stay runtime-only.',
   };
 }
