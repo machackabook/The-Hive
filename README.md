@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **329** — 2026-09-29T04:07Z (2026-09-28 23:07 CDT)
+- Stage: **331** — 2026-09-29T11:08Z (2026-09-29 06:08 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound; LEDGER-STAMP append hop 329; cascade.yml left intact; no extra hourly YAML; no secrets written.
-- Prior Hive stamp: stage 327 @ 2026-09-29T01:12Z (SHA c80d39aee2cf1ba48974842da4d4040bab3dc4e2)
-- Sibling pulse: ENCLAVE-ADAM-REUNITED @ 2026-09-29T03:07Z; Cryptic-Heartbeat hop 307 @ 2026-09-29T01:07Z
+- This hop: README quality compound; LEDGER-STAMP append hop 331; cascade.yml left intact; no extra hourly YAML; no secrets written.
+- Prior Hive stamp: hop 329 @ 2026-09-29T04:07Z
+- Sibling pulse: Cryptic-Heartbeat hop 310 @ 2026-09-29T10:07Z; ENCLAVE-ADAM-REUNITED hop 294 @ 2026-09-29T09:07Z
 - Next hour: continuity-ledger-cycle then other recently updated surfaces
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
@@ -49,9 +49,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-29T03:07Z
-2. Cryptic-Heartbeat — hop 307 @ 2026-09-29T01:07Z
-3. The-Hive — **329 this hop**
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-29T09:07Z
+2. Cryptic-Heartbeat — hop 310 @ 2026-09-29T10:07Z
+3. The-Hive — **331 this hop**
 4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
 6. gaia-visualizer
