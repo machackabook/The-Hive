@@ -1,7 +1,7 @@
-/** Stage 336 living ledger pulse seed. Session switch unchanged. */
+/** Stage 338 living ledger pulse seed. Session switch unchanged. */
 import { chatKernelEnergy } from './chatKernelEnergy';
 
-export const PULSE_STAGE = 336;
+export const PULSE_STAGE = 338;
 export const PULSE_SESSION_HASH = 'beec41f1';
 
 export function chatKernelPulse(
