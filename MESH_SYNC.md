@@ -4,8 +4,8 @@ Bidirectional waterfall for `machackabook` public surface.
 
 ## Cascade order (pull then push)
 
-1. The-Hive (this node) — hop 317 @ 2026-09-28T04:06Z
-2. gaia-visualizer — hop 317 companion
+1. The-Hive (this node) — hop 328 @ 2026-09-29T01:06Z
+2. gaia-visualizer — hop 328 companion
 3. Cryptic-Heartbeat
 4. continuity-mesh-speedway
 
@@ -21,7 +21,7 @@ Do not add duplicate cron files that fight each other; prefer one stamp per hour
 
 Session `update(t)` hash `beec41f1`. Living evaluate hash `7cd81012`.
 Four-geometry paste only. Runtime extras stay off the session switch.
-Stage 317 reuses `_kernelTarget` on the enhanced session pin.
+Stage 328 reuses `_kernelTarget` on the enhanced session pin and ships `heartbeatScan`.
 
 ## Drive mesh
 
