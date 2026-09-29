@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 331. Enhanced 2026-09-28 23:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 331;
+/** Pinned session paste. Stage 332. Enhanced 2026-09-29 09:07 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 332;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
@@ -72,7 +72,12 @@ function clampRadii(major: number, minor: number): { major: number; minor: numbe
   };
 }
 
-/** Stage 331 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp. */
+export function sanitizeChatKernelScalar(value: unknown, fallback = 1): number {
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/** Stage 332 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
