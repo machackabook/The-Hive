@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 349. Connecting chat 2026-09-30 16:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 349;
+/** Pinned session paste. Stage 350. Connecting chat 2026-09-30 17:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 350;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -163,11 +163,11 @@ export function chatKernelLedgerEnvelope(seed?: {
     sheetMatch: !!src.sheetMatch,
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
-    next: 350,
+    next: 351,
   };
 }
 
-/** Stage 349 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze. */
+/** Stage 350 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
@@ -176,6 +176,7 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
         if (this.material.uniforms.uBlend) this.material.uniforms.uBlend.value = state.blend || 0.5;
         if (this.material.uniforms.uPhi) this.material.uniforms.uPhi.value = this.phi;
         if (this.material.uniforms.uEnergy) this.material.uniforms.uEnergy.value = Math.min(4, Math.max(0.05, (Number(state.gravityPull) || 1) * (0.5 + (Number(state.toroidalWeave) || 1) * 0.5)));
+        if (this.material.uniforms.uBand) this.material.uniforms.uBand.value = state.publicBand || 0;
     }
 
     this.theta += (0.01 + this.idx * 0.002) * state.gravityPull;
