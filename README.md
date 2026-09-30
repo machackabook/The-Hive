@@ -11,13 +11,13 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **344** — 2026-09-30T12:11Z (2026-09-30 07:11 CDT)
+- Stage: **345** — 2026-09-30T14:13Z (2026-09-30 09:13 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after sibling pulses ENCLAVE-ADAM-REUNITED @ 2026-09-30T10:08Z and Cryptic-Heartbeat @ 2026-09-30T11:08Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive README hop: 343 @ 2026-09-30T07:07Z
+- This hop: README quality compound after sibling pulses Cryptic-Heartbeat @ 2026-09-30T14:11Z and ENCLAVE-ADAM-REUNITED @ 2026-09-30T10:08Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive README hop: 344 @ 2026-09-30T12:11Z
 - Next hour: continuity-ledger-cycle
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
-- Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
+- Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` / `CONTINUUM-GITHUB-MESH` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
 - Security: no secrets in tree; tokens stay in GitHub Secrets.
 - Open issues: 10 — queued review, not auto-merged.
@@ -50,8 +50,8 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 ## Waterfall (one repo per hour)
 
 1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-30T10:08Z
-2. Cryptic-Heartbeat — pulsed 2026-09-30T11:08Z
-3. The-Hive — **344 this hop**
+2. Cryptic-Heartbeat — pulsed 2026-09-30T14:11Z
+3. The-Hive — **345 this hop**
 4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
 6. gaia-visualizer
@@ -61,7 +61,7 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 10. hamiltonian-incursion
 11. living-bibliography-continuity-engine
 
-## Attached HUD catalog (session 2026-09-29)
+## Attached HUD catalog (session 2026-09-30)
 
 Session attachments were cataloged, not executed:
 
