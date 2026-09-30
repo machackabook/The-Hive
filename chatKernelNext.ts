@@ -1,4 +1,4 @@
-/** Stage 348 compiled next-stage queue. Session switch stays four-case (beec41f1). */
+/** Stage 349 compiled next-stage queue. Session switch stays four-case (beec41f1). */
 import {
   STAGE as PINNED_STAGE,
   CHAT_KERNEL_SESSION_HASH,
@@ -7,7 +7,7 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export const STAGE = 348;
+export const STAGE = 349;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -15,9 +15,9 @@ export const CHAT_KERNEL_RUNTIME_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil'
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 349,
-    title: 'heartbeat mutation + ledger_pulse',
-    note: 'HeartbeatScan on HTTP mutation + WS + authenticated ledger_pulse.',
+    stage: 350,
+    title: 'public band / Quine HUD bind polish',
+    note: 'Public band catalog + 19-panel HUD bind without touching session switch.',
   },
   {
     stage: 14,
@@ -81,6 +81,23 @@ export function chatKernelHudCatalogBind(toroidalWeave = 1, gravityPull = 1) {
   };
 }
 
+export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: number } | null) {
+  const src = scan || {};
+  return {
+    event: 'heartbeat_mutation' as const,
+    stage: STAGE,
+    session: CHAT_KERNEL_SESSION_HASH,
+    living: CHAT_KERNEL_LIVING_HASH,
+    http: true,
+    ws: true,
+    geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
+    extrasOffSession: true,
+    frozen: !!src.frozen,
+    energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 350,
+  };
+}
+
 export function compileChatKernelNextStages() {
   return {
     current: STAGE,
@@ -91,6 +108,7 @@ export function compileChatKernelNextStages() {
     extras: chatKernelExtrasParity(),
     sliders: chatKernelWeaveSliders(),
     hud: chatKernelHudCatalogBind(),
+    heartbeat: chatKernelHeartbeatMutation(),
     next: CHAT_KERNEL_NEXT_STAGES.map((row) => ({ ...row })),
   };
 }
