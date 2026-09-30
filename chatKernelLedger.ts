@@ -1,10 +1,11 @@
-/** Stage 344 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
+/** Stage 349 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
 import { chatKernelPulse, PULSE_SESSION_HASH } from './chatKernelPulse';
-import { CHAT_KERNEL_NEXT_STAGES } from './chatKernelNext';
+import { CHAT_KERNEL_NEXT_STAGES, STAGE as NEXT_STAGE } from './chatKernelNext';
 
-export const LEDGER_STAGE = 344;
+export const LEDGER_STAGE = 349;
 export const LEDGER_SESSION_HASH = PULSE_SESSION_HASH;
 export const LEDGER_EVENT = 'ledger_pulse';
+export const LEDGER_FREEZE_BELOW = 0.12;
 
 export function hasLedgerAuthPresence(extras?: { authenticated?: boolean; tokenPresent?: boolean } | null) {
   return !!(extras && (extras.authenticated || extras.tokenPresent));
@@ -36,6 +37,8 @@ export function chatKernelLedgerSeed(
   const sheetCount = extras && Number.isFinite(extras.sheetCount) ? extras.sheetCount : null;
   const sheets = compareLedgerSheetCount(sheetCount, extras && extras.expectedSheetCount);
   const authenticated = hasLedgerAuthPresence(extras);
+  const energy = Number.isFinite(pulse.energy) ? pulse.energy : 0;
+  const frozen = energy < LEDGER_FREEZE_BELOW;
   return {
     ...pulse,
     stage: LEDGER_STAGE,
@@ -43,7 +46,8 @@ export function chatKernelLedgerSeed(
     sheetCount,
     sheetMatch: sheets.match,
     authenticated,
-    ready: authenticated && Number.isFinite(pulse.energy) && (sheets.expected === null || sheets.match),
+    frozen,
+    ready: authenticated && !frozen && Number.isFinite(pulse.energy) && (sheets.expected === null || sheets.match),
   };
 }
 
@@ -52,12 +56,13 @@ export function chatKernelLedgerEnvelope(
   seed: ReturnType<typeof chatKernelLedgerSeed> | null | undefined,
 ) {
   const src = seed || chatKernelLedgerSeed(null, null);
-  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 345;
+  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 350;
   return {
     event: LEDGER_EVENT,
     stage: LEDGER_STAGE,
     session: LEDGER_SESSION_HASH,
     energy: Number.isFinite(src.energy) ? src.energy : 0,
+    frozen: !!src.frozen,
     geometry: src.geometry || 'torus',
     t: Number.isFinite(src.t) ? src.t : 0,
     idx: Number.isFinite(src.idx) ? src.idx : 0,
@@ -66,6 +71,7 @@ export function chatKernelLedgerEnvelope(
     authenticated: !!src.authenticated,
     ready: !!src.ready,
     next,
+    compiled: NEXT_STAGE,
   };
 }
 
