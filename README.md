@@ -11,12 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **332** — 2026-09-29T23:12Z (2026-09-29 18:12 CDT)
+- Stage: **343** — 2026-09-30T07:07Z (2026-09-30 02:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after speedway 340; no extra hourly YAML; no secrets written.
-- Prior Hive stamp: hop 331 @ 2026-09-29T11:08Z
-- Sibling pulse: continuity-mesh-speedway hop 340 @ 2026-09-29T23:11Z; tdoc-ledgertrove CYCLE-340
-- Next hour: living-bibliography-continuity-engine then hamiltonian-incursion
+- This hop: README quality compound after sibling pulses ENCLAVE-ADAM-REUNITED @ 2026-09-30T05:07Z and Cryptic-Heartbeat @ 2026-09-30T06:07Z. Living kernel already at Stage 342 (`b6c41aebb5fef1b7e3da8f3afcf76833b4defdbf`). No extra hourly YAML. No secrets written.
+- Prior Hive README hop: 332 @ 2026-09-29T23:12Z (docs stamp 331 @ 2026-09-29T11:08Z)
+- Next hour: continuity-ledger-cycle
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
@@ -50,17 +49,17 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED
-2. Cryptic-Heartbeat
-3. The-Hive — **332 this hop**
-4. continuity-ledger-cycle
-5. tdoc-ledgertrove — CYCLE-340 this hour
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-30T05:07Z
+2. Cryptic-Heartbeat — pulsed 2026-09-30T06:07Z
+3. The-Hive — **343 this hop**
+4. continuity-ledger-cycle ← next hour
+5. tdoc-ledgertrove
 6. gaia-visualizer
 7. nexus-repo-sync
 8. sovereign-ai-factory-ai-polyglot
-9. continuity-mesh-speedway — HOP-340 this hour
-10. hamiltonian-incursion ← next after bibliography
-11. living-bibliography-continuity-engine ← next hour
+9. continuity-mesh-speedway
+10. hamiltonian-incursion
+11. living-bibliography-continuity-engine
 
 ## Attached HUD catalog (session 2026-09-29)
 
