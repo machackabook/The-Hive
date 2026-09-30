@@ -1,13 +1,14 @@
 # STAGE-342
 
-- When: 2026-09-30T03:06Z / 2026-09-29 22:06 CDT
+- When: 2026-09-30T04:06Z / 2026-09-29 23:06 CDT
 - Repos: machackabook/The-Hive + machackabook/gaia-visualizer
 - Connecting chat re-pasted `update(t)` (infinity | hamiltonian | triangular | torus, lerp 0.05).
 - Session hash `beec41f1` held. Living hash `7cd81012` held.
 - Shipped:
+  - STAGE pin 342 on `chatKernelSources.ts`
   - `compileChatKernelNextStages()` — compiled 342–345 queue.
   - `pairBlendChatKernelGeometries` — runtime-only pair blend; **not** added to the four-case session switch.
-  - `chatKernelLedgerEnvelope` gains `next` pointer for waterfall hops.
+  - `chatKernelLedgerEnvelope` gains `next: 343` pointer for waterfall hops.
 - Session paste still allocates `new THREE.Vector3` by contract.
 - Klein / hopf / figure8 / trefoil / mobius stay runtime-only.
 
