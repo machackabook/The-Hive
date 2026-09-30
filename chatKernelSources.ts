@@ -1,7 +1,9 @@
-/** Pinned session paste. Stage 338. Enhanced 2026-09-29 18:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 338;
+/** Pinned session paste. Stage 339. Enhanced 2026-09-29 19:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 339;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
+export const INSTANCE_OFFSET_MIN = 4096;
+export const NODE_CAP = 16384;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
@@ -77,6 +79,20 @@ export function sanitizeChatKernelScalar(value: unknown, fallback = 1): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+export function chatKernelLerpAlpha(pull = 1, baseLerp = 0.05): number {
+  const p = Number.isFinite(pull) ? pull : 1;
+  const b = Number.isFinite(baseLerp) ? baseLerp : 0.05;
+  return Math.min(0.12, Math.max(0.02, b * Math.max(0.4, p)));
+}
+
+export function shouldSkipCpuInstanceMatrix(count: number): boolean {
+  return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
+}
+
+export function shouldSkipCpuInstanceMatrixWhenTfOff(count: number, tfEnabled = false): boolean {
+  return !tfEnabled && shouldSkipCpuInstanceMatrix(count);
+}
+
 export function chatKernelPulse(state: { gravityPull?: number; lastPulse?: number; lastPulseAt?: number }, pulse: unknown) {
   const dest = state || {};
   const raw = pulse && typeof pulse === 'object' && 'pulse' in (pulse as object)
@@ -96,7 +112,31 @@ export function cycleChatKernelGeometry(current?: string | null, direction: 1 | 
   return list[(start + direction + list.length) % list.length];
 }
 
-/** Stage 338 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler. */
+export function chatKernelLedgerEnvelope(seed?: {
+  energy?: number;
+  geometry?: string;
+  t?: number;
+  idx?: number;
+  sheetCount?: number | null;
+  authenticated?: boolean;
+  ready?: boolean;
+}) {
+  const src = seed || {};
+  return {
+    event: 'ledger_pulse',
+    stage: STAGE,
+    session: CHAT_KERNEL_SESSION_HASH,
+    energy: Number.isFinite(src.energy) ? src.energy : 0,
+    geometry: src.geometry || 'torus',
+    t: Number.isFinite(src.t) ? src.t : 0,
+    idx: Number.isFinite(src.idx) ? src.idx : 0,
+    sheetCount: Number.isFinite(src.sheetCount as number) ? src.sheetCount : null,
+    authenticated: !!src.authenticated,
+    ready: !!src.ready,
+  };
+}
+
+/** Stage 339 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
