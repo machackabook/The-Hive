@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 340. Enhanced 2026-09-29 20:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 340;
+/** Pinned session paste. Stage 341. Connecting chat 2026-09-29 21:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 341;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -99,6 +99,17 @@ export function shouldFreezeChatKernel(energy: number): boolean {
   return e < CHAT_KERNEL_FREEZE_BELOW;
 }
 
+export function attachChatKernelEnergy(
+  stepped: { energy?: number; frozen?: boolean } | null | undefined,
+  state?: { gravityPull?: number; toroidalWeave?: number } | null,
+) {
+  const dest = stepped || {};
+  const energy = chatKernelEnergy(state && state.gravityPull, state && state.toroidalWeave);
+  dest.energy = energy;
+  dest.frozen = shouldFreezeChatKernel(energy);
+  return dest;
+}
+
 export function shouldSkipCpuInstanceMatrix(count: number): boolean {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
 }
@@ -153,7 +164,7 @@ export function chatKernelLedgerEnvelope(seed?: {
   };
 }
 
-/** Stage 340 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze. */
+/** Stage 341 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
@@ -161,6 +172,7 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
         if (this.material.uniforms.uWeave) this.material.uniforms.uWeave.value = state.toroidalWeave;
         if (this.material.uniforms.uBlend) this.material.uniforms.uBlend.value = state.blend || 0.5;
         if (this.material.uniforms.uPhi) this.material.uniforms.uPhi.value = this.phi;
+        if (this.material.uniforms.uEnergy) this.material.uniforms.uEnergy.value = Math.min(4, Math.max(0.05, (Number(state.gravityPull) || 1) * (0.5 + (Number(state.toroidalWeave) || 1) * 0.5)));
     }
 
     this.theta += (0.01 + this.idx * 0.002) * state.gravityPull;
