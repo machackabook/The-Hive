@@ -1,9 +1,12 @@
-/** Pinned session paste. Stage 339. Enhanced 2026-09-29 19:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 339;
+/** Pinned session paste. Stage 340. Enhanced 2026-09-29 20:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 340;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
+export const CHAT_KERNEL_ENERGY_MIN = 0.05;
+export const CHAT_KERNEL_ENERGY_MAX = 4;
+export const CHAT_KERNEL_FREEZE_BELOW = 0.12;
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
@@ -85,6 +88,17 @@ export function chatKernelLerpAlpha(pull = 1, baseLerp = 0.05): number {
   return Math.min(0.12, Math.max(0.02, b * Math.max(0.4, p)));
 }
 
+export function chatKernelEnergy(gravityPull = 1, toroidalWeave = 1): number {
+  const pull = sanitizeChatKernelScalar(gravityPull, 1);
+  const weave = sanitizeChatKernelScalar(toroidalWeave, 1);
+  return Math.min(CHAT_KERNEL_ENERGY_MAX, Math.max(CHAT_KERNEL_ENERGY_MIN, pull * (0.5 + weave * 0.5)));
+}
+
+export function shouldFreezeChatKernel(energy: number): boolean {
+  const e = Number.isFinite(energy) ? energy : 0;
+  return e < CHAT_KERNEL_FREEZE_BELOW;
+}
+
 export function shouldSkipCpuInstanceMatrix(count: number): boolean {
   return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
 }
@@ -120,23 +134,26 @@ export function chatKernelLedgerEnvelope(seed?: {
   sheetCount?: number | null;
   authenticated?: boolean;
   ready?: boolean;
+  frozen?: boolean;
 }) {
   const src = seed || {};
+  const energy = Number.isFinite(src.energy) ? (src.energy as number) : 0;
   return {
     event: 'ledger_pulse',
     stage: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
-    energy: Number.isFinite(src.energy) ? src.energy : 0,
+    energy,
+    frozen: src.frozen ?? shouldFreezeChatKernel(energy),
     geometry: src.geometry || 'torus',
     t: Number.isFinite(src.t) ? src.t : 0,
     idx: Number.isFinite(src.idx) ? src.idx : 0,
     sheetCount: Number.isFinite(src.sheetCount as number) ? src.sheetCount : null,
     authenticated: !!src.authenticated,
-    ready: !!src.ready,
+    ready: !!src.ready && !shouldFreezeChatKernel(energy),
   };
 }
 
-/** Stage 339 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip. */
+/** Stage 340 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
@@ -197,6 +214,9 @@ export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (!Number.isFinite(z)) z = 0;
 
     const pull = Math.min(1.85, Math.max(0.15, Number(state.gravityPull) || 1));
+    const weave = Number(state.toroidalWeave) || 1;
+    const energy = Math.min(4, Math.max(0.05, pull * (0.5 + weave * 0.5)));
+    if (energy < 0.12) return;
     if (!this._kernelTarget) this._kernelTarget = new THREE.Vector3();
     this._kernelTarget.set(x, y, z);
     if (this.mesh && this.mesh.position) {
