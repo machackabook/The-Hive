@@ -1,7 +1,7 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 336: live chat (2026-09-29 15:09 CDT) reconfirmed session paste hash beec41f1.
- * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii, selectChatKernelGeometry, stepChatKernelNode, chatKernelPulse.
+ * Stage 341: live chat (2026-09-29 21:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii, selectChatKernelGeometry, stepChatKernelNode, chatKernelPulse, energy/freeze, optional uEnergy.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
  * Klein / hopf / figure8 / trefoil / mobius / blend still not in the session switch.
@@ -14,10 +14,13 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 336;
+export const STAGE = 341;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
+export const CHAT_KERNEL_ENERGY_MIN = 0.05;
+export const CHAT_KERNEL_ENERGY_MAX = 4;
+export const CHAT_KERNEL_FREEZE_BELOW = 0.12;
 
 export function fnv1a32Hex(source: string): string {
   let h = 0x811c9dc5;
@@ -89,6 +92,17 @@ export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
   const p = Number.isFinite(pull) ? pull : 1;
   const b = Number.isFinite(baseLerp) ? baseLerp : CHAT_KERNEL_LERP;
   return Math.min(0.12, Math.max(0.02, b * Math.max(0.4, p)));
+}
+
+export function chatKernelEnergy(gravityPull = 1, toroidalWeave = 1): number {
+  const pull = Number.isFinite(gravityPull) ? gravityPull : 1;
+  const weave = Number.isFinite(toroidalWeave) ? toroidalWeave : 1;
+  return Math.min(CHAT_KERNEL_ENERGY_MAX, Math.max(CHAT_KERNEL_ENERGY_MIN, pull * (0.5 + weave * 0.5)));
+}
+
+export function shouldFreezeChatKernel(energy: number): boolean {
+  const e = Number.isFinite(energy) ? energy : 0;
+  return e < CHAT_KERNEL_FREEZE_BELOW;
 }
 
 export function advanceChatKernelAngles(input: {
@@ -238,7 +252,7 @@ export function evaluateChatKernelInto(
 
 export function applyChatKernelUniforms(
   material: { uniforms?: Record<string, { value: unknown }> } | null | undefined,
-  input: { t?: number; gravityPull?: number; toroidalWeave?: number; blend?: number; phi?: number } = {},
+  input: { t?: number; gravityPull?: number; toroidalWeave?: number; blend?: number; phi?: number; energy?: number } = {},
 ): void {
   const uniforms = material && material.uniforms;
   if (!uniforms) return;
@@ -247,6 +261,7 @@ export function applyChatKernelUniforms(
   if (uniforms.uWeave) uniforms.uWeave.value = input.toroidalWeave ?? 1;
   if (uniforms.uBlend) uniforms.uBlend.value = input.blend ?? 0.5;
   if (uniforms.uPhi && Number.isFinite(input.phi as number)) uniforms.uPhi.value = input.phi;
+  if (uniforms.uEnergy && Number.isFinite(input.energy as number)) uniforms.uEnergy.value = input.energy;
 }
 
 export function applyChatKernelTarget(
@@ -310,7 +325,7 @@ export function advanceAndEvaluateChatKernel(input: {
     toroidalWeave,
     geometry,
   });
-  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull), geometry };
+  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull), geometry, energy: chatKernelEnergy(gravityPull, toroidalWeave) };
 }
 
 export function stepChatKernelNode(
@@ -335,7 +350,6 @@ export function stepChatKernelNode(
   return stepped;
 }
 
-/** Four governors plus runtime blend flag. */
 export function heartbeatScan() {
   return {
     stage: STAGE,
@@ -351,6 +365,8 @@ export function heartbeatScan() {
     selectGeometry: true,
     stepNode: true,
     pulse: true,
+    energyFreeze: true,
+    uEnergy: true,
   };
 }
 
@@ -384,10 +400,10 @@ export function confirmSessionKernel() {
     trefoilInSession: false,
     mobiusInSession: false,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
-    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend', 'selectGeometry', 'stepNode', 'pulse'],
+    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend', 'selectGeometry', 'stepNode', 'pulse', 'energy', 'freeze', 'uEnergy'],
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-09-29 15:09 CDT reconfirmed beec41f1. Stage 336. Living path adds chatKernelPulse. Blend and extras stay runtime-only.',
+    note: 'Session paste 2026-09-29 21:06 CDT reconfirmed beec41f1. Stage 341. Living path adds uEnergy and freeze. Blend and extras stay runtime-only.',
   };
 }
