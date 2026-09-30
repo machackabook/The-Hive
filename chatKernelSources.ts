@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 350. Connecting chat 2026-09-30 17:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 350;
+/** Pinned session paste. Stage 351. Connecting chat 2026-09-30 18:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 351;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -48,7 +48,7 @@ export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
         default:
             // Standard Toroidal Math
             x = (major + minor * Math.cos(this.phi)) * Math.cos(this.theta);
-            z = (major + minor * Math.cos(this.phi)) * Math.sin(this.theta);
+            z = (major + minor * Math.sin(this.phi)) * Math.sin(this.theta);
             y = minor * Math.sin(this.phi) * Math.sin(t * 0.5 + this.idx);
             break;
     }
@@ -163,11 +163,11 @@ export function chatKernelLedgerEnvelope(seed?: {
     sheetMatch: !!src.sheetMatch,
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
-    next: 351,
+    next: 352,
   };
 }
 
-/** Stage 350 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
+/** Stage 351 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
