@@ -1,12 +1,16 @@
-/** Stage 335 living energy. Session switch unchanged. */
-export function chatKernelEnergy(step: { x?: number; y?: number; z?: number } | null | undefined): number {
-  const x = Number.isFinite(step && step.x) ? (step as { x: number }).x : 0;
-  const y = Number.isFinite(step && step.y) ? (step as { y: number }).y : 0;
-  const z = Number.isFinite(step && step.z) ? (step as { z: number }).z : 0;
-  return Math.sqrt(x * x + y * y + z * z);
+/** Stage 340 energy field. Session four-case switch stays off this module. */
+export const ENERGY_STAGE = 340;
+export const CHAT_KERNEL_ENERGY_MIN = 0.05;
+export const CHAT_KERNEL_ENERGY_MAX = 4;
+export const CHAT_KERNEL_FREEZE_BELOW = 0.12;
+
+export function chatKernelEnergy(gravityPull = 1, toroidalWeave = 1): number {
+  const pull = Number.isFinite(gravityPull) ? gravityPull : 1;
+  const weave = Number.isFinite(toroidalWeave) ? toroidalWeave : 1;
+  return Math.min(CHAT_KERNEL_ENERGY_MAX, Math.max(CHAT_KERNEL_ENERGY_MIN, pull * (0.5 + weave * 0.5)));
 }
 
-export function attachChatKernelEnergy<T extends { x?: number; y?: number; z?: number }>(step: T): T & { energy: number } {
-  (step as T & { energy: number }).energy = chatKernelEnergy(step);
-  return step as T & { energy: number };
+export function shouldFreezeChatKernel(energy: number): boolean {
+  const e = Number.isFinite(energy) ? energy : 0;
+  return e < CHAT_KERNEL_FREEZE_BELOW;
 }
