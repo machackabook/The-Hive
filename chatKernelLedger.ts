@@ -1,8 +1,8 @@
-/** Stage 343 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
+/** Stage 344 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
 import { chatKernelPulse, PULSE_SESSION_HASH } from './chatKernelPulse';
 import { CHAT_KERNEL_NEXT_STAGES } from './chatKernelNext';
 
-export const LEDGER_STAGE = 343;
+export const LEDGER_STAGE = 344;
 export const LEDGER_SESSION_HASH = PULSE_SESSION_HASH;
 export const LEDGER_EVENT = 'ledger_pulse';
 
@@ -52,7 +52,7 @@ export function chatKernelLedgerEnvelope(
   seed: ReturnType<typeof chatKernelLedgerSeed> | null | undefined,
 ) {
   const src = seed || chatKernelLedgerSeed(null, null);
-  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 344;
+  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 345;
   return {
     event: LEDGER_EVENT,
     stage: LEDGER_STAGE,
