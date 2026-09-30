@@ -1,4 +1,4 @@
-/** Stage 346 compiled next-stage queue. Session switch stays four-case (beec41f1). */
+/** Stage 347 compiled next-stage queue. Session switch stays four-case (beec41f1). */
 import {
   STAGE as PINNED_STAGE,
   CHAT_KERNEL_SESSION_HASH,
@@ -7,17 +7,12 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export const STAGE = 346;
+export const STAGE = 347;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_RUNTIME_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
-  {
-    stage: 347,
-    title: 'drive engram write-through',
-    note: 'Persist compact ledger seed to Drive mesh without copying secrets.',
-  },
   {
     stage: 348,
     title: 'quine HUD catalog bind',
@@ -27,6 +22,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     stage: 349,
     title: 'heartbeat mutation + ledger_pulse',
     note: 'HeartbeatScan on HTTP mutation + WS + authenticated ledger_pulse.',
+  },
+  {
+    stage: 14,
+    title: 'memory engrams Drive folder',
+    note: 'Memory engrams into Drive folder CRYPTIC-HEARTBEAT-NEXUS-ROOT (no secrets).',
   },
 ] as const;
 
