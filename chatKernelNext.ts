@@ -1,4 +1,4 @@
-/** Stage 344 compiled next-stage queue. Session switch stays four-case (beec41f1). */
+/** Stage 346 compiled next-stage queue. Session switch stays four-case (beec41f1). */
 import {
   STAGE as PINNED_STAGE,
   CHAT_KERNEL_SESSION_HASH,
@@ -7,27 +7,38 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export const STAGE = 344;
+export const STAGE = 346;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
+export const CHAT_KERNEL_RUNTIME_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 345,
-    title: 'TF/shader extras parity',
-    note: 'klein / hopf / figure8 / trefoil / mobius remain runtime-only unless chat pastes them.',
-  },
-  {
-    stage: 346,
+    stage: 347,
     title: 'drive engram write-through',
     note: 'Persist compact ledger seed to Drive mesh without copying secrets.',
   },
   {
-    stage: 347,
+    stage: 348,
     title: 'quine HUD catalog bind',
     note: 'Bind 19-panel sliders into the living HUD catalog without touching the session switch.',
   },
+  {
+    stage: 349,
+    title: 'heartbeat mutation + ledger_pulse',
+    note: 'HeartbeatScan on HTTP mutation + WS + authenticated ledger_pulse.',
+  },
 ] as const;
+
+export function chatKernelExtrasParity() {
+  return {
+    stage: STAGE,
+    session: CHAT_KERNEL_SESSION_HASH,
+    extras: [...CHAT_KERNEL_RUNTIME_EXTRAS],
+    vector3HotPath: false,
+    inSessionSwitch: false,
+  };
+}
 
 export function chatKernelWeaveSliders(toroidalWeave = 1, gravityPull = 1) {
   const weave = sanitizeChatKernelScalar(toroidalWeave, 1);
@@ -59,6 +70,7 @@ export function compileChatKernelNextStages() {
     session: CHAT_KERNEL_SESSION_HASH,
     living: CHAT_KERNEL_LIVING_HASH,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
+    extras: chatKernelExtrasParity(),
     sliders: chatKernelWeaveSliders(),
     next: CHAT_KERNEL_NEXT_STAGES.map((row) => ({ ...row })),
   };
