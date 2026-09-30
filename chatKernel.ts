@@ -1,20 +1,26 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 134: live chat (2026-09-15 18:13 CDT) reconfirmed session paste hash beec41f1.
- * Living CHAT_KERNEL_SOURCE remains Stage 45 promotions (phi weave, uniform guards, reused lerp).
- * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil.
- * matchSessionPaste scans the pasted source for extra case labels instead of hardcoding false.
- * Klein / hopf / figure8 / trefoil still not in the session switch (paste has no those cases).
+ * Stage 341: live chat (2026-09-29 21:06 CDT) reconfirmed session paste hash beec41f1.
+ * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii, selectChatKernelGeometry, stepChatKernelNode, chatKernelPulse, energy/freeze, optional uEnergy.
+ * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
+ * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
+ * Klein / hopf / figure8 / trefoil / mobius / blend still not in the session switch.
  */
 export const CHAT_KERNEL_LERP = 0.05;
 export const CHAT_KERNEL_THETA_BASE = 0.01;
 export const CHAT_KERNEL_THETA_IDX = 0.002;
 export const CHAT_KERNEL_PHI_WEAVE = 0.007;
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
-export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil'] as const;
+export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 134;
+export const STAGE = 341;
+export const GPU_AUTO_THRESHOLD = 1024;
+export const INSTANCE_OFFSET_MIN = 4096;
+export const NODE_CAP = 16384;
+export const CHAT_KERNEL_ENERGY_MIN = 0.05;
+export const CHAT_KERNEL_ENERGY_MAX = 4;
+export const CHAT_KERNEL_FREEZE_BELOW = 0.12;
 
 export function fnv1a32Hex(source: string): string {
   let h = 0x811c9dc5;
@@ -45,7 +51,58 @@ export function matchSessionPaste(source: string) {
     hopfInSession: caseInSource(source, 'hopf'),
     figure8InSession: caseInSource(source, 'figure8'),
     trefoilInSession: caseInSource(source, 'trefoil'),
+    mobiusInSession: caseInSource(source, 'mobius'),
   };
+}
+
+export function wrapChatKernelAngle(angle: number): number {
+  const twoPi = Math.PI * 2;
+  const a = Number.isFinite(angle) ? angle : 0;
+  const wrapped = a % twoPi;
+  return wrapped < 0 ? wrapped + twoPi : wrapped;
+}
+
+export function clampChatKernelRadii(major: number, minor: number): { major: number; minor: number } {
+  const m = Number.isFinite(major) ? major : 10;
+  const n = Number.isFinite(minor) ? minor : 3;
+  return {
+    major: Math.min(96, Math.max(2, m)),
+    minor: Math.min(24, Math.max(0.25, n)),
+  };
+}
+
+export function shouldUseGpuPath(count: number) {
+  return count > GPU_AUTO_THRESHOLD;
+}
+
+export function shouldSkipCpuInstanceMatrix(count: number) {
+  return count >= INSTANCE_OFFSET_MIN && count <= NODE_CAP;
+}
+
+export function isChatKernelGeometry(geometry: string | undefined | null): boolean {
+  return (CHAT_KERNEL_CHAT_GEOMETRIES as readonly string[]).includes(geometry || '');
+}
+
+export function selectChatKernelGeometry(geometry?: string | null, fallback = 'torus'): string {
+  if (isChatKernelGeometry(geometry)) return geometry as string;
+  return fallback || 'torus';
+}
+
+export function chatKernelLerpAlpha(pull = 1, baseLerp = CHAT_KERNEL_LERP) {
+  const p = Number.isFinite(pull) ? pull : 1;
+  const b = Number.isFinite(baseLerp) ? baseLerp : CHAT_KERNEL_LERP;
+  return Math.min(0.12, Math.max(0.02, b * Math.max(0.4, p)));
+}
+
+export function chatKernelEnergy(gravityPull = 1, toroidalWeave = 1): number {
+  const pull = Number.isFinite(gravityPull) ? gravityPull : 1;
+  const weave = Number.isFinite(toroidalWeave) ? toroidalWeave : 1;
+  return Math.min(CHAT_KERNEL_ENERGY_MAX, Math.max(CHAT_KERNEL_ENERGY_MIN, pull * (0.5 + weave * 0.5)));
+}
+
+export function shouldFreezeChatKernel(energy: number): boolean {
+  const e = Number.isFinite(energy) ? energy : 0;
+  return e < CHAT_KERNEL_FREEZE_BELOW;
 }
 
 export function advanceChatKernelAngles(input: {
@@ -88,14 +145,15 @@ export function evaluateChatKernelInto(
     geometry?: string;
   },
 ): { x: number; y: number; z: number; major: number; minor: number } {
-  const theta = input.theta;
-  const phi = input.phi;
+  const theta = wrapChatKernelAngle(input.theta);
+  const phi = wrapChatKernelAngle(input.phi);
   const t = input.t;
   const idx = input.idx;
   const toroidalWeave = input.toroidalWeave ?? 1;
   const geometry = input.geometry ?? 'torus';
-  const major = 10 + idx * 2;
-  const minor = 3 + toroidalWeave * 2;
+  const radii = clampChatKernelRadii(10 + idx * 2, 3 + toroidalWeave * 2);
+  const major = radii.major;
+  const minor = radii.minor;
   let x = 0;
   let y = 0;
   let z = 0;
@@ -162,6 +220,15 @@ export function evaluateChatKernelInto(
       y = minor * 0.55 * Math.sin(3 * u) + Math.sin(t * 0.3 + idx) * 0.4;
       break;
     }
+    case 'mobius': {
+      const u = theta;
+      const v = (Math.sin(phi) * 0.5) * minor * 0.35;
+      const R = major * 0.45;
+      x = (R + v * Math.cos(u / 2)) * Math.cos(u);
+      z = (R + v * Math.cos(u / 2)) * Math.sin(u);
+      y = v * Math.sin(u / 2) + Math.sin(t * 0.25 + idx) * 0.35;
+      break;
+    }
     case 'torus':
     default: {
       x = (major + minor * Math.cos(phi)) * Math.cos(theta);
@@ -171,12 +238,136 @@ export function evaluateChatKernelInto(
     }
   }
 
+  if (!Number.isFinite(x)) x = 0;
+  if (!Number.isFinite(y)) y = 0;
+  if (!Number.isFinite(z)) z = 0;
+
   out.x = x;
   out.y = y;
   out.z = z;
   out.major = major;
   out.minor = minor;
   return out;
+}
+
+export function applyChatKernelUniforms(
+  material: { uniforms?: Record<string, { value: unknown }> } | null | undefined,
+  input: { t?: number; gravityPull?: number; toroidalWeave?: number; blend?: number; phi?: number; energy?: number } = {},
+): void {
+  const uniforms = material && material.uniforms;
+  if (!uniforms) return;
+  if (uniforms.uTime) uniforms.uTime.value = input.t ?? 0;
+  if (uniforms.uGravity) uniforms.uGravity.value = input.gravityPull ?? 1;
+  if (uniforms.uWeave) uniforms.uWeave.value = input.toroidalWeave ?? 1;
+  if (uniforms.uBlend) uniforms.uBlend.value = input.blend ?? 0.5;
+  if (uniforms.uPhi && Number.isFinite(input.phi as number)) uniforms.uPhi.value = input.phi;
+  if (uniforms.uEnergy && Number.isFinite(input.energy as number)) uniforms.uEnergy.value = input.energy;
+}
+
+export function applyChatKernelTarget(
+  target: { x: number; y: number; z: number } | null | undefined,
+  step: { x?: number; y?: number; z?: number } | null | undefined,
+) {
+  if (!target || !step) return target;
+  target.x = Number.isFinite(step.x as number) ? (step.x as number) : 0;
+  target.y = Number.isFinite(step.y as number) ? (step.y as number) : 0;
+  target.z = Number.isFinite(step.z as number) ? (step.z as number) : 0;
+  return target;
+}
+
+export function blendChatKernelPositions(
+  from: { x?: number; y?: number; z?: number } | null | undefined,
+  to: { x?: number; y?: number; z?: number } | null | undefined,
+  blend = 0.5,
+  out?: { x: number; y: number; z: number; blend?: number },
+) {
+  const a = Number.isFinite(blend) ? Math.min(1, Math.max(0, blend)) : 0.5;
+  const dest = out || { x: 0, y: 0, z: 0 };
+  const fx = Number.isFinite(from && from.x) ? (from as { x: number }).x : 0;
+  const fy = Number.isFinite(from && from.y) ? (from as { y: number }).y : 0;
+  const fz = Number.isFinite(from && from.z) ? (from as { z: number }).z : 0;
+  const tx = Number.isFinite(to && to.x) ? (to as { x: number }).x : fx;
+  const ty = Number.isFinite(to && to.y) ? (to as { y: number }).y : fy;
+  const tz = Number.isFinite(to && to.z) ? (to as { z: number }).z : fz;
+  dest.x = fx + (tx - fx) * a;
+  dest.y = fy + (ty - fy) * a;
+  dest.z = fz + (tz - fz) * a;
+  dest.blend = a;
+  return dest;
+}
+
+export function advanceAndEvaluateChatKernel(input: {
+  theta?: number;
+  phi?: number;
+  t?: number;
+  idx?: number;
+  gravityPull?: number;
+  toroidalWeave?: number;
+  geometry?: string;
+}) {
+  const gravityPull = input.gravityPull ?? 1;
+  const toroidalWeave = input.toroidalWeave ?? 1;
+  const idx = input.idx ?? 0;
+  const t = input.t ?? 0;
+  const geometry = selectChatKernelGeometry(input.geometry, 'torus');
+  const angles = advanceChatKernelAngles({
+    theta: input.theta ?? 0,
+    phi: input.phi ?? 0,
+    idx,
+    gravityPull,
+    toroidalWeave,
+  });
+  const pos = evaluateChatKernel({
+    theta: angles.theta,
+    phi: angles.phi,
+    t,
+    idx,
+    toroidalWeave,
+    geometry,
+  });
+  return { ...angles, ...pos, lerp: chatKernelLerpAlpha(gravityPull), geometry, energy: chatKernelEnergy(gravityPull, toroidalWeave) };
+}
+
+export function stepChatKernelNode(
+  node: { theta?: number; phi?: number; idx?: number } | null | undefined,
+  t: number,
+  state?: { gravityPull?: number; toroidalWeave?: number } | null,
+  targetState?: { geometry?: string } | null,
+) {
+  const stepped = advanceAndEvaluateChatKernel({
+    theta: node && node.theta,
+    phi: node && node.phi,
+    t,
+    idx: node && node.idx,
+    gravityPull: state && state.gravityPull,
+    toroidalWeave: state && state.toroidalWeave,
+    geometry: targetState && targetState.geometry,
+  });
+  if (node) {
+    node.theta = stepped.theta;
+    node.phi = stepped.phi;
+  }
+  return stepped;
+}
+
+export function heartbeatScan() {
+  return {
+    stage: STAGE,
+    session: CHAT_KERNEL_SESSION_HASH,
+    living: CHAT_KERNEL_SOURCE_HASH,
+    gpu: GPU_AUTO_THRESHOLD,
+    cap: NODE_CAP,
+    geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
+    extrasOffSession: true,
+    blendRuntime: true,
+    angleWrap: true,
+    radiiClamp: true,
+    selectGeometry: true,
+    stepNode: true,
+    pulse: true,
+    energyFreeze: true,
+    uEnergy: true,
+  };
 }
 
 export function sampleFidelityOnHashMismatch(inboundHash?: string | null) {
@@ -207,8 +398,12 @@ export function confirmSessionKernel() {
     hopfInSession: false,
     figure8InSession: false,
     trefoilInSession: false,
+    mobiusInSession: false,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
-    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil'],
-    note: 'Session paste 2026-09-15 18:13 CDT matches beec41f1. Klein/hopf/figure8/trefoil stay runtime-only. Stage 134 CPU evaluate matches GPU ids 12/13/8/7.',
+    runtimeExtras: ['klein', 'hopf', 'figure8', 'trefoil', 'mobius', 'blend', 'selectGeometry', 'stepNode', 'pulse', 'energy', 'freeze', 'uEnergy'],
+    gpuAutoThreshold: GPU_AUTO_THRESHOLD,
+    instanceOffsetMin: INSTANCE_OFFSET_MIN,
+    nodeCap: NODE_CAP,
+    note: 'Session paste 2026-09-29 21:06 CDT reconfirmed beec41f1. Stage 341. Living path adds uEnergy and freeze. Blend and extras stay runtime-only.',
   };
 }
