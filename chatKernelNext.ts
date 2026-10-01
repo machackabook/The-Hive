@@ -1,4 +1,4 @@
-/** Stage 363 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 15:06 CDT. */
+/** Stage 364 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 16:06 CDT. */
 import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import { publicKernelEnvelope, assertPublicEnvelope } from './publicKernelEnvelope';
 import { samplePublicBandFidelity } from './publicBandFidelity';
@@ -6,6 +6,7 @@ import { reportSessionPhiGap } from './sessionPhiGap';
 import { sampleInstanceBandHealth } from './instanceBandHealth';
 import { sampleWeaveSliderBind } from './weaveSliderBind';
 import { noteSessionVector3Alloc } from './sessionVector3Alloc';
+import { noteSessionMajorClamp } from './sessionMajorClamp';
 import {
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
@@ -13,9 +14,9 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc };
+export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp };
 
-export const STAGE = 363;
+export const STAGE = 364;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -28,11 +29,6 @@ export const INSTANCE_OFFSET_MIN = 4096;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 364,
-    title: 'session major-clamp gap at node cap',
-    note: 'Document major = 10 + idx * 2 at 16384. Living path already clamps. Do not rewrite the paste.',
-  },
-  {
     stage: 365,
     title: 'session phi still not advanced',
     note: 'Document that the session paste does not step phi. Living path already does. Do not rewrite the paste.',
@@ -41,6 +37,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     stage: 366,
     title: 'session infinity denom always >= 1',
     note: 'Document 1 + sin(theta)^2 never zero. No paste rewrite. Do not invent a session case.',
+  },
+  {
+    stage: 367,
+    title: 'session triangular y uses idx % 3',
+    note: 'Document the lattice y term. Living path already matches. Do not rewrite the paste.',
   },
 ] as const;
 
@@ -59,6 +60,7 @@ export function chatKernelFourGovernors() {
     instanceBand: true,
     weaveBind: true,
     vector3AllocNote: true,
+    majorClampNote: true,
   };
 }
 
@@ -130,6 +132,7 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
   const hud = chatKernelHudCatalogBind();
   const weaveBind = sampleWeaveSliderBind(hud.catalog, hud.band);
   const vector3 = noteSessionVector3Alloc();
+  const majorClamp = noteSessionMajorClamp();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
@@ -149,9 +152,10 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     instanceBandOk: band.ok,
     weaveBindOk: weaveBind.ok,
     vector3AllocOk: vector3.ok,
+    majorClampOk: majorClamp.ok,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 364,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 365,
   };
 }
 
@@ -163,6 +167,7 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
   const hud = chatKernelHudCatalogBind();
   const weaveBind = sampleWeaveSliderBind(hud.catalog, hud.band);
   const vector3 = noteSessionVector3Alloc(sessionSource);
+  const majorClamp = noteSessionMajorClamp(sessionSource);
   return {
     current: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
@@ -176,6 +181,8 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
     weaveBindOk: weaveBind.ok,
     vector3,
     vector3AllocOk: vector3.ok,
+    majorClamp,
+    majorClampOk: majorClamp.ok,
     heartbeat: chatKernelHeartbeatMutation(),
     scratchLerp: typeof reuseSessionLerpTarget === 'function',
     envelope,
