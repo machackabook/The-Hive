@@ -11,10 +11,10 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **347** — 2026-10-01T08:07Z (2026-10-01 03:07 CDT)
+- Stage: **348** — 2026-10-01T15:07Z (2026-10-01 10:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after sibling pulses Cryptic-Heartbeat @ 2026-10-01T07:08Z and ENCLAVE-ADAM-REUNITED hop 310 @ 2026-10-01T06:08Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive README hop: 346 @ 2026-10-01T05:07Z
+- This hop: README quality compound after sibling pulses Cryptic-Heartbeat hop 318 @ 2026-10-01T13:11Z and ENCLAVE-ADAM-REUNITED hop 312 @ 2026-10-01T12:09Z. Head at stamp time was Stage 358 public signed kernel envelope `5c8df08` (no secrets). Cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive README hop: 347 @ 2026-10-01T08:07Z
 - Next hour: continuity-ledger-cycle then other recently updated surfaces
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` / `CONTINUUM-GITHUB-MESH` is the ethereal mirror. Bidirectional sync is operator-gated.
@@ -30,9 +30,10 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock aligned to the live sibling pulses (ENCLAVE 06:08Z, Cryptic-Heartbeat 07:08Z, Hive 08:07Z).
+- Waterfall clock aligned to the live sibling pulses (ENCLAVE hop 312 @ 12:09Z, Cryptic-Heartbeat hop 318 @ 13:11Z, Hive 15:07Z).
 - Local verify path kept explicit: `scripts/env-check.sh`, `npm install`, `npx tsc --noEmit`.
 - HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device.
+- Stage 358 kernel envelope noted as provenance only. This hop does not replace that commit.
 
 ## Speedway
 
@@ -55,9 +56,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED — pulsed 2026-10-01T06:08Z hop 310
-2. Cryptic-Heartbeat — pulsed 2026-10-01T07:08Z
-3. The-Hive — **347 this hop**
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-10-01T12:09Z hop 312
+2. Cryptic-Heartbeat — pulsed 2026-10-01T13:11Z hop 318
+3. The-Hive — **348 this hop**
 4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
 6. gaia-visualizer
