@@ -1,6 +1,6 @@
 /**
  * Verbatim chat-kernel update(t) contract shared with gaia-visualizer.
- * Stage 357: live chat (2026-10-01 09:07 CDT) reconfirmed session paste hash beec41f1. Scratch lerp lives in sessionScratchLerp.ts.
+ * Stage 358: live chat (2026-10-01 10:06 CDT) reconfirmed session paste hash beec41f1. Scratch lerp lives in sessionScratchLerp.ts.
  * Living path: phi weave, uniform guards, reused lerp, applyChatKernelUniforms, advanceAndEvaluateChatKernel, applyChatKernelTarget, blendChatKernelPositions, wrapChatKernelAngle, clampChatKernelRadii, selectChatKernelGeometry, stepChatKernelNode, chatKernelPulse, energy/freeze, optional uEnergy.
  * Enhanced session pin reuses _kernelTarget (no per-frame Vector3 alloc).
  * Runtime extras stay in evaluateChatKernel: klein, hopf, figure8, trefoil, mobius.
@@ -14,7 +14,7 @@ export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangul
 export const CHAT_KERNEL_GEOMETRIES = ['torus', 'infinity', 'hamiltonian', 'triangular', 'klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const CHAT_KERNEL_SOURCE_HASH = '7cd81012';
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
-export const STAGE = 357;
+export const STAGE = 358;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const INSTANCE_OFFSET_MIN = 4096;
 export const NODE_CAP = 16384;
@@ -404,6 +404,6 @@ export function confirmSessionKernel() {
     gpuAutoThreshold: GPU_AUTO_THRESHOLD,
     instanceOffsetMin: INSTANCE_OFFSET_MIN,
     nodeCap: NODE_CAP,
-    note: 'Session paste 2026-10-01 09:07 CDT reconfirmed beec41f1. Stage 357. Scratch lerp added. Blend and extras stay runtime-only.',
+    note: 'Session paste 2026-10-01 10:06 CDT reconfirmed beec41f1. Stage 358 public envelope. Scratch lerp held. Blend and extras stay runtime-only.',
   };
 }
