@@ -1,13 +1,15 @@
-/** Stage 352 compiled next-stage queue. Session switch stays four-case (beec41f1). */
+/** Stage 357 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 09:07 CDT. */
+import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import {
-  STAGE as PINNED_STAGE,
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
   chatKernelLerpAlpha,
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export const STAGE = 352;
+export { reuseSessionLerpTarget, SESSION_LERP };
+
+export const STAGE = 357;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -19,14 +21,19 @@ export const NODE_CAP = 16384;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 353,
-    title: 'GPU/TF extras parity',
-    note: 'TF/shader extras share CPU formulas. No Vector3 in the hot path. Still off session switch.',
+    stage: 358,
+    title: 'signed kernel frame hop',
+    note: 'Authenticated kernel-frame hop. No secrets in envelope. Session switch stays four-case.',
   },
   {
-    stage: 14,
-    title: 'memory engrams Drive folder',
-    note: 'Memory engrams into Drive folder CRYPTIC-HEARTBEAT-NEXUS-ROOT (no secrets).',
+    stage: 359,
+    title: 'public-band fidelity sample',
+    note: 'Sample fidelity on the public band after signed frames land. Extras stay off session.',
+  },
+  {
+    stage: 360,
+    title: 'session phi-gap report',
+    note: 'Document that the session paste does not advance phi. Living weave stays 0.007 * toroidalWeave.',
   },
 ] as const;
 
@@ -36,6 +43,8 @@ export function chatKernelFourGovernors() {
     living: CHAT_KERNEL_LIVING_HASH,
     gpu: GPU_AUTO_THRESHOLD,
     cap: NODE_CAP,
+    sessionLerp: SESSION_LERP,
+    scratchLerp: true,
   };
 }
 
@@ -112,16 +121,16 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     ws: true,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
     extrasOffSession: true,
+    scratchLerp: true,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 353,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 358,
   };
 }
 
 export function compileChatKernelNextStages() {
   return {
     current: STAGE,
-    pinnedSessionStage: PINNED_STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
     living: CHAT_KERNEL_LIVING_HASH,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
@@ -130,6 +139,7 @@ export function compileChatKernelNextStages() {
     sliders: chatKernelWeaveSliders(),
     hud: chatKernelHudCatalogBind(),
     heartbeat: chatKernelHeartbeatMutation(),
+    scratchLerp: typeof reuseSessionLerpTarget === 'function',
     next: CHAT_KERNEL_NEXT_STAGES.map((row) => ({ ...row })),
   };
 }
@@ -157,5 +167,5 @@ export function pairBlendChatKernelGeometries(
 }
 
 export function chatKernelPairLerp(pull = 1) {
-  return chatKernelLerpAlpha(pull, 0.05);
+  return chatKernelLerpAlpha(pull, SESSION_LERP);
 }
