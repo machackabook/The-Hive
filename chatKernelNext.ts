@@ -1,4 +1,4 @@
-/** Stage 365 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 17:07 CDT. */
+/** Stage 366 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 18:07 CDT. */
 import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import { publicKernelEnvelope, assertPublicEnvelope } from './publicKernelEnvelope';
 import { samplePublicBandFidelity } from './publicBandFidelity';
@@ -8,6 +8,7 @@ import { sampleWeaveSliderBind } from './weaveSliderBind';
 import { noteSessionVector3Alloc } from './sessionVector3Alloc';
 import { noteSessionMajorClamp } from './sessionMajorClamp';
 import { noteSessionPhiStill } from './sessionPhiStill';
+import { noteSessionInfinityDenom } from './sessionInfinityDenom';
 import {
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
@@ -15,9 +16,9 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill };
+export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill, noteSessionInfinityDenom };
 
-export const STAGE = 365;
+export const STAGE = 366;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -30,11 +31,6 @@ export const INSTANCE_OFFSET_MIN = 4096;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 366,
-    title: 'session infinity denom always >= 1',
-    note: 'Document 1 + sin(theta)^2 never zero. No paste rewrite. Do not invent a session case.',
-  },
-  {
     stage: 367,
     title: 'session triangular y uses idx % 3',
     note: 'Document the lattice y term. Living path already matches. Do not rewrite the paste.',
@@ -43,6 +39,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     stage: 368,
     title: 'session hamiltonian ignores phi and minor',
     note: 'Document that the hamiltonian case uses major only. Do not rewrite the paste.',
+  },
+  {
+    stage: 369,
+    title: 'session torus reuses the same phi',
+    note: 'Document cos(phi) and both sin(phi) share one unread phi. Do not rewrite the paste.',
   },
 ] as const;
 
@@ -63,6 +64,7 @@ export function chatKernelFourGovernors() {
     vector3AllocNote: true,
     majorClampNote: true,
     phiStillNote: true,
+    infinityDenomNote: true,
   };
 }
 
@@ -136,6 +138,7 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
   const vector3 = noteSessionVector3Alloc();
   const majorClamp = noteSessionMajorClamp();
   const phiStill = noteSessionPhiStill();
+  const infinityDenom = noteSessionInfinityDenom();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
@@ -157,9 +160,10 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     vector3AllocOk: vector3.ok,
     majorClampOk: majorClamp.ok,
     phiStillOk: phiStill.ok,
+    infinityDenomOk: infinityDenom.ok,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 366,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 367,
   };
 }
 
@@ -173,6 +177,7 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
   const vector3 = noteSessionVector3Alloc(sessionSource);
   const majorClamp = noteSessionMajorClamp(sessionSource);
   const phiStill = noteSessionPhiStill(sessionSource);
+  const infinityDenom = noteSessionInfinityDenom(sessionSource);
   return {
     current: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
@@ -190,6 +195,8 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
     majorClampOk: majorClamp.ok,
     phiStill,
     phiStillOk: phiStill.ok,
+    infinityDenom,
+    infinityDenomOk: infinityDenom.ok,
     heartbeat: chatKernelHeartbeatMutation(),
     scratchLerp: typeof reuseSessionLerpTarget === 'function',
     envelope,
