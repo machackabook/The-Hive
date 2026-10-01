@@ -1,8 +1,8 @@
-/** Stage 349 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
+/** Stage 352 living ledger seed + token-free authenticated envelope. Session switch unchanged. */
 import { chatKernelPulse, PULSE_SESSION_HASH } from './chatKernelPulse';
-import { CHAT_KERNEL_NEXT_STAGES, STAGE as NEXT_STAGE } from './chatKernelNext';
+import { CHAT_KERNEL_NEXT_STAGES, STAGE as NEXT_STAGE, chatKernelFourGovernors } from './chatKernelNext';
 
-export const LEDGER_STAGE = 349;
+export const LEDGER_STAGE = 352;
 export const LEDGER_SESSION_HASH = PULSE_SESSION_HASH;
 export const LEDGER_EVENT = 'ledger_pulse';
 export const LEDGER_FREEZE_BELOW = 0.12;
@@ -43,6 +43,7 @@ export function chatKernelLedgerSeed(
     ...pulse,
     stage: LEDGER_STAGE,
     event: LEDGER_EVENT,
+    governors: chatKernelFourGovernors(),
     sheetCount,
     sheetMatch: sheets.match,
     authenticated,
@@ -56,11 +57,12 @@ export function chatKernelLedgerEnvelope(
   seed: ReturnType<typeof chatKernelLedgerSeed> | null | undefined,
 ) {
   const src = seed || chatKernelLedgerSeed(null, null);
-  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 350;
+  const next = CHAT_KERNEL_NEXT_STAGES && CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 353;
   return {
     event: LEDGER_EVENT,
     stage: LEDGER_STAGE,
     session: LEDGER_SESSION_HASH,
+    governors: src.governors || chatKernelFourGovernors(),
     energy: Number.isFinite(src.energy) ? src.energy : 0,
     frozen: !!src.frozen,
     geometry: src.geometry || 'torus',
@@ -70,6 +72,7 @@ export function chatKernelLedgerEnvelope(
     sheetMatch: !!src.sheetMatch,
     authenticated: !!src.authenticated,
     ready: !!src.ready,
+    tokenInEnvelope: false,
     next,
     compiled: NEXT_STAGE,
   };

@@ -1,4 +1,4 @@
-/** Stage 351 compiled next-stage queue. Session switch stays four-case (beec41f1). */
+/** Stage 352 compiled next-stage queue. Session switch stays four-case (beec41f1). */
 import {
   STAGE as PINNED_STAGE,
   CHAT_KERNEL_SESSION_HASH,
@@ -7,19 +7,21 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export const STAGE = 351;
+export const STAGE = 352;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
 export const CHAT_KERNEL_PUBLIC_BAND = 'hamiltoniansingularity.ai';
 export const CHAT_KERNEL_PUBLIC_BAND_READY = true;
 export const CHAT_KERNEL_RUNTIME_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
+export const GPU_AUTO_THRESHOLD = 1024;
+export const NODE_CAP = 16384;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 352,
-    title: 'HeartbeatScan 4-gov + ledger_pulse',
-    note: 'HeartbeatScan on HTTP mutation + WS + authenticated ledger_pulse. Token stays in secrets only.',
+    stage: 353,
+    title: 'GPU/TF extras parity',
+    note: 'TF/shader extras share CPU formulas. No Vector3 in the hot path. Still off session switch.',
   },
   {
     stage: 14,
@@ -27,6 +29,15 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     note: 'Memory engrams into Drive folder CRYPTIC-HEARTBEAT-NEXUS-ROOT (no secrets).',
   },
 ] as const;
+
+export function chatKernelFourGovernors() {
+  return {
+    session: CHAT_KERNEL_SESSION_HASH,
+    living: CHAT_KERNEL_LIVING_HASH,
+    gpu: GPU_AUTO_THRESHOLD,
+    cap: NODE_CAP,
+  };
+}
 
 export function chatKernelExtrasParity() {
   return {
@@ -88,18 +99,22 @@ export function chatKernelHudCatalogBind(toroidalWeave = 1, gravityPull = 1) {
 
 export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: number } | null) {
   const src = scan || {};
+  const gov = chatKernelFourGovernors();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
-    session: CHAT_KERNEL_SESSION_HASH,
-    living: CHAT_KERNEL_LIVING_HASH,
+    session: gov.session,
+    living: gov.living,
+    gpu: gov.gpu,
+    cap: gov.cap,
+    governors: gov,
     http: true,
     ws: true,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
     extrasOffSession: true,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 352,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 353,
   };
 }
 
@@ -110,6 +125,7 @@ export function compileChatKernelNextStages() {
     session: CHAT_KERNEL_SESSION_HASH,
     living: CHAT_KERNEL_LIVING_HASH,
     geometries: [...CHAT_KERNEL_CHAT_GEOMETRIES],
+    governors: chatKernelFourGovernors(),
     extras: chatKernelExtrasParity(),
     sliders: chatKernelWeaveSliders(),
     hud: chatKernelHudCatalogBind(),
