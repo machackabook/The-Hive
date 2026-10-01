@@ -1,7 +1,8 @@
-/** Stage 359 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 11:32 CDT. */
+/** Stage 360 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 12:12 CDT. */
 import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import { publicKernelEnvelope, assertPublicEnvelope } from './publicKernelEnvelope';
 import { samplePublicBandFidelity } from './publicBandFidelity';
+import { reportSessionPhiGap } from './sessionPhiGap';
 import {
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
@@ -9,9 +10,9 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity };
+export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap };
 
-export const STAGE = 359;
+export const STAGE = 360;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -20,13 +21,9 @@ export const CHAT_KERNEL_PUBLIC_BAND_READY = true;
 export const CHAT_KERNEL_RUNTIME_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 export const GPU_AUTO_THRESHOLD = 1024;
 export const NODE_CAP = 16384;
+export const INSTANCE_OFFSET_MIN = 4096;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
-  {
-    stage: 360,
-    title: 'session phi-gap report',
-    note: 'Document that the session paste does not advance phi. Living weave stays 0.007 * toroidalWeave.',
-  },
   {
     stage: 361,
     title: 'instance-band health sample',
@@ -37,6 +34,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     title: 'weave-slider public-band bind check',
     note: 'Confirm HUD catalog still binds four session lanes only.',
   },
+  {
+    stage: 363,
+    title: 'residual session Vector3 allocation note',
+    note: 'Document that the session paste still allocates THREE.Vector3. Do not invent a session case.',
+  },
 ] as const;
 
 export function chatKernelFourGovernors() {
@@ -45,10 +47,12 @@ export function chatKernelFourGovernors() {
     living: CHAT_KERNEL_LIVING_HASH,
     gpu: GPU_AUTO_THRESHOLD,
     cap: NODE_CAP,
+    instanceOffsetMin: INSTANCE_OFFSET_MIN,
     sessionLerp: SESSION_LERP,
     scratchLerp: true,
     publicEnvelope: true,
     fidelitySample: true,
+    phiGapReport: true,
   };
 }
 
@@ -115,6 +119,7 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
   const gov = chatKernelFourGovernors();
   const envelope = publicKernelEnvelope({ gravityPull: 1, toroidalWeave: 1 });
   const fidelity = samplePublicBandFidelity();
+  const phiGap = reportSessionPhiGap();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
@@ -130,15 +135,17 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     scratchLerp: true,
     publicEnvelope: assertPublicEnvelope(envelope).ok,
     fidelityOk: fidelity.ok,
+    phiGapOk: phiGap.ok,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 360,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 361,
   };
 }
 
-export function compileChatKernelNextStages() {
+export function compileChatKernelNextStages(sessionSource?: string | null) {
   const envelope = publicKernelEnvelope();
   const fidelity = samplePublicBandFidelity();
+  const phiGap = reportSessionPhiGap(sessionSource);
   return {
     current: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
@@ -154,6 +161,8 @@ export function compileChatKernelNextStages() {
     envelopeOk: assertPublicEnvelope(envelope).ok,
     fidelity,
     fidelityOk: fidelity.ok,
+    phiGap,
+    phiGapOk: phiGap.ok,
     next: CHAT_KERNEL_NEXT_STAGES.map((row) => ({ ...row })),
   };
 }
