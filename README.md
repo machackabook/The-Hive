@@ -11,16 +11,16 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **345** — 2026-09-30T14:13Z (2026-09-30 09:13 CDT)
+- Stage: **346** — 2026-10-01T05:07Z (2026-10-01 00:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after sibling pulses Cryptic-Heartbeat @ 2026-09-30T14:11Z and ENCLAVE-ADAM-REUNITED @ 2026-09-30T10:08Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive README hop: 344 @ 2026-09-30T12:11Z
-- Next hour: continuity-ledger-cycle
+- This hop: README quality compound after sibling pulses Cryptic-Heartbeat hop 316 @ 2026-10-01T04:07Z and ENCLAVE-ADAM-REUNITED hop 310 @ 2026-10-01T03:07Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive README hop: 345 @ 2026-09-30T14:13Z
+- Next hour: continuity-ledger-cycle then other recently updated surfaces
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` / `CONTINUUM-GITHUB-MESH` is the ethereal mirror. Bidirectional sync is operator-gated.
 - Equalizer: format-only; no history rewrite.
 - Security: no secrets in tree; tokens stay in GitHub Secrets.
-- Open issues: 10 — queued review, not auto-merged.
+- Open issues: queued review, not auto-merged.
 
 ## Compounding growth
 
@@ -49,9 +49,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED — pulsed 2026-09-30T10:08Z
-2. Cryptic-Heartbeat — pulsed 2026-09-30T14:11Z
-3. The-Hive — **345 this hop**
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-10-01T03:07Z hop 310
+2. Cryptic-Heartbeat — pulsed 2026-10-01T04:07Z hop 316
+3. The-Hive — **346 this hop**
 4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
 6. gaia-visualizer
