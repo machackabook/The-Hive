@@ -1,0 +1,9 @@
+{
+  "stage": 354,
+  "sessionHash": "beec41f1",
+  "livingHash": "7cd81012",
+  "geometries": ["infinity", "hamiltonian", "triangular", "torus"],
+  "paste": "2026-09-30 21:06 CDT",
+  "next": [355, 356],
+  "note": "Session switch unchanged four-case. GPU/TF extras parity compiled in gaia-visualizer."
+}
