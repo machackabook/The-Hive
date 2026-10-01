@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 355. Connecting chat 2026-09-30 22:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 355;
+/** Pinned session paste. Stage 356. Connecting chat 2026-09-30 23:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 356;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -7,6 +7,7 @@ export const NODE_CAP = 16384;
 export const CHAT_KERNEL_ENERGY_MIN = 0.05;
 export const CHAT_KERNEL_ENERGY_MAX = 4;
 export const CHAT_KERNEL_FREEZE_BELOW = 0.12;
+export const CHAT_KERNEL_ENGRAM_FOLDER = 'CRYPTIC-HEARTBEAT-NEXUS-ROOT';
 export const CHAT_KERNEL_SESSION_SOURCE = `update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
@@ -164,11 +165,32 @@ export function chatKernelLedgerEnvelope(seed?: {
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
     tokenInEnvelope: false,
-    next: 356,
+    next: 357,
   };
 }
 
-/** Stage 355 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
+export function chatKernelMemoryEngram(seed?: {
+  energy?: number;
+  geometry?: string;
+  frozen?: boolean;
+}) {
+  const src = seed || {};
+  const energy = Number.isFinite(src.energy) ? (src.energy as number) : 0;
+  return {
+    event: 'memory_engram',
+    stage: STAGE,
+    folder: CHAT_KERNEL_ENGRAM_FOLDER,
+    session: CHAT_KERNEL_SESSION_HASH,
+    geometry: src.geometry || 'torus',
+    energy,
+    frozen: src.frozen ?? shouldFreezeChatKernel(energy),
+    secrets: false,
+    tokenInEnvelope: false,
+    next: 357,
+  };
+}
+
+/** Stage 356 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD + memory engram. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
