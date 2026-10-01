@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 352. Connecting chat 2026-09-30 19:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 352;
+/** Pinned session paste. Stage 355. Connecting chat 2026-09-30 22:06 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 355;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -164,11 +164,11 @@ export function chatKernelLedgerEnvelope(seed?: {
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
     tokenInEnvelope: false,
-    next: 353,
+    next: 356,
   };
 }
 
-/** Stage 352 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
+/** Stage 355 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
