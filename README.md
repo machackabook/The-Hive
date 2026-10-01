@@ -11,10 +11,10 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **346** — 2026-10-01T05:07Z (2026-10-01 00:07 CDT)
+- Stage: **347** — 2026-10-01T08:07Z (2026-10-01 03:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after sibling pulses Cryptic-Heartbeat hop 316 @ 2026-10-01T04:07Z and ENCLAVE-ADAM-REUNITED hop 310 @ 2026-10-01T03:07Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive README hop: 345 @ 2026-09-30T14:13Z
+- This hop: README quality compound after sibling pulses Cryptic-Heartbeat @ 2026-10-01T07:08Z and ENCLAVE-ADAM-REUNITED hop 310 @ 2026-10-01T06:08Z. Cascade.yml left intact. No extra hourly YAML. No secrets written.
+- Prior Hive README hop: 346 @ 2026-10-01T05:07Z
 - Next hour: continuity-ledger-cycle then other recently updated surfaces
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones.
 - Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` / `CONTINUUM-GITHUB-MESH` is the ethereal mirror. Bidirectional sync is operator-gated.
@@ -27,6 +27,12 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 Each hop compounds prior quality. Tiers climb toward 100% perfect. Fail closed on regression. T6 100% is refused as static; always seek the next unknown.
 
 Current score for this surface: **99% (T5)**.
+
+What this hop added, without rewriting prior stages:
+
+- Waterfall clock aligned to the live sibling pulses (ENCLAVE 06:08Z, Cryptic-Heartbeat 07:08Z, Hive 08:07Z).
+- Local verify path kept explicit: `scripts/env-check.sh`, `npm install`, `npx tsc --noEmit`.
+- HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device.
 
 ## Speedway
 
@@ -49,9 +55,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED — pulsed 2026-10-01T03:07Z hop 310
-2. Cryptic-Heartbeat — pulsed 2026-10-01T04:07Z hop 316
-3. The-Hive — **346 this hop**
+1. ENCLAVE-ADAM-REUNITED — pulsed 2026-10-01T06:08Z hop 310
+2. Cryptic-Heartbeat — pulsed 2026-10-01T07:08Z
+3. The-Hive — **347 this hop**
 4. continuity-ledger-cycle ← next hour
 5. tdoc-ledgertrove
 6. gaia-visualizer
