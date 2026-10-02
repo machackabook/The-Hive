@@ -1,4 +1,4 @@
-/** Stage 368 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 20:08 CDT. */
+/** Stage 369 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-01 21:07 CDT. */
 import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import { publicKernelEnvelope, assertPublicEnvelope } from './publicKernelEnvelope';
 import { samplePublicBandFidelity } from './publicBandFidelity';
@@ -11,6 +11,7 @@ import { noteSessionPhiStill } from './sessionPhiStill';
 import { noteSessionInfinityDenom } from './sessionInfinityDenom';
 import { noteSessionTriangularLattice } from './sessionTriangularLattice';
 import { noteSessionHamiltonianIgnore } from './sessionHamiltonianIgnore';
+import { noteSessionTorusPhiReuse } from './sessionTorusPhiReuse';
 import {
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
@@ -18,9 +19,9 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill, noteSessionInfinityDenom, noteSessionTriangularLattice, noteSessionHamiltonianIgnore };
+export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill, noteSessionInfinityDenom, noteSessionTriangularLattice, noteSessionHamiltonianIgnore, noteSessionTorusPhiReuse };
 
-export const STAGE = 368;
+export const STAGE = 369;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -33,11 +34,6 @@ export const INSTANCE_OFFSET_MIN = 4096;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 369,
-    title: 'session torus reuses the same phi',
-    note: 'Document cos(phi) and both sin(phi) share one unread phi. Do not rewrite the paste.',
-  },
-  {
     stage: 370,
     title: 'session triangular floor snaps theta to 2pi/3',
     note: 'Document tAngle floor snap. Living path already matches. Do not rewrite the paste.',
@@ -46,6 +42,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     stage: 371,
     title: 'session infinity y shares the torus tube formula',
     note: 'Document minor * sin(phi) * sin(t * 0.5 + idx) on infinity y. Do not rewrite the paste.',
+  },
+  {
+    stage: 372,
+    title: 'session default falls through to torus',
+    note: 'Document case torus / default share one body. Do not rewrite the paste.',
   },
 ] as const;
 
@@ -69,6 +70,7 @@ export function chatKernelFourGovernors() {
     infinityDenomNote: true,
     triangularLatticeNote: true,
     hamiltonianIgnoreNote: true,
+    torusPhiReuseNote: true,
   };
 }
 
@@ -145,6 +147,7 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
   const infinityDenom = noteSessionInfinityDenom();
   const triangularLattice = noteSessionTriangularLattice();
   const hamiltonianIgnore = noteSessionHamiltonianIgnore();
+  const torusPhiReuse = noteSessionTorusPhiReuse();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
@@ -169,9 +172,10 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     infinityDenomOk: infinityDenom.ok,
     triangularLatticeOk: triangularLattice.ok,
     hamiltonianIgnoreOk: hamiltonianIgnore.ok,
+    torusPhiReuseOk: torusPhiReuse.ok,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 369,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 370,
   };
 }
 
@@ -188,6 +192,7 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
   const infinityDenom = noteSessionInfinityDenom(sessionSource);
   const triangularLattice = noteSessionTriangularLattice(sessionSource);
   const hamiltonianIgnore = noteSessionHamiltonianIgnore(sessionSource);
+  const torusPhiReuse = noteSessionTorusPhiReuse(sessionSource);
   return {
     current: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
@@ -211,6 +216,8 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
     triangularLatticeOk: triangularLattice.ok,
     hamiltonianIgnore,
     hamiltonianIgnoreOk: hamiltonianIgnore.ok,
+    torusPhiReuse,
+    torusPhiReuseOk: torusPhiReuse.ok,
     heartbeat: chatKernelHeartbeatMutation(),
     scratchLerp: typeof reuseSessionLerpTarget === 'function',
     envelope,
