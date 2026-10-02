@@ -1,10 +1,10 @@
 {
-  "stage": 365,
+  "stage": 373,
   "sessionHash": "beec41f1",
   "livingHash": "7cd81012",
   "geometries": ["infinity", "hamiltonian", "triangular", "torus"],
-  "paste": "2026-10-01 17:07 CDT",
-  "next": [366, 367, 368],
+  "paste": "2026-10-02 11:08 CDT",
+  "next": [374, 375, 376],
   "engramFolder": "CRYPTIC-HEARTBEAT-NEXUS-ROOT",
-  "note": "Session switch unchanged four-case. Stage 365 documents that the paste reads phi and does not advance it. Living path already steps phi. Paste not rewritten."
+  "note": "Session switch unchanged four-case. Stage 373 documents that the triangular minor ripple keeps raw theta * 5. Only tAngle is floored. Living path already matches. Paste not rewritten."
 }

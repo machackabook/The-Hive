@@ -1,4 +1,4 @@
-/** Stage 372 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-02 09:09 CDT. */
+/** Stage 373 compiled next-stage queue. Session switch stays four-case (beec41f1). Connecting chat 2026-10-02 11:08 CDT. */
 import { reuseSessionLerpTarget, SESSION_LERP } from './sessionScratchLerp';
 import { publicKernelEnvelope, assertPublicEnvelope } from './publicKernelEnvelope';
 import { samplePublicBandFidelity } from './publicBandFidelity';
@@ -15,6 +15,7 @@ import { noteSessionTorusPhiReuse } from './sessionTorusPhiReuse';
 import { noteSessionTriangularFloor } from './sessionTriangularFloor';
 import { noteSessionInfinityTube } from './sessionInfinityTube';
 import { noteSessionTorusFallthrough } from './sessionTorusFallthrough';
+import { noteSessionTriangularRipple } from './sessionTriangularRipple';
 import {
   CHAT_KERNEL_SESSION_HASH,
   CHAT_KERNEL_CHAT_GEOMETRIES,
@@ -22,9 +23,9 @@ import {
   sanitizeChatKernelScalar,
 } from './chatKernelSources';
 
-export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill, noteSessionInfinityDenom, noteSessionTriangularLattice, noteSessionHamiltonianIgnore, noteSessionTorusPhiReuse, noteSessionTriangularFloor, noteSessionInfinityTube, noteSessionTorusFallthrough };
+export { reuseSessionLerpTarget, SESSION_LERP, publicKernelEnvelope, assertPublicEnvelope, samplePublicBandFidelity, reportSessionPhiGap, sampleInstanceBandHealth, sampleWeaveSliderBind, noteSessionVector3Alloc, noteSessionMajorClamp, noteSessionPhiStill, noteSessionInfinityDenom, noteSessionTriangularLattice, noteSessionHamiltonianIgnore, noteSessionTorusPhiReuse, noteSessionTriangularFloor, noteSessionInfinityTube, noteSessionTorusFallthrough, noteSessionTriangularRipple };
 
-export const STAGE = 372;
+export const STAGE = 373;
 export const CHAT_KERNEL_LIVING_HASH = '7cd81012';
 export const CHAT_KERNEL_PANEL_COUNT = 19;
 export const CHAT_KERNEL_HUD_BUS = 'quine-weave';
@@ -37,11 +38,6 @@ export const INSTANCE_OFFSET_MIN = 4096;
 
 export const CHAT_KERNEL_NEXT_STAGES = [
   {
-    stage: 373,
-    title: 'session triangular minor ripple keeps raw theta * 5',
-    note: 'Document cos/sin(theta * 5) is not floored. Do not rewrite the paste.',
-  },
-  {
     stage: 374,
     title: 'session infinity scale is major * 1.5',
     note: 'Document denom = 1 + sin(theta)^2 and scale = major * 1.5. Do not rewrite the paste.',
@@ -50,6 +46,11 @@ export const CHAT_KERNEL_NEXT_STAGES = [
     stage: 375,
     title: 'session hamiltonian y is hScale * sin(theta * 3) + sin(t) * 2',
     note: 'Document the y term only. Do not rewrite the paste.',
+  },
+  {
+    stage: 376,
+    title: 'session triangular y shelf is (idx % 3 - 1) * major * 0.5 + sin(t) * minor',
+    note: 'Document the shelf only. Do not rewrite the paste.',
   },
 ] as const;
 
@@ -77,6 +78,7 @@ export function chatKernelFourGovernors() {
     triangularFloorNote: true,
     infinityTubeNote: true,
     torusFallthroughNote: true,
+    triangularRippleNote: true,
   };
 }
 
@@ -157,6 +159,7 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
   const triangularFloor = noteSessionTriangularFloor();
   const infinityTube = noteSessionInfinityTube();
   const torusFallthrough = noteSessionTorusFallthrough();
+  const triangularRipple = noteSessionTriangularRipple();
   return {
     event: 'heartbeat_mutation' as const,
     stage: STAGE,
@@ -185,9 +188,10 @@ export function chatKernelHeartbeatMutation(scan?: { frozen?: boolean; energy?: 
     triangularFloorOk: triangularFloor.ok,
     infinityTubeOk: infinityTube.ok,
     torusFallthroughOk: torusFallthrough.ok,
+    triangularRippleOk: triangularRipple.ok,
     frozen: !!src.frozen,
     energy: Number.isFinite(src.energy) ? (src.energy as number) : null,
-    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 373,
+    next: CHAT_KERNEL_NEXT_STAGES[0] ? CHAT_KERNEL_NEXT_STAGES[0].stage : 374,
   };
 }
 
@@ -208,6 +212,7 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
   const triangularFloor = noteSessionTriangularFloor(sessionSource);
   const infinityTube = noteSessionInfinityTube(sessionSource);
   const torusFallthrough = noteSessionTorusFallthrough(sessionSource);
+  const triangularRipple = noteSessionTriangularRipple(sessionSource);
   return {
     current: STAGE,
     session: CHAT_KERNEL_SESSION_HASH,
@@ -239,6 +244,8 @@ export function compileChatKernelNextStages(sessionSource?: string | null) {
     infinityTubeOk: infinityTube.ok,
     torusFallthrough,
     torusFallthroughOk: torusFallthrough.ok,
+    triangularRipple,
+    triangularRippleOk: triangularRipple.ok,
     heartbeat: chatKernelHeartbeatMutation(),
     scratchLerp: typeof reuseSessionLerpTarget === 'function',
     envelope,
