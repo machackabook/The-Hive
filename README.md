@@ -11,13 +11,13 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **349** — 2026-10-01T17:12Z (2026-10-01 12:12 CDT)
+- Stage: **355** — 2026-10-02T02:12Z (2026-10-01 21:12 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README quality compound after sibling pulse Cryptic-Heartbeat hop 319 @ 2026-10-01T16:49Z. Prior Hive hop 348 @ 2026-10-01T15:07Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written.
-- Prior Hive README hop: 348 @ 2026-10-01T15:07Z
-- Next hour: continuity-ledger-cycle then other recently updated surfaces
+- This hop: README env-check clarity after sibling pulse hamiltonian-incursion hop 351 @ 2026-10-01T21:10 CDT. Prior Hive hop 349 @ 2026-10-01T17:12Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
+- Prior Hive README hop: 349 @ 2026-10-01T17:12Z
+- Next in operator waterfall: Cryptic-Heartbeat
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy. Do not multiply YAML clones. Lint still requires README, SECURITY.md, ledger stamp, and the numeral.
-- Drive mesh: GitHub remains the versioned singularity. Existing folder `Continuity-Cloud-Repos` / `CONTINUUM-GITHUB-MESH` is the ethereal mirror. Bidirectional sync is operator-gated.
+- Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
 - Equalizer: format-only; no history rewrite.
 - Security: no secrets in tree; tokens stay in GitHub Secrets.
 - Open issues: queued review, not auto-merged.
@@ -30,9 +30,9 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock aligned to the live sibling pulse (Cryptic-Heartbeat hop 319 @ 16:49Z, Hive 17:12Z).
-- Local verify path kept explicit: `scripts/env-check.sh`, `npm install`, `npx tsc --noEmit`.
-- HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device.
+- Waterfall clock aligned to the live sibling pulse (hamiltonian-incursion hop 351 @ 21:10 CDT, Hive 21:12 CDT).
+- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed.
+- HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device. This hop does not claim any device was rooted.
 - Cascade job `lint-docs` remains the health check. This hop does not edit workflow YAML.
 
 ## Speedway
@@ -50,23 +50,22 @@ npm install
 npx tsc --noEmit
 ```
 
-Fails closed on empty SHA or missing README.
+`scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine.
 
-Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives.
+Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
 ## Waterfall (one repo per hour)
 
-1. ENCLAVE-ADAM-REUNITED
-2. Cryptic-Heartbeat — pulsed 2026-10-01T16:49Z hop 319
-3. The-Hive — **349 this hop**
-4. continuity-ledger-cycle ← next hour
-5. tdoc-ledgertrove
+Operator rotation for this enhance lane:
+
+1. ENCLAVE-ADAM-REUNITED — hop 354 @ 2026-10-01T20:15 CDT
+2. continuity-engine-ssos — hop 353 @ 2026-10-01T19:13 CDT
+3. hamiltonian-incursion — hop 351 @ 2026-10-01T21:10 CDT (prior slot)
+4. The-Hive — **355 this hop**
+5. Cryptic-Heartbeat ← next
 6. gaia-visualizer
-7. nexus-repo-sync
-8. sovereign-ai-factory-ai-polyglot
-9. continuity-mesh-speedway
-10. hamiltonian-incursion
-11. living-bibliography-continuity-engine
+7. living-bibliography-continuity-engine
+8. continuity-ledger-cycle
 
 ## Attached HUD catalog (session 2026-09-30)
 
@@ -100,10 +99,10 @@ ADB / wireless-debug controls inside those HUDs are **UI simulations**. They do 
 ## Security posture
 
 - No secrets in tree. Tokens live in Actions secrets / device environment only.
-- Public projections must not contain credentials, OAuth tokens, cookies, private keys, or enclave secrets.
+- Public projections must not contain credentials, OAuth tokens, cookies, private keys, Tailscale keys, ADB pair codes, or enclave secrets.
 - Skeptical of network devices: catalog first, verify source, then act.
 - DIVERGED is a review state. No automatic merge, rebase, force-reset, or overwrite.
-- ADB / wireless debug surfaces in attached HTML HUDs are UI simulations unless the operator runs them on-device.
+- ADB / wireless debug surfaces in attached HTML HUDs are UI simulations unless the operator runs them on-device. This repository does not claim a device was rooted.
 
 Preserve. Enhance. Synthesize. Source code is the only trusted neighbor.
 
