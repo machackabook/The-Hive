@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **376** — 2026-10-03T14:10Z (2026-10-03 09:10 CDT)
+- Stage: **396** — 2026-10-03T20:07Z (2026-10-03 15:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt after sibling pulse Cryptic-Heartbeat hop 375 @ 2026-10-03T12:14Z (07:14 CDT) named The-Hive next. Prior Hive hop 373 @ 2026-10-03T08:09Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
-- Prior Hive README hop: 373 @ 2026-10-03T08:09Z
-- Sibling pulse that named this surface: Cryptic-Heartbeat hop 375 @ 2026-10-03T12:14Z. ENCLAVE-ADAM-REUNITED hop 374 @ 2026-10-03T11:14Z already closed. Not re-touched this hour.
+- This hop: README waterfall receipt after sibling pulse Cryptic-Heartbeat stage 393 @ 2026-10-03T19:08Z (14:08 CDT) closed the prior queue slot. Prior Hive hop 376 @ 2026-10-03T14:10Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
+- Prior Hive README hop: 376 @ 2026-10-03T14:10Z
+- Sibling pulse that named this surface: operator rotation after Cryptic-Heartbeat. ENCLAVE-ADAM-REUNITED hop 393 @ 2026-10-03T17:14Z already closed. continuity-engine-ssos hop 394 and hamiltonian-incursion hop 395 already closed. Not re-touched this hour.
 - Next in operator waterfall: continuity-ledger-cycle
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Verified this hop. Not rewritten.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -31,8 +31,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned to Cryptic-Heartbeat hop 375 @ 2026-10-03T12:14Z, which named The-Hive. Operator rotation after Cryptic-Heartbeat is The-Hive, then continuity-ledger-cycle. Last stamp here was hop 373 @ 08:09Z, so it is the hour's target.
-- Stale stage 373 left in place as provenance; stage 376 is append-only.
+- Waterfall clock realigned to Cryptic-Heartbeat stage 393 @ 2026-10-03T19:08Z. Operator rotation after Cryptic-Heartbeat is The-Hive, then continuity-ledger-cycle. Last stamp here was hop 376 @ 14:10Z, so it is the hour's target.
+- Stale stage 376 left in place as provenance; stage 396 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed. A non-zero exit means stop; do not install over a failed gate.
 - HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device. This hop does not claim any device was rooted.
 - Cascade job `lint-docs` remains the health check. This hop does not edit workflow YAML.
@@ -61,9 +61,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Operator rotation for this enhance lane:
 
-1. ENCLAVE-ADAM-REUNITED — hop 374 @ 2026-10-03T11:14Z (not re-touched)
-2. Cryptic-Heartbeat — hop 375 @ 2026-10-03T12:14Z (named the queue; not re-touched)
-3. The-Hive — **376 this hop**
+1. ENCLAVE-ADAM-REUNITED — hop 393 @ 2026-10-03T17:14Z (not re-touched)
+2. Cryptic-Heartbeat — stage 393 @ 2026-10-03T19:08Z (closed; not re-touched)
+3. The-Hive — **396 this hop**
 4. continuity-ledger-cycle ← next hour
 5. then other recently updated siblings (gaia-visualizer, living-bibliography-continuity-engine, continuity-engine-ssos, hamiltonian-incursion) — not this hour
 
