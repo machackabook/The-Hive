@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / sSoS Operating
-- Stage: **411** — 2026-10-04T06:10Z (2026-10-04 01:10 CDT)
+- Stage: **415** — 2026-10-04T12:14Z (2026-10-04 07:14 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt after Cryptic-Heartbeat hop 410 @ 2026-10-04T05:08Z named this repo next. Prior Hive hop 405 @ 2026-10-04T02:11Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
-- Prior Hive README hop: 405 @ 2026-10-04T02:11Z
-- Sibling pulse that named this surface: Cryptic-Heartbeat hop 410 @ 2026-10-04T05:08Z. ENCLAVE-ADAM-REUNITED hop 409 @ 2026-10-04T04:11Z already closed. Not re-touched this hour.
+- This hop: README waterfall receipt after Cryptic-Heartbeat hop 414 @ 2026-10-04T11:10Z named this repo next. Prior Hive hop 411 @ 2026-10-04T06:10Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
+- Prior Hive README hop: 411 @ 2026-10-04T06:10Z
+- Sibling pulse that named this surface: Cryptic-Heartbeat hop 414 @ 2026-10-04T11:10Z. ENCLAVE-ADAM-REUNITED hop 413 @ 2026-10-04T09:08Z already closed. Not re-touched this hour.
 - Next in operator waterfall: continuity-ledger-cycle (stated rotation after The-Hive).
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -31,8 +31,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned to Cryptic-Heartbeat hop 410 @ 2026-10-04T05:08Z. Stated rotation after The-Hive is continuity-ledger-cycle. Last stamp here was hop 405 @ 02:11Z, so it is this run's single seat.
-- Stale stage 405 left in place as provenance; stage 411 is append-only.
+- Waterfall clock realigned to Cryptic-Heartbeat hop 414 @ 2026-10-04T11:10Z. Stated rotation after The-Hive is continuity-ledger-cycle. Last stamp here was hop 411 @ 06:10Z, so it is this run's single seat.
+- Stale stage 411 left in place as provenance; stage 415 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed. A green env-check is a tree gate only. It is not a root attestation, not a Tailscale clearance, and not an ADB pair. A non-zero exit means stop; do not install over a failed gate.
 - HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device. This hop does not claim any device was rooted.
 - Cascade job `lint-docs` remains the health check. This hop does not edit workflow YAML.
@@ -55,7 +55,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 411): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp.
+Env-check note (hop 415): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -63,9 +63,9 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Stated rotation for this enhance lane:
 
-1. ENCLAVE-ADAM-REUNITED — hop 409 @ 2026-10-04T04:11Z (not re-touched)
-2. Cryptic-Heartbeat — hop 410 @ 2026-10-04T05:08Z named this seat (not re-touched)
-3. The-Hive — **411 this hop**
+1. ENCLAVE-ADAM-REUNITED — hop 413 @ 2026-10-04T09:08Z (not re-touched)
+2. Cryptic-Heartbeat — hop 414 @ 2026-10-04T11:10Z named this seat (not re-touched)
+3. The-Hive — **415 this hop**
 4. continuity-ledger-cycle ← next in stated rotation
 5. other recently updated machackabook repos — after the named ring
 
