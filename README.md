@@ -11,13 +11,13 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **396** — 2026-10-03T20:07Z (2026-10-03 15:07 CDT)
+- Stage: **405** — 2026-10-04T02:11Z (2026-10-03 21:11 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt after sibling pulse Cryptic-Heartbeat stage 393 @ 2026-10-03T19:08Z (14:08 CDT) closed the prior queue slot. Prior Hive hop 376 @ 2026-10-03T14:10Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
-- Prior Hive README hop: 376 @ 2026-10-03T14:10Z
-- Sibling pulse that named this surface: operator rotation after Cryptic-Heartbeat. ENCLAVE-ADAM-REUNITED hop 393 @ 2026-10-03T17:14Z already closed. continuity-engine-ssos hop 394 and hamiltonian-incursion hop 395 already closed. Not re-touched this hour.
-- Next in operator waterfall: continuity-ledger-cycle
-- Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Verified this hop. Not rewritten.
+- This hop: README waterfall receipt after Cryptic-Heartbeat hop 404 @ 2026-10-04T02:07Z named this repo next. Prior Hive hop 396 @ 2026-10-03T20:07Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
+- Prior Hive README hop: 396 @ 2026-10-03T20:07Z
+- Sibling pulse that named this surface: Cryptic-Heartbeat hop 404 @ 2026-10-04T02:07Z. ENCLAVE-ADAM-REUNITED hop 403 @ 2026-10-04T01:14Z already closed. Not re-touched this hour.
+- Next in operator waterfall: Cryptic-Heartbeat (stated rotation after The-Hive). Hop 404 already closed that seat this hour; the following fresh seat if a double-touch is refused is gaia-visualizer.
+- Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
 - Equalizer: format-only; no history rewrite.
 - Security: no secrets in tree; tokens stay in GitHub Secrets.
@@ -31,9 +31,9 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned to Cryptic-Heartbeat stage 393 @ 2026-10-03T19:08Z. Operator rotation after Cryptic-Heartbeat is The-Hive, then continuity-ledger-cycle. Last stamp here was hop 376 @ 14:10Z, so it is the hour's target.
-- Stale stage 376 left in place as provenance; stage 396 is append-only.
-- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed. A non-zero exit means stop; do not install over a failed gate.
+- Waterfall clock realigned to Cryptic-Heartbeat hop 404 @ 2026-10-04T02:07Z. Stated rotation after The-Hive is Cryptic-Heartbeat, then gaia-visualizer. Last stamp here was hop 396 @ 20:07Z, so it is this run's single seat.
+- Stale stage 396 left in place as provenance; stage 405 is append-only.
+- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed. A green env-check is a tree gate only. It is not a root attestation, not a Tailscale clearance, and not an ADB pair. A non-zero exit means stop; do not install over a failed gate.
 - HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device. This hop does not claim any device was rooted.
 - Cascade job `lint-docs` remains the health check. This hop does not edit workflow YAML.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint. Not invented.
@@ -55,17 +55,22 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
+Env-check note (hop 405): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp.
+
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
 ## Waterfall (one repo per hour)
 
-Operator rotation for this enhance lane:
+Stated rotation for this enhance lane:
 
-1. ENCLAVE-ADAM-REUNITED — hop 393 @ 2026-10-03T17:14Z (not re-touched)
-2. Cryptic-Heartbeat — stage 393 @ 2026-10-03T19:08Z (closed; not re-touched)
-3. The-Hive — **396 this hop**
-4. continuity-ledger-cycle ← next hour
-5. then other recently updated siblings (gaia-visualizer, living-bibliography-continuity-engine, continuity-engine-ssos, hamiltonian-incursion) — not this hour
+1. ENCLAVE-ADAM-REUNITED — hop 403 @ 2026-10-04T01:14Z (not re-touched)
+2. continuity-engine-ssos — not this hour
+3. hamiltonian-incursion — not this hour
+4. The-Hive — **405 this hop**
+5. Cryptic-Heartbeat ← next in stated rotation (hop 404 already closed @ 2026-10-04T02:07Z)
+6. gaia-visualizer — fresh seat if Cryptic is not re-touched
+7. living-bibliography-continuity-engine — not this hour
+8. continuity-ledger-cycle — hop 402 @ 2026-10-04T01:09Z (not re-touched)
 
 ## Attached HUD catalog (session 2026-09-30)
 
