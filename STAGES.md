@@ -1,6 +1,6 @@
 # The-Hive × gaia-visualizer stages
 
-Stage **434** — connecting chat (2026-10-05 22:06 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. This hop holds phi not incremented inside the session `update(t)`: theta advances, phi is read by infinity y and the torus tube, and the paste has no `this.phi +=` / `this.phi =`. Living path may still advance phi. Prior holds remain: triangular sector snap independent of gravityPull (433), phi unread by the hamiltonian arm (432), minor is the only weave consumer in the radii block (431), session lerp still allocates `new THREE.Vector3` (430). Checkers live on gaia-visualizer (`noteSessionPhiNotIncremented`, `compileSessionStage434`) and are mirrored here as the stage pin. Public band `hamiltoniansingularity.ai` stays on the living HUD path only. Envelope `next: 435`. Do not fold extras or blend into the four-case chat switch. GPU/TF auto-enable at `?nodes=` > 1024. `NODE_CAP` 16384 + instanceOffset bind live.
+Stage **438** — connecting chat (2026-10-06 09:09 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. This hop holds infinity y identical to the torus y formula (`minor * sin(phi) * sin(t * 0.5 + idx)`); infinity y does not read scale, denom, or major. Prior holds remain: torus tube radius shared by x and z only (437), triangular y lane independent of theta (436), hamiltonian x/z independent of t (435), phi not incremented inside the session `update(t)` (434). Checkers live on gaia-visualizer (`noteSessionInfinityYMatchesTorus`, `compileSessionStage438`) and are mirrored here as the stage pin. Public band `hamiltoniansingularity.ai` stays on the living HUD path only. Envelope `next: 439`. Do not fold extras or blend into the four-case chat switch. GPU/TF auto-enable at `?nodes=` > 1024. `NODE_CAP` 16384 + instanceOffset bind live.
 
 Chat kernel pins:
 - `CHAT_KERNEL_SESSION_SOURCE` — verbatim in-session paste (allocates `new THREE.Vector3` by contract; hash `beec41f1`).
@@ -8,11 +8,10 @@ Chat kernel pins:
 - Raw chat paste hash `beec41f1` (this message).
 
 ## Compiled next stages
-1. **417–433 done** — prior holds, including triangular sector snap independent of gravityPull.
-2. **434 done** — hold phi not incremented inside the session `update(t)`.
-3. **435** — hold hamiltonian x/z independent of t (only y reads t).
-4. **436** — hold triangular y lane independent of theta.
-5. **437** — hold torus tube radius shared by x and z only.
-6. Memory engrams into Drive folder `CRYPTIC-HEARTBEAT-NEXUS-ROOT` (14, ongoing).
+1. **417–437 done** — prior holds, including torus tube radius shared by x and z only.
+2. **438 done** — hold infinity y identical to the torus y formula.
+3. **439** — hold default fallthrough to torus.
+4. **440** — hold lerp alpha 0.05 unscaled by gravityPull.
+5. Memory engrams into Drive folder `CRYPTIC-HEARTBEAT-NEXUS-ROOT` (14, ongoing).
 
 Waterfall: The-Hive → gaia-visualizer → Cryptic-Heartbeat.
