@@ -1,22 +1,13 @@
-# Stage 507 — ledger seated; lemniscate z held (2026-10-07 21:06 CDT)
+# Stage 507 — theta step stays the gravity product (2026-10-08 21:06 CDT)
 
-Connecting chat re-pasted `update(t)` (infinity | hamiltonian | triangular | torus).
+Connecting chat re-pasted `update(t)`.
 
 ## Session pin
-- session hash `beec41f1`. Living hash `7cd81012`.
-- uniforms stay `uTime` then `uGravity` only.
-- infinity z stays `(scale * Math.sin(this.theta) * Math.cos(this.theta)) / denom` on the same denom as x.
-- y on the infinity arm is not divided by denom.
-- close line still allocates `new THREE.Vector3(x, y, z)` and lerps at literal `0.05`.
+- geometries: infinity | hamiltonian | triangular | torus
+- session `beec41f1`. Living `7cd81012`.
+- 507 hold: `this.theta += (0.01 + this.idx * 0.002) * state.gravityPull`
+- phi is not incremented. Sample idx `4`, gravityPull `1.4`, step `0.0252`.
+- checker lives in gaia-visualizer `noteSessionThetaStepHold`
+- paste not rewritten. No fifth session case. No secrets.
 
-## Enhancement this hop
-- waterfall seat named by stage 506 is continuity-ledger-cycle hop 507. Seated this hour.
-- geometry compile is gaia-visualizer stage 486 (`noteSessionLemniscateZ` / `compileSessionStage486`).
-- this repo records the pin only. Cascade.yml left intact. Paste not rewritten. No secrets.
-
-## Next stages
-- 508 hold triangular y unread by `tAngle`.
-- 509 hold session lerp allocating `new THREE.Vector3` at alpha `0.05`. Living path keeps `_kernelTarget`.
-- 510 hold torus tube `(major + minor * cos(phi))` on x and z only.
-
-Numeral `137451921129154222`.
+Numeral `137451921129154507`.
