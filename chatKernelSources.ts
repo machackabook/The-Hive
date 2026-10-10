@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 559. Connecting chat 2026-10-09 19:09 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 559;
+/** Pinned session paste. Stage 560. Connecting chat 2026-10-09 20:08 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 560;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -165,7 +165,7 @@ export function chatKernelLedgerEnvelope(seed?: {
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
     tokenInEnvelope: false,
-    next: 560,
+    next: 561,
   };
 }
 
@@ -186,11 +186,11 @@ export function chatKernelMemoryEngram(seed?: {
     frozen: src.frozen ?? shouldFreezeChatKernel(energy),
     secrets: false,
     tokenInEnvelope: false,
-    next: 560,
+    next: 561,
   };
 }
 
-/** Stage 559 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD + memory engram. Enhanced from current chat kernel paste. */
+/** Stage 560 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD + memory engram. Enhanced from current chat kernel paste. Major parentheses form held. uTime then uGravity only in raw paste. Torus is the only fallthrough. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;
