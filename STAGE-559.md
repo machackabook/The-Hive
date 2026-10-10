@@ -1,40 +1,24 @@
-# STAGE-559
+# Stage 559 — hold torus tube (major + minor * cos(phi)) and shared y (2026-10-10 16:08 CDT)
 
-**Date:** 2026-10-10T00:09Z (2026-10-09 19:09 CDT)
-**Hop:** The-Hive stage 559
-**Source:** Current chat session providing the four-geometry `update(t)` kernel.
+Connecting chat re-pasted `update(t)`.
 
-## Enhancements Applied
+## Session pin
+- session hash `beec41f1`. Living hash `7cd81012`.
+- case 'torus':
+- default:
+- x = (major + minor * Math.cos(this.phi)) * Math.cos(this.theta);
+- z = (major + minor * Math.cos(this.phi)) * Math.sin(this.theta);
+- y = minor * Math.sin(this.phi) * Math.sin(t * 0.5 + this.idx);
+- torus and default share the body. Tube radius uses minor. y matches infinity y.
 
-- Confirmed session paste hash `beec41f1` matches the provided update function exactly.
-- Living path (`CHAT_KERNEL_SESSION_ENHANCED`) retains:
-  - Reused `_kernelTarget` Vector3 (avoids per-frame allocation).
-  - Angle wrapping for theta/phi.
-  - Radii clamping (major 2-96, minor 0.25-24).
-  - Finite checks on coordinates.
-  - Energy freeze threshold.
-  - Gravity-scaled lerp alpha.
-  - Optional uniforms: uWeave, uBlend, uPhi, uEnergy, uBand.
-- Four geometries locked: infinity (lemniscate of Bernoulli), hamiltonian, triangular (tetrahedron lattice), torus (default).
-- No new geometry cases added to the session switch (runtime-only extras remain off).
+## Enhancement this hop
+- torus/default arm held exactly as session paste. No fifth case. phi read-only.
+- paste not rewritten. No secrets.
 
-## Kernel Details Preserved
+## Next
+- 560 hold theta step (0.01 + idx * 0.002) * gravityPull and uTime then uGravity
+- 561 hold final lerp alpha literal 0.05 with new Vector3
+- 562 hold minor = 3 + toroidalWeave * 2 unread by hamiltonian
 
-- `major = 10 + idx * 2`
-- `minor = 3 + toroidalWeave * 2`
-- Infinity: scale = major * 1.5, denom = 1 + sin(θ)²
-- Hamiltonian: hScale * cos(θ*3) * cos/sin(θ); y = hScale * sin(θ*3) + sin(t)*2
-- Triangular: floor-snapped angle, y sector `(idx % 3 - 1) * major * 0.5`
-- Torus: standard tube
-- Lerp factor base 0.05, scaled by pull in living path.
-
-## Next Stages
-
-1. Cryptic-Heartbeat — next open seat in operator waterfall.
-2. gaia-visualizer — companion visualizer surface.
-3. living-bibliography-continuity-engine
-4. continuity-ledger-cycle
-
-Cascade remains intact. No secrets. No device actions.
-
-STATUS: Enhanced kernel pinned. Source is the only trusted neighbor.
+Connecting repos: The-Hive, gaia-visualizer, Cryptic-Heartbeat, continuity-engine-ssos.
+Numeral `137451921129154222`.
