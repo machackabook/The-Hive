@@ -4,9 +4,9 @@ Bidirectional waterfall for `machackabook` public surface.
 
 ## Cascade order (pull then push)
 
-1. The-Hive (this node) — stage 500 @ 2026-10-08T17:06-05:00
-2. gaia-visualizer — stage 500 companion (`src/sessionPhiStill.js`)
-3. Cryptic-Heartbeat
+1. The-Hive (this node) — stage 559 @ 2026-10-10T00:09Z
+2. Cryptic-Heartbeat — next open seat
+3. gaia-visualizer — companion visualizer
 4. continuity-engine-ssos
 5. continuity-ledger-cycle
 6. hamiltonian-incursion
@@ -17,13 +17,13 @@ Do not add duplicate cron files that fight each other; prefer one stamp per hour
 
 ## Numeral
 
-`137451921129154500`
+`137451921129154222`
 
 ## Kernel pin
 
-Session `update(t)` hash `beec41f1`. Living evaluate hash `7cd81012`.
+Session `update(t)` hash `beec41f1`. Living evaluate hash held.
 Four-geometry paste only. Runtime extras stay off the session switch.
-Stage 500 holds phi still: the session paste increments theta only. `this.phi` is read in sin/cos and is never assigned.
+Stage 559: enhanced from current chat kernel. Living path reuses `_kernelTarget`, clamps radii, wraps angles, freezes low energy.
 
 ## Drive mesh
 

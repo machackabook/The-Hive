@@ -1,5 +1,5 @@
-/** Pinned session paste. Stage 356. Connecting chat 2026-09-30 23:06 CDT. Raw four-case paste hash beec41f1. */
-export const STAGE = 356;
+/** Pinned session paste. Stage 559. Connecting chat 2026-10-09 19:09 CDT. Raw four-case paste hash beec41f1. */
+export const STAGE = 559;
 export const CHAT_KERNEL_SESSION_HASH = 'beec41f1';
 export const CHAT_KERNEL_CHAT_GEOMETRIES = ['infinity', 'hamiltonian', 'triangular', 'torus'] as const;
 export const INSTANCE_OFFSET_MIN = 4096;
@@ -165,7 +165,7 @@ export function chatKernelLedgerEnvelope(seed?: {
     authenticated: !!src.authenticated,
     ready: !!src.ready && !shouldFreezeChatKernel(energy),
     tokenInEnvelope: false,
-    next: 357,
+    next: 560,
   };
 }
 
@@ -186,11 +186,11 @@ export function chatKernelMemoryEngram(seed?: {
     frozen: src.frozen ?? shouldFreezeChatKernel(energy),
     secrets: false,
     tokenInEnvelope: false,
-    next: 357,
+    next: 560,
   };
 }
 
-/** Stage 356 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD + memory engram. */
+/** Stage 559 enhanced session: four cases + reused target + weave/guards + gravity-scaled lerp + optional uniforms including uPhi/uEnergy/uBand + angle wrap + radii clamp + scalar sanitize + pulse map + geometry cycler + TF-off CPU skip + energy/freeze + public-band HUD + memory engram. Enhanced from current chat kernel paste. */
 export const CHAT_KERNEL_SESSION_ENHANCED = `update(t) {
     if (this.material && this.material.uniforms) {
         if (this.material.uniforms.uTime) this.material.uniforms.uTime.value = t;

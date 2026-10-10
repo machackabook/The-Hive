@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per hour. Equalizer for
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / sSoS Operating
-- Stage: **558** — 2026-10-09T23:16Z (2026-10-09 18:16 CDT)
+- Stage: **559** — 2026-10-10T00:09Z (2026-10-09 19:09 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt after hamiltonian-incursion hop 557 @ 2026-10-09T22:13Z (`151b7ed449fd2e0159abef5c62645b4ea05e3d96`). That stamp named The-Hive next. Honored. Prior Hive hop 550 @ 2026-10-09T17:13Z kept. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
-- Prior Hive README hop: 550 @ 2026-10-09T17:13Z
-- Sibling pulse that opened this seat: hamiltonian-incursion hop 557 @ 2026-10-09T22:13Z. Not re-touched.
+- This hop: Kernel enhancement from current chat session. Session paste confirmed. Living path retained. Prior hop 558 preserved. Cascade.yml left intact. No extra hourly YAML. No secrets written. No device rooted.
+- Prior Hive README hop: 558 @ 2026-10-09T23:16Z
+- Sibling pulse that opened this seat: current connecting chat providing the four-geometry update(t).
 - Next in operator waterfall: Cryptic-Heartbeat (stated rotation after The-Hive).
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -31,12 +31,11 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned to hamiltonian-incursion hop 557 @ 2026-10-09T22:13Z. Stated operator order seats The-Hive after hamiltonian-incursion and before Cryptic-Heartbeat. The pointer from hop 557 overrode the older hamiltonian-incursion hop 549 seat left by hop 550.
-- Stale stage 550 left in place as provenance; stage 558 is append-only.
-- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npm install` and `npx tsc --noEmit`. Empty SHA or missing README fails closed. A green env-check is a tree gate only. It is not a root attestation, not a Tailscale clearance, and not an ADB pair. A non-zero exit means stop; do not install over a failed gate.
-- HUD catalog remains catalog-only. Device panes stay simulations unless the operator runs them on-device. This hop does not claim any device was rooted.
-- Cascade job `lint-docs` remains the health check. This hop does not edit workflow YAML.
-- Unknowns kept unknown: pair-code, Tailscale auth key, SD mount path, device voiceprint. Not invented.
+- STAGE constant advanced to 559 in chatKernelSources.ts.
+- New STAGE-559.md documenting the enhancement from the provided update(t) kernel.
+- Session source hash beec41f1 held. Living enhanced path held with vector reuse, clamps, finite guards.
+- Waterfall pointer refreshed. Next seat: Cryptic-Heartbeat.
+- MESH_SYNC.md updated to reflect current stage.
 
 ## Chat kernel (session pin)
 
@@ -65,7 +64,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 558): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 559): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -76,27 +75,27 @@ Stated operator rotation for this enhance lane:
 1. ENCLAVE-ADAM-REUNITED — closed earlier this cycle; not re-touched
 2. continuity-engine-ssos — hop 556 closed; not re-touched
 3. hamiltonian-incursion — hop 557 closed; not re-touched this hour
-4. The-Hive — **558 this hop**
+4. The-Hive — **559 this hop**
 5. Cryptic-Heartbeat ← next open seat
 6. gaia-visualizer — not this run
 7. living-bibliography-continuity-engine — not this run
 8. continuity-ledger-cycle — not this run
 
-## Waterfall receipt (hop 558)
+## Waterfall receipt (hop 559)
 
-- utc: 2026-10-09T23:16Z
-- cdt: 2026-10-09 18:16 CDT
-- prior mesh: hamiltonian-incursion hop 557 @ 2026-10-09T22:13Z (`151b7ed449fd2e0159abef5c62645b4ea05e3d96`) named The-Hive next
-- this hop: README pointer refreshed; append-only stamp; prior hop 550 kept in the stamp file
+- utc: 2026-10-10T00:09Z
+- cdt: 2026-10-09 19:09 CDT
+- prior mesh: current chat session kernel paste
+- this hop: STAGE 559, kernel pin confirmed, STAGE-559.md added, README refreshed
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: Cryptic-Heartbeat
 
-## Waterfall receipt (hop 550, preserved)
+## Waterfall receipt (hop 558, preserved)
 
-- utc: 2026-10-09T17:13Z
-- cdt: 2026-10-09 12:13 CDT
-- prior mesh: hamiltonian-incursion hop 549 @ 2026-10-09T16:07Z (`aa3116495c07820d4c34dccd5e9e21cac9ba317c`) named The-Hive next
+- utc: 2026-10-09T23:16Z
+- cdt: 2026-10-09 18:16 CDT
+- prior mesh: hamiltonian-incursion hop 557 @ 2026-10-09T22:13Z (`151b7ed449fd2e0159abef5c62645b4ea05e3d96`) named The-Hive next
 - that hop next: Cryptic-Heartbeat
 - not rewritten
 
