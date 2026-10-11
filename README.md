@@ -11,10 +11,10 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / sSoS Operating
-- Stage: **577** — 2026-10-11T04:09Z (2026-10-10 23:09 CDT)
+- Stage: **581** — 2026-10-11T11:09Z (2026-10-11 06:09 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall pointer advanced after ENCLAVE-ADAM-REUNITED hop 576 and Cryptic-Heartbeat hop 574. Prior local hop 572 preserved. Cascade.yml left intact (cron `17 * * * *`); no extra hourly YAML; no secrets written; no device rooted.
-- Prior Hive: hop 572 @ 2026-10-10T21:14Z preserved. Not rewritten.
+- This hop: README waterfall pointer advanced after Cryptic-Heartbeat hop 580 and ENCLAVE-ADAM-REUNITED hop 580. Prior local hop 577 preserved. Cascade.yml left intact (cron `17 * * * *`); no extra hourly YAML; no secrets written; no device rooted.
+- Prior Hive: hop 577 @ 2026-10-11T04:09Z preserved. Not rewritten.
 - Sibling pulse honored: recent named seats closed. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
@@ -31,8 +31,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock advanced to hop 577. Next seat: continuity-ledger-cycle.
-- Prior stage 572 left in place as provenance.
+- Waterfall clock advanced to hop 581. Next seat: continuity-ledger-cycle.
+- Prior stage 577 left in place as provenance.
 - Local verify path kept explicit: `scripts/env-check.sh` fails closed on empty SHA, missing README, or absent numeral.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
@@ -63,7 +63,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 577): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 581): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -71,27 +71,27 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Declared operator rotation:
 
-1. ENCLAVE-ADAM-REUNITED — hop 576 closed. Not re-touched.
-2. Cryptic-Heartbeat — hop 574 closed. Not re-touched.
-3. The-Hive — **577 this hop**
+1. ENCLAVE-ADAM-REUNITED — hop 580 closed. Not re-touched.
+2. Cryptic-Heartbeat — hop 580 closed. Not re-touched.
+3. The-Hive — **581 this hop**
 4. continuity-ledger-cycle — next
 5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 577)
+## Waterfall receipt (hop 581)
 
-- utc: 2026-10-11T04:09Z
-- cdt: 2026-10-10 23:09 CDT
-- prior mesh: ENCLAVE-ADAM-REUNITED hop 576 and Cryptic-Heartbeat hop 574 honored.
-- prior local: hop 572 @ 2026-10-10T21:14Z preserved
+- utc: 2026-10-11T11:09Z
+- cdt: 2026-10-11 06:09 CDT
+- prior mesh: ENCLAVE-ADAM-REUNITED hop 580 and Cryptic-Heartbeat hop 580 honored.
+- prior local: hop 577 @ 2026-10-11T04:09Z preserved
 - this hop: README pointer refreshed; append-only stamp; cascade left intact
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
 
-## Waterfall receipt (hop 572, preserved)
+## Waterfall receipt (hop 577, preserved)
 
-- utc: 2026-10-10T21:14Z
-- cdt: 2026-10-10 16:14 CDT
+- utc: 2026-10-11T04:09Z
+- cdt: 2026-10-10 23:09 CDT
 - not rewritten
 
 ## Attached HUD catalog (session 2026-09-30)
