@@ -1,6 +1,6 @@
 # The-Hive × gaia-visualizer stages
 
-Stage **566** — connecting chat (2026-10-10 18:08 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. This hop holds hamiltonian hScale = major and independent y lift. Stage 565 holds infinity lemniscate scale and shared denom. Stage 564 holds phi read-only in shared y formulas. Stage 563 holds the four-case switch. Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 567. Do not fold extras or blend into the four-case chat switch.
+Stage **574** — connecting chat (2026-10-10 23:07 CDT) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. This hop holds phi read-only in shared y formulas. Stage 573 holds infinity lemniscate denom shared by x and z. Stage 572 holds sole four-case switch. Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 575. Do not fold extras or blend into the four-case chat switch.
 
 Chat kernel pins:
 - `CHAT_KERNEL_SESSION_SOURCE` — verbatim in-session paste (allocates `new THREE.Vector3` by contract; hash `beec41f1`).
@@ -8,11 +8,11 @@ Chat kernel pins:
 - Raw chat paste hash `beec41f1` (this message).
 
 ## Compiled next stages
-1. **564 done** — hold phi read-only in infinity and torus y formulas.
-2. **565 done** — hold infinity scale = major * 1.5 and shared Bernoulli denom.
-3. **566 done** — hold hamiltonian hScale = major and independent y lift.
-4. **567** — hold triangular modulo floor snap and *5 weave.
-5. **568** — hold torus default fallthrough and tube.
+1. **572 done** — hold switch(targetState.geometry) sole four-case dispatch.
+2. **573 done** — hold infinity lemniscate denom shared by x and z.
+3. **574 done** — hold phi read-only in shared y formulas.
+4. **575** — hold theta step (0.01 + idx * 0.002) * gravityPull.
+5. **576** — hold triangular tAngle floor snap and *5 weave.
 6. Memory engrams into Drive folder `CRYPTIC-HEARTBEAT-NEXUS-ROOT` (14, ongoing).
 
 Waterfall: The-Hive → gaia-visualizer → Cryptic-Heartbeat → continuity-engine-ssos → continuity-ledger-cycle → hamiltonian-incursion → living-bibliography-continuity-engine.
