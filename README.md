@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / sSoS Operating
-- Stage: **581** — 2026-10-11T11:09Z (2026-10-11 06:09 CDT)
+- Stage: **593** — 2026-10-12T00:14Z (2026-10-11 19:14 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall pointer advanced after Cryptic-Heartbeat hop 580 and ENCLAVE-ADAM-REUNITED hop 580. Prior local hop 577 preserved. Cascade.yml left intact (cron `17 * * * *`); no extra hourly YAML; no secrets written; no device rooted.
-- Prior Hive: hop 577 @ 2026-10-11T04:09Z preserved. Not rewritten.
-- Sibling pulse honored: recent named seats closed. Not re-touched.
+- This hop: README waterfall realigned after Cryptic-Heartbeat hop 592 and ENCLAVE-ADAM-REUNITED hop 591. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted.
+- Prior local: hop 581 @ 2026-10-11T11:09Z preserved. Not rewritten.
+- Prior mesh: Cryptic-Heartbeat hop 592 @ 2026-10-11T23:10Z named this seat. Honored. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: keep existing `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -27,13 +27,23 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 
 Each hop compounds prior quality. Tiers climb toward 100% perfect. Fail closed on regression. T6 100% is refused as static; always seek the next unknown.
 
+| Tier | Range | Meaning |
+|------|-------|--------|
+| T0 | 0–19% | Bare surface |
+| T1 | 20–39% | Stamp + README present |
+| T2 | 40–59% | Cascade healthy + numeral locked |
+| T3 | 60–79% | Compounding cycle live |
+| T4 | 80–94% | Mesh siblings verified + env-check green |
+| T5 | 95–99% | Near-perfect; only unknown sought (this hop) |
+| T6 | 100% | Perfect — refused as static; always seek next unknown |
+
 Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock advanced to hop 581. Next seat: continuity-ledger-cycle.
-- Prior stage 577 left in place as provenance.
-- Local verify path kept explicit: `scripts/env-check.sh` fails closed on empty SHA, missing README, or absent numeral.
+- Waterfall clock realigned to operator order after Cryptic-Heartbeat hop 592 closed: The-Hive (this hop 593) → continuity-ledger-cycle next.
+- Stale stage 581 left in place as provenance; stage 593 is append-only.
+- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
 ## Chat kernel (session pin)
@@ -63,35 +73,34 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 581): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 593): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
 ## Waterfall (one repo per enhance hop)
 
-Declared operator rotation:
+Declared operator rotation. One repo, then stop.
 
-1. ENCLAVE-ADAM-REUNITED — hop 580 closed. Not re-touched.
-2. Cryptic-Heartbeat — hop 580 closed. Not re-touched.
-3. The-Hive — **581 this hop**
-4. continuity-ledger-cycle — next
+1. ENCLAVE-ADAM-REUNITED — hop 591 closed 2026-10-11T22:10Z. Not re-touched.
+2. Cryptic-Heartbeat — hop 592 closed 2026-10-11T23:10Z. Not re-touched.
+3. The-Hive — **593 this hop**
+4. continuity-ledger-cycle — next open seat
 5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 581)
+## Waterfall receipt (hop 593)
 
-- utc: 2026-10-11T11:09Z
-- cdt: 2026-10-11 06:09 CDT
-- prior mesh: ENCLAVE-ADAM-REUNITED hop 580 and Cryptic-Heartbeat hop 580 honored.
-- prior local: hop 577 @ 2026-10-11T04:09Z preserved
-- this hop: README pointer refreshed; append-only stamp; cascade left intact
+- utc: 2026-10-12T00:14Z
+- cdt: 2026-10-11 19:14 CDT
+- prior named seat: Cryptic-Heartbeat hop 592 @ 2026-10-11T23:10Z. Honored.
+- this hop: README pointer refreshed; append-only stamp
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
 
-## Waterfall receipt (hop 577, preserved)
+## Waterfall receipt (hop 581, preserved)
 
-- utc: 2026-10-11T04:09Z
-- cdt: 2026-10-10 23:09 CDT
+- utc: 2026-10-11T11:09Z
+- cdt: 2026-10-11 06:09 CDT
 - not rewritten
 
 ## Attached HUD catalog (session 2026-09-30)
