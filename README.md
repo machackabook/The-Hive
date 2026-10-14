@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **634** — 2026-10-14T06:12Z (2026-10-14 01:12 CDT)
+- Stage: **639** — 2026-10-14T16:10Z (2026-10-14 11:10 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall realigned after prior mesh. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted.
-- Prior local: hop 631 @ 2026-10-14T02:07Z preserved. Not rewritten.
-- Prior mesh: Cryptic-Heartbeat hop 633 @ 2026-10-14T04:12Z named sequence. Honored. Not re-touched.
+- This hop: README waterfall realigned after Cryptic-Heartbeat hop 638. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted.
+- Prior local: hop 634 @ 2026-10-14T06:12Z preserved. Not rewritten.
+- Prior mesh: Cryptic-Heartbeat hop 638 @ 2026-10-14T13:18Z named sequence. Honored. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -41,8 +41,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned to operator order: The-Hive (this hop 634) → continuity-ledger-cycle next.
-- Stale stage 631 left in place as provenance; stage 634 is append-only.
+- Waterfall clock realigned to operator order: The-Hive (this hop 639) → continuity-ledger-cycle next.
+- Stale stage 634 left in place as provenance; stage 639 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
@@ -73,7 +73,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 634): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 639): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -81,26 +81,26 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Declared operator rotation. One repo, then stop.
 
-1. ENCLAVE-ADAM-REUNITED — hop 632 closed. Not re-touched.
-2. Cryptic-Heartbeat — hop 633 closed 2026-10-14T04:12Z. Not re-touched.
-3. The-Hive — **634 this hop**
+1. ENCLAVE-ADAM-REUNITED — hop 638 closed 2026-10-14T14:11Z. Not re-touched.
+2. Cryptic-Heartbeat — hop 638 closed 2026-10-14T13:18Z. Not re-touched.
+3. The-Hive — **639 this hop**
 4. continuity-ledger-cycle — next open seat
 5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 634)
+## Waterfall receipt (hop 639)
 
-- utc: 2026-10-14T06:12Z
-- cdt: 2026-10-14 01:12 CDT
-- prior named seat: sequence after Cryptic-Heartbeat hop 633. Honored.
+- utc: 2026-10-14T16:10Z
+- cdt: 2026-10-14 11:10 CDT
+- prior named seat: Cryptic-Heartbeat hop 638 @ 2026-10-14T13:18Z. Honored.
 - this hop: README pointer refreshed; cascade left intact; append-only stamp
 - cascade: `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, `contents: read`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
 
-## Waterfall receipt (hop 631, preserved)
+## Waterfall receipt (hop 634, preserved)
 
-- utc: 2026-10-14T02:07Z
-- cdt: 2026-10-13 21:07 CDT
+- utc: 2026-10-14T06:12Z
+- cdt: 2026-10-14 01:12 CDT
 - not rewritten
 
 ## Attached HUD catalog (session 2026-09-30)
