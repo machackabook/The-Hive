@@ -1,6 +1,6 @@
 # The-Hive × gaia-visualizer stages
 
-Stage **654** — connecting chat (2026-10-15) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Sibling gaia-visualizer advanced to stage **663**: hold triangular floor snap to 2π/3 (prior 661 infinity lemniscate denom shared by x and z only; 662 hamiltonian parametric x/z free of minor). Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 655. Do not fold extras or blend into the four-case chat switch.
+Stage **654** — connecting chat (2026-10-15) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Sibling gaia-visualizer advanced to stage **667**: hold theta step as (0.01 + this.idx * 0.002) * state.gravityPull (prior 666 final lerp session allocates new THREE.Vector3(x, y, z) alpha 0.05; 665 phi unused in hamiltonian/triangular no this.phi +=). Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 655. Do not fold extras or blend into the four-case chat switch.
 
 Chat kernel pins:
 - `CHAT_KERNEL_SESSION_SOURCE` — verbatim in-session paste (allocates `new THREE.Vector3` by contract; hash `beec41f1`).
