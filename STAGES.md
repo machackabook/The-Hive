@@ -1,6 +1,6 @@
 # The-Hive × gaia-visualizer stages
 
-Stage **696** — connecting chat (2026-10-17) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Sibling gaia-visualizer advanced to stage **696**: hold major = 10 + (this.idx * 2), minor = 3 + (state.toroidalWeave * 2) assigned before the switch (prior 695 uniforms order). Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 697. Do not fold extras or blend into the four-case chat switch.
+Stage **697** — connecting chat (2026-10-17) re-pasted session `update(t)` (infinity | hamiltonian | triangular | torus). Raw paste FNV-1a `beec41f1`. Living hash `7cd81012`. Sibling gaia-visualizer advanced to stage **697**: hold switch(targetState.geometry) as sole four-case dispatch (prior 696 major/minor pre-switch). Checkers live on gaia-visualizer. Public band stays on the living HUD path only. Envelope next: 698. Do not fold extras or blend into the four-case chat switch.
 
 Chat kernel pins:
 - `CHAT_KERNEL_SESSION_SOURCE` — verbatim in-session paste (allocates `new THREE.Vector3` by contract; hash `beec41f1`).
@@ -8,10 +8,10 @@ Chat kernel pins:
 - Raw chat paste hash `beec41f1` (this message).
 
 ## Compiled next stages
-1. **696 done** — hold major = 10 + (this.idx * 2), minor = 3 + (state.toroidalWeave * 2) assigned before the switch.
-2. **697** — hold switch(targetState.geometry) as sole four-case dispatch.
-3. **698** — hold infinity lemniscate denom shared by x and z only.
-4. **699** — hold hamiltonian parametric mapping and y lift Math.sin(t)*2 independent of hScale.
+1. **697 done** — hold switch(targetState.geometry) as sole four-case dispatch.
+2. **698** — hold infinity lemniscate denom shared by x and z only.
+3. **699** — hold hamiltonian parametric mapping and y lift Math.sin(t)*2 independent of hScale.
+4. **700** — hold triangular floor snap to 2π/3 and y sector free of theta*5 on y.
 5. Memory engrams into Drive folder `CRYPTIC-HEARTBEAT-NEXUS-ROOT` (14, ongoing).
 
 Waterfall: The-Hive → gaia-visualizer → Cryptic-Heartbeat → continuity-engine-ssos → continuity-ledger-cycle → hamiltonian-incursion → living-bibliography-continuity-engine.
