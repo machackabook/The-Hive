@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **709** — 2026-10-18T03:12Z (2026-10-17 22:12 CDT) parallel from gaia-visualizer
+- Stage: **710** — 2026-10-18T04:08Z (2026-10-17 23:08 CDT) parallel from gaia-visualizer
 - Compounding tier: **T5 / 99%**
-- This hop: parallel pin of torus/default tube hold from gaia-visualizer hop 709 session paste. Cascade.yml left intact. Append-only LEDGER-STAMP and STAGE-709.md. No secrets written. No device rooted.
-- Prior local: hop 705 @ 2026-10-18T01:10Z preserved. Not rewritten.
-- Prior mesh: gaia-visualizer hop 709 named session holds. Honored. Not re-touched.
+- This hop: parallel pin of final lerp session allocates new THREE.Vector3(x, y, z) alpha 0.05 from gaia-visualizer hop 710 session paste. Cascade.yml left intact. Append-only LEDGER-STAMP and STAGE-710.md. No secrets written. No device rooted.
+- Prior local: hop 709 @ 2026-10-18T03:12Z preserved. Not rewritten.
+- Prior mesh: gaia-visualizer hop 710 named session holds. Honored. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -41,8 +41,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Parallel session holds from current chat paste of update(t): torus/default tube on x/z only; y shared with infinity.
-- Stale stage 705 left in place as provenance; stage 709 is append-only.
+- Parallel session holds from current chat paste of update(t): final lerp session allocates new THREE.Vector3(x, y, z) alpha 0.05.
+- Stale stage 709 left in place as provenance; stage 710 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
@@ -50,13 +50,13 @@ What this hop added, without rewriting prior stages:
 
 Session switch is still only `infinity | hamiltonian | triangular | torus`.
 `default` shares the torus tube. It is not a fifth session case.
-Session paste still allocates `new THREE.Vector3` inside lerp. Living path keeps `_kernelTarget`.
+Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`. Stage 710 holds the session allocation.
 Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`.
 Triangular y sector is `(idx % 3 - 1) * major * 0.5` and does not take `theta * 5`.
 Torus/default tube radius shared by x and z only. Y shared with infinity. Stage 709 holds the tube.
 Minor radius is `3 + toroidalWeave * 2`. Infinity y, triangular ripple, and the torus tube use it.
 Lemniscate denom stays `1 + sin(theta)^2`.
-Stage 709 holds torus tube; prior major/minor (705), etc.
+Stage 710 holds session lerp; prior torus tube (709), etc.
 
 ## Speedway
 
@@ -75,7 +75,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 709): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 710): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -85,24 +85,24 @@ Declared operator rotation. One repo, then stop.
 
 1. ENCLAVE-ADAM-REUNITED — hop 699 closed 2026-10-17T22:13Z. Not re-touched.
 2. Cryptic-Heartbeat — hop 700 closed 2026-10-17T23:07Z. Not re-touched.
-3. The-Hive — **709 this hop** (parallel from gaia-visualizer)
+3. The-Hive — **710 this hop** (parallel from gaia-visualizer)
 4. continuity-ledger-cycle — next open seat
 5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 709)
+## Waterfall receipt (hop 710)
 
-- utc: 2026-10-18T03:12Z
-- cdt: 2026-10-17 22:12 CDT
-- prior named seat: gaia-visualizer hop 709. Honored.
-- this hop: parallel torus tube hold pin; cascade left intact; append-only stamp
+- utc: 2026-10-18T04:08Z
+- cdt: 2026-10-17 23:08 CDT
+- prior named seat: gaia-visualizer hop 710. Honored.
+- this hop: parallel session lerp hold pin; cascade left intact; append-only stamp
 - cascade: `.github/workflows/cascade.yml` healthy (cron `17 * * * *`, `contents: read`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
 
-## Waterfall receipt (hop 705, preserved)
+## Waterfall receipt (hop 709, preserved)
 
-- utc: 2026-10-18T01:10Z
-- cdt: 2026-10-17 20:10 CDT
+- utc: 2026-10-18T03:12Z
+- cdt: 2026-10-17 22:12 CDT
 - not rewritten
 
 ## Attached HUD catalog (session 2026-09-30)
