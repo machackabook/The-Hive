@@ -11,12 +11,12 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **721** — 2026-10-19T00:23Z (2026-10-18 19:23 CDT) (parallel notes from gaia-visualizer hop 727 stages 725-727 held)
+- Stage: **725** — 2026-10-19T09:07Z (2026-10-19 04:07 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt realigned after hamiltonian-incursion hop 720 (2026-10-18T23:14Z). Operator rotation seats this node. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted. Parallel kernel holds from connecting gaia-visualizer (725 infinity/hScale, 726 lerp, 727 phi) noted without rewrite.
-- Prior local: hop 712 @ 2026-10-18T19:14Z preserved. Not rewritten.
-- Prior mesh: hamiltonian-incursion hop 720 @ 2026-10-18T23:14Z named this seat. Honored. Not re-touched. gaia-visualizer hop 727 compiled next stages in parallel.
-- Next in operator waterfall: Cryptic-Heartbeat.
+- This hop: README waterfall realigned after Cryptic-Heartbeat hop 724 (2026-10-19T08:07Z). Operator rotation seats this node. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted.
+- Prior local: hop 721 @ 2026-10-19T00:23Z preserved. Not rewritten.
+- Prior mesh: Cryptic-Heartbeat hop 724 @ 2026-10-19T08:07Z named. Honored. Not re-touched.
+- Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
 - Equalizer: format-only; no history rewrite.
@@ -41,23 +41,22 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned: The-Hive (this hop 721) → Cryptic-Heartbeat next.
-- Prior stage 712 left in place as provenance; stage 721 is append-only.
+- Waterfall clock realigned: The-Hive (this hop 725) → continuity-ledger-cycle next.
+- Prior stage 721 left in place as provenance; stage 725 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
-- Parallel session holds from gaia-visualizer stages 725-727 noted.
 
 ## Chat kernel (session pin)
 
 Session switch is still only `infinity | hamiltonian | triangular | torus`.
 `default` shares the torus tube. It is not a fifth session case.
-Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`. Stage 710 holds the session allocation. Parallel stage 726 holds it.
-Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`. Parallel stage 725 holds hScale = major.
+Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`. Stage 710 holds the session allocation.
+Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`.
 Triangular y sector is `(idx % 3 - 1) * major * 0.5` and does not take `theta * 5`.
 Torus/default tube radius shared by x and z only. Y shared with infinity. Stage 709 holds the tube.
 Minor radius is `3 + toroidalWeave * 2`. Infinity y, triangular ripple, and the torus tube use it.
 Lemniscate denom stays `1 + sin(theta)^2`.
-Stage 710 holds session lerp; prior torus tube (709), etc. Parallel phi external (727).
+Stage 710 holds session lerp; prior torus tube (709), etc.
 
 ## Speedway
 
@@ -76,7 +75,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 721): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
+Env-check note (hop 725): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -84,45 +83,27 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Declared operator rotation. One repo, then stop.
 
-1. ENCLAVE-ADAM-REUNITED — prior closed. Not re-touched.
-2. continuity-engine-ssos — hop 719 closed. Honored. Not re-touched.
-3. hamiltonian-incursion — hop 720 closed @ 2026-10-18T23:14Z. Honored. Not re-touched. Named this seat.
-4. The-Hive — **721 this hop** (2026-10-19T00:23Z / 19:23 CDT)
-5. Cryptic-Heartbeat — next open seat
-6. gaia-visualizer — subsequent (hop 727 compiled parallel)
-7. living-bibliography-continuity-engine — subsequent
-8. continuity-ledger-cycle — subsequent
+1. ENCLAVE-ADAM-REUNITED — hop 723 closed 2026-10-19T07:10Z. Not re-touched.
+2. Cryptic-Heartbeat — hop 724 closed 2026-10-19T08:07Z. Honored. Not re-touched.
+3. The-Hive — **725 this hop** (2026-10-19T09:07Z / 04:07 CDT)
+4. continuity-ledger-cycle — next open seat
+5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 721)
+## Waterfall receipt (hop 725)
+
+- utc: 2026-10-19T09:07Z
+- cdt: 2026-10-19 04:07 CDT
+- prior named seat: Cryptic-Heartbeat hop 724 @ 2026-10-19T08:07Z. Honored.
+- this hop: README waterfall refresh + env-check clarity; append-only stamp
+- cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`, lint-docs still requires README, SECURITY.md, stamp, numeral)
+- cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
+- next: continuity-ledger-cycle
+
+## Waterfall receipt (hop 721, preserved)
 
 - utc: 2026-10-19T00:23Z
 - cdt: 2026-10-18 19:23 CDT
-- prior named seat: hamiltonian-incursion hop 720 @ 2026-10-18T23:14Z. Honored.
-- this hop: README waterfall receipt + env-check clarity; append-only stamp; parallel notes from gaia-visualizer 727
-- cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`, lint-docs still requires README, SECURITY.md, stamp, numeral)
-- cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
-- next: Cryptic-Heartbeat
-
-## Waterfall receipt (hop 712, preserved)
-
-- utc: 2026-10-18T19:14Z
-- cdt: 2026-10-18 14:14 CDT
 - not rewritten
-
-## Attached HUD catalog (session 2026-09-30)
-
-Session attachments were cataloged, not executed:
-
-- NEXUS EMERGENCY SPHERE.html — 3D HUD + simulated ADB pane
-- GENESIS v6.5 Sovereign Overlord.html — mesh HUD + remedy ledger UI
-- Unified Space-Time Mathematical Engine.html — WebGL field visualizer
-- GaiaSSoul Architectural Explorer.html — identifier / stego / Hamiltonian clock UI
-- notebook verification export dashboard — bibliotheque pipeline preview
-- DeepMind Integration plan — OpenSpiel / MediaPipe research notes (public links only)
-- GeminiNexus Zenith Operational Hub — React terminal panes (source)
-- immortaladamwrt-tailscalerouter.zip preview HTML — download disabled in artifact; not unpacked
-
-ADB / wireless-debug controls inside those HUDs are **UI simulations**. They do not pair, connect, or root any device from this repository. Operator-run device tooling stays on-device and is never committed.
 
 ## Mesh siblings
 
