@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **721** — 2026-10-19T00:23Z (2026-10-18 19:23 CDT)
+- Stage: **721** — 2026-10-19T00:23Z (2026-10-18 19:23 CDT) (parallel notes from gaia-visualizer hop 727 stages 725-727 held)
 - Compounding tier: **T5 / 99%**
-- This hop: README waterfall receipt realigned after hamiltonian-incursion hop 720 (2026-10-18T23:14Z). Operator rotation seats this node. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted.
+- This hop: README waterfall receipt realigned after hamiltonian-incursion hop 720 (2026-10-18T23:14Z). Operator rotation seats this node. Cascade.yml left intact. Append-only LEDGER-STAMP. No secrets written. No device rooted. Parallel kernel holds from connecting gaia-visualizer (725 infinity/hScale, 726 lerp, 727 phi) noted without rewrite.
 - Prior local: hop 712 @ 2026-10-18T19:14Z preserved. Not rewritten.
-- Prior mesh: hamiltonian-incursion hop 720 @ 2026-10-18T23:14Z named this seat. Honored. Not re-touched.
+- Prior mesh: hamiltonian-incursion hop 720 @ 2026-10-18T23:14Z named this seat. Honored. Not re-touched. gaia-visualizer hop 727 compiled next stages in parallel.
 - Next in operator waterfall: Cryptic-Heartbeat.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -45,18 +45,19 @@ What this hop added, without rewriting prior stages:
 - Prior stage 712 left in place as provenance; stage 721 is append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
+- Parallel session holds from gaia-visualizer stages 725-727 noted.
 
 ## Chat kernel (session pin)
 
 Session switch is still only `infinity | hamiltonian | triangular | torus`.
 `default` shares the torus tube. It is not a fifth session case.
-Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`. Stage 710 holds the session allocation.
-Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`.
+Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`. Stage 710 holds the session allocation. Parallel stage 726 holds it.
+Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`. Parallel stage 725 holds hScale = major.
 Triangular y sector is `(idx % 3 - 1) * major * 0.5` and does not take `theta * 5`.
 Torus/default tube radius shared by x and z only. Y shared with infinity. Stage 709 holds the tube.
 Minor radius is `3 + toroidalWeave * 2`. Infinity y, triangular ripple, and the torus tube use it.
 Lemniscate denom stays `1 + sin(theta)^2`.
-Stage 710 holds session lerp; prior torus tube (709), etc.
+Stage 710 holds session lerp; prior torus tube (709), etc. Parallel phi external (727).
 
 ## Speedway
 
@@ -88,7 +89,7 @@ Declared operator rotation. One repo, then stop.
 3. hamiltonian-incursion — hop 720 closed @ 2026-10-18T23:14Z. Honored. Not re-touched. Named this seat.
 4. The-Hive — **721 this hop** (2026-10-19T00:23Z / 19:23 CDT)
 5. Cryptic-Heartbeat — next open seat
-6. gaia-visualizer — subsequent
+6. gaia-visualizer — subsequent (hop 727 compiled parallel)
 7. living-bibliography-continuity-engine — subsequent
 8. continuity-ledger-cycle — subsequent
 
@@ -97,7 +98,7 @@ Declared operator rotation. One repo, then stop.
 - utc: 2026-10-19T00:23Z
 - cdt: 2026-10-18 19:23 CDT
 - prior named seat: hamiltonian-incursion hop 720 @ 2026-10-18T23:14Z. Honored.
-- this hop: README waterfall receipt + env-check clarity; append-only stamp
+- this hop: README waterfall receipt + env-check clarity; append-only stamp; parallel notes from gaia-visualizer 727
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`, lint-docs still requires README, SECURITY.md, stamp, numeral)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: Cryptic-Heartbeat
