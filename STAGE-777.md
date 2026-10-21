@@ -6,20 +6,21 @@ Connecting chat re-pasted the complete `update(t)` for the geometric field. Pin 
 - session hash `beec41f1`. Living hash `7cd81012`.
 - Final interpolation:
   this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);
-- Alpha is the literal 0.05. Allocates a new Vector3 each call. Does not take gravityPull, idx, toroidalWeave, or t into the alpha.
+- Allocates a fresh THREE.Vector3(x, y, z) each call and lerps with literal alpha 0.05. No reuse of a cached vector in the paste.
 - Paste not rewritten. No secrets.
-- Prior connecting: torus/default (776).
+- Prior connecting: torus/default tube (776).
 
 ## Enhancement this hop
-Connecting pin for the smooth interpolation to the geometric target. Holds the fixed-rate lerp and per-frame allocation without rewrite.
+Connecting pin for the position lerp. Holds the per-frame Vector3 allocation and the literal 0.05 alpha without rewrite.
 
 - lerp(new THREE.Vector3(x, y, z), 0.05)
-- alpha literal 0.05 unread by state or idx
+- fresh allocation each call
+- literal alpha
 - paste not rewritten
 
 ## Compiled next stages
-1. 778 — hold phi as external driver unread inside paste assignment (used only in torus/infinity y).
-2. 779 — hold switch(targetState.geometry) as sole case dispatch with default torus.
+1. 778 — hold phi as external driver unread inside paste assignment.
+2. 779 — hold theta increment (0.01 + this.idx * 0.002) * state.gravityPull.
 
 Numeral 137451921129154222.
 Connecting: gaia-visualizer stage 777 advanced.
