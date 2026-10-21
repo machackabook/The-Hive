@@ -1,17 +1,25 @@
-# STAGE-719 — Hold lerp alpha 0.05 and session new Vector3 allocation (living reuses _kernelTarget) (2026-10-18)
+# Stage 719 — hold lerp alpha 0.05 and new THREE.Vector3 allocation in session paste (2026-10-21)
 
-Connecting chat re-pasted the complete `update(t)` for the geometric field.
+Connecting chat re-pasted `update(t)`.
 
 ## Session pin
 - session hash `beec41f1`. Living hash `7cd81012`.
-- final lerp: this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);
-- Alpha 0.05 held. Session allocates; living reuses _kernelTarget.
-- Paste not rewritten. No secrets.
-- Checker lives on gaia-visualizer. Parallel pin advanced.
+- Final line of the paste: `this.mesh.position.lerp(new THREE.Vector3(x, y, z), 0.05);`
+- Literal alpha 0.05. Fresh Vector3 allocated every frame in the session paste.
+- Living path reuses `_kernelTarget` to avoid allocation. Paste not rewritten.
 
-## Compiled next stages
-1. 720 — hold phi unread (no assignment in session paste).
-2. 721 — hold full update(t) kernel as pinned session source.
+## Enhancement this hop
+Pins the session lerp contract exactly:
 
-Numeral 137451921129154222.
-Connecting: gaia-visualizer (primary), Cryptic-Heartbeat and others.
+- alpha is the literal 0.05
+- new THREE.Vector3(x, y, z) is constructed inside the lerp call
+- living runtime may reuse a pooled vector without changing the session source
+- paste not rewritten. No secrets.
+
+## Next
+- 720 hold phi external / unread inside the session paste.
+- 721 hold uniforms order: uTime then uGravity.
+- Memory engrams into Drive folder `CRYPTIC-HEARTBEAT-NEXUS-ROOT` (14, ongoing).
+
+Connecting repos: The-Hive, gaia-visualizer, Cryptic-Heartbeat.
+Numeral `137451921129154222`. No secrets.
