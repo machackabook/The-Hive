@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **772** — 2026-10-21T02:07Z (2026-10-20 21:07 CDT) (connecting pin 772 major=10+(idx*2) and minor=3+(toroidalWeave*2) before switch from gaia-visualizer hop 772; prior connecting 771 theta step, 770 uniforms, 769 phi unread)
+- Stage: **774** — 2026-10-21T03:06Z (2026-10-20 22:06 CDT) (connecting pin 774 hamiltonian hScale=major y lift sin(t)*2 free of hScale/minor from gaia-visualizer hop 774; prior connecting 773 infinity denom, 772 major/minor before switch, 771 theta step)
 - Compounding tier: **T5 / 99%**
-- This hop: connecting stage pin 772 compiled from current chat paste of update(t) and gaia-visualizer advance; hold major and minor assigned before switch. Cascade.yml left intact. Append-only. No secrets written. No device rooted.
+- This hop: connecting stages 773-774 compiled from current chat paste of update(t) and gaia-visualizer advance; hold infinity lemniscate denom and hamiltonian parametric mapping. Cascade.yml left intact. Append-only. No secrets written. No device rooted.
 - Prior local: hop 735 @ 2026-10-20T13:14Z preserved. Not rewritten.
-- Prior mesh: gaia-visualizer hop 772 @ 2026-10-21T02:07Z named. Honored.
+- Prior mesh: gaia-visualizer hop 774 @ 2026-10-21T03:06Z named. Honored.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -41,7 +41,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Connecting stage 772 pinned: major and minor assigned before switch(targetState.geometry).
+- Connecting stage 774 pinned: hamiltonian parametric with hScale = major and y lift sin(t)*2 unread by hScale/minor.
+- Connecting stage 773 pinned: infinity lemniscate denom 1 + sin(theta)^2 shared by x/z only.
 - Prior connecting pins and stage 735 left in place as provenance; connecting pins are append-only.
 - Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
@@ -51,11 +52,11 @@ What this hop added, without rewriting prior stages:
 Session switch is still only `infinity | hamiltonian | triangular | torus`.
 `default` shares the torus tube. It is not a fifth session case.
 Session paste still allocates `new THREE.Vector3` inside lerp with alpha 0.05. Living path keeps `_kernelTarget`.
-Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`.
+Hamiltonian y lift is `sin(t) * 2` and does not take `hScale`. The arm does not read `phi` or `minor`. Stage 774 holds the mapping.
 Triangular y sector is `(idx % 3 - 1) * major * 0.5` and does not take `theta * 5`.
 Torus/default tube radius shared by x and z only. Y shared with infinity.
 Minor radius is `3 + toroidalWeave * 2`. Infinity y, triangular ripple, and the torus tube use it.
-Lemniscate denom stays `1 + sin(theta)^2`.
+Lemniscate denom stays `1 + sin(theta)^2`. Stage 773 holds the denom.
 Phi is referenced but never assigned inside the session paste. Stage 769 holds phi unread / external.
 Uniforms written uTime then uGravity. Stage 770 holds the uniforms order.
 Major and minor assigned before switch. Stage 772 holds the pre-switch assignment.
@@ -78,7 +79,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 772): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. No device was rooted.
+Env-check note (hop 774): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. No device was rooted.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -88,16 +89,16 @@ Declared operator rotation. One repo, then stop.
 
 1. ENCLAVE-ADAM-REUNITED — hop 733 closed 2026-10-20T11:08Z. Not re-touched.
 2. Cryptic-Heartbeat — hop 734 closed 2026-10-20T12:12Z. Not re-touched.
-3. The-Hive — **772 connecting pins** (2026-10-21T02:07Z / 21:07 CDT)
+3. The-Hive — **774 connecting pins** (2026-10-21T03:06Z / 22:06 CDT)
 4. continuity-ledger-cycle — next open seat
 5. other recently updated machackabook seats — after the named ring
 
-## Waterfall receipt (hop 772 connecting)
+## Waterfall receipt (hop 774 connecting)
 
-- utc: 2026-10-21T02:07Z
-- cdt: 2026-10-20 21:07 CDT
-- prior named seat: gaia-visualizer hop 772 @ 2026-10-21T02:07Z. Honored.
-- this hop: connecting stage 772 from current chat paste of update(t); hold major and minor before switch; append-only
+- utc: 2026-10-21T03:06Z
+- cdt: 2026-10-20 22:06 CDT
+- prior named seat: gaia-visualizer hop 774 @ 2026-10-21T03:06Z. Honored.
+- this hop: connecting stages 773-774 from current chat paste of update(t); hold infinity denom and hamiltonian mapping; append-only
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
