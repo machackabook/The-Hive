@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **803** — 2026-10-22T20:12Z (2026-10-22 15:12 CDT)
+- Stage: **804** — 2026-10-22T21:15Z (2026-10-22 16:15 CDT)
 - Compounding tier: **T5 / 99%**
-- This hop: waterfall realigned after Cryptic-Heartbeat hop 802 (2026-10-22T20:07Z). Append-only stamp advanced to hop 803. README refreshed for clarity. Cascade.yml left intact. No secrets written. No device rooted.
-- Prior local: hop 797 @ 2026-10-22T16:11Z preserved. Not rewritten.
-- Prior mesh: Cryptic-Heartbeat hop 802 @ 2026-10-22T20:07Z named. Honored. Not re-touched.
+- This hop: hold switch(targetState.geometry) sole four-case dispatch in parallel with gaia-visualizer 798. Append-only stamp advanced to hop 804. Cascade.yml left intact. No secrets written. No device rooted.
+- Prior local: hop 803 @ 2026-10-22T20:12Z preserved. Not rewritten.
+- Prior mesh: gaia-visualizer hop 798 @ 2026-10-22T21:10Z named. Honored. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle.
 - Cascade: `.github/workflows/cascade.yml` kept healthy (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -41,9 +41,9 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Waterfall clock realigned: Cryptic-Heartbeat (hop 802) → The-Hive (this hop 803) → continuity-ledger-cycle next.
-- Stale stages left in place as provenance; stage 803 is append-only.
-- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`. Empty SHA, missing README, or absent numeral fails closed.
+- Session switch pinned as sole four-case dispatcher (STAGE-804.md).
+- Stale stages left in place as provenance; stage 804 is append-only.
+- Local verify path kept explicit: `scripts/env-check.sh` must exit 0 before `npx tsc --noEmit`.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
 ## Chat kernel (session pin)
@@ -59,7 +59,7 @@ Lemniscate denom stays `1 + sin(theta)^2`. Stage 773 holds the denom.
 Phi is referenced but never assigned inside the session paste. Stage 769 holds phi unread / external.
 Uniforms written uTime then uGravity. Stage 770 holds the uniforms order.
 Major and minor assigned before switch. Stage 783 holds the pre-switch assignment.
-Paste not rewritten.
+Switch is sole four-case dispatch. Stage 804 holds the switch. Paste not rewritten.
 
 ## Speedway
 
@@ -78,7 +78,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 803): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. No device was rooted.
+Env-check note (hop 804): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. No device was rooted.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -88,19 +88,19 @@ Declared operator rotation. One repo, then stop.
 
 1. ENCLAVE-ADAM-REUNITED — hop 801 closed 2026-10-22T19:07Z. Not re-touched.
 2. Cryptic-Heartbeat — hop 802 closed 2026-10-22T20:07Z. Not re-touched.
-3. The-Hive — **803 this hop**
+3. The-Hive — **804 this hop**
 4. continuity-ledger-cycle — next
 5. continuity-engine-ssos — subsequent
 6. hamiltonian-incursion — subsequent
-7. gaia-visualizer — subsequent
+7. gaia-visualizer — hop 798 closed 2026-10-22T21:10Z. Not re-touched.
 8. living-bibliography-continuity-engine — subsequent
 
-## Waterfall receipt (hop 803)
+## Waterfall receipt (hop 804)
 
-- utc: 2026-10-22T20:12Z
-- cdt: 2026-10-22 15:12 CDT
-- prior named seat: Cryptic-Heartbeat hop 802 @ 2026-10-22T20:07Z. Honored.
-- this hop: README waterfall refresh + append-only stamp advance to 803; cascade left intact
+- utc: 2026-10-22T21:15Z
+- cdt: 2026-10-22 16:15 CDT
+- prior named seat: gaia-visualizer hop 798 @ 2026-10-22T21:10Z. Honored.
+- this hop: hold switch sole four-case (STAGE-804.md + stamp); cascade left intact
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
