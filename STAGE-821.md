@@ -1,16 +1,14 @@
-# Stage 821 — mesh acknowledgment of gaia-visualizer hop 821 (2026-10-23 16:10 CDT)
+# Stage 821 — hold triangular floor snap and y sector free of theta*5 (2026-10-23)
 
-Connecting chat paste of `update(t)` advanced on gaia-visualizer.
+Connecting chat re-pasted the exact `update(t)` kernel. Mirrored from gaia-visualizer hop 822.
 
-## Mesh pin
-- Sibling gaia-visualizer advanced to hop 821: triangular floor snap to 2π/3 and y sector (idx % 3 - 1) * major * 0.5 free of theta*5 held from session paste.
-- Full kernel remains the session source of truth across mesh. Paste not rewritten.
-- Prior local hop 820 preserved. Cascade left intact. No secrets.
+## Session pin
+- session hash `beec41f1`. Living hash `7cd81012`.
+- Triangular: tAngle=floor(theta/(2π/3))*(2π/3); x/z=major*cos/sin(tAngle)+minor*cos/sin(theta*5); y=(idx%3-1)*major*0.5 + sin(t)*minor.
+- Floor snap to 2π/3. Y sector free of theta*5.
+- Paste not rewritten. No secrets.
 
-## Compiled next stages
-1. Local 822 — align triangular floor and y sector pin if not already held.
-2. Mesh continue waterfall to continuity-ledger-cycle or next named.
-3. Hold uniforms order and major/minor pre-switch as invariant.
+## Next
+- 822: hold full kernel and lerp allocation.
 
-NUMERAL=137451921129154222
-Connecting: gaia-visualizer hop 821, Cryptic-Heartbeat, continuity-engine-ssos.
+Token: hop-821.The-Hive.137451921129154222
