@@ -1,5 +1,5 @@
-/** Stage 717 — session triangular floor snaps theta to 2π/3 and y sector free of theta*5. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 717;
+/** Stage 864 — hold lerp alpha remains literal 0.05; no modulation by gravityPull or toroidalWeave. Phi external and prior holds preserved. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 864;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -95,6 +95,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
   const sector = triangularSector();
   const snapHolds = sample.tAngle === Math.floor(Math.PI / sector) * sector;
   const invented = TRIANGULAR_FLOOR_EXTRAS.filter((name) => hasCase(text, name));
+  const lerpAlphaLiteral = /lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\)/.test(text);
   return {
     stage: TRIANGULAR_FLOOR_STAGE,
     session: TRIANGULAR_FLOOR_SESSION_HASH,
@@ -105,6 +106,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     usesTAngle,
     rippleOnRawTheta: ripple,
     yFreeOfTheta5,
+    lerpAlphaLiteral,
     sample,
     snapHolds,
     inventedCases: invented,
@@ -112,7 +114,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     extrasOffSession: true,
     pasteRewritten: false,
     secrets: false,
-    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0,
-    note: 'Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Living path already matches. Paste not rewritten.',
+    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral,
+    note: 'Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
   };
 }
