@@ -1,5 +1,5 @@
-/** Stage 885 — hold phi external binding (referenced, never assigned in paste). Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 885;
+/** Stage 890 — hold uniforms write order uTime then uGravity. Full kernel reaffirm held at 889. Phi external held at 885. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 890;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -99,6 +99,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
   const uniformsOrder = /this\.material\.uniforms\.uTime\.value = t;[\s\S]*?this\.material\.uniforms\.uGravity\.value = state\.gravityPull;/.test(text);
   const thetaStep = /this\.theta \+= \(0\.01 \+ this\.idx \* 0\.002\) \* state\.gravityPull;/.test(text);
   const phiExternal = /this\.phi/.test(text) && !/this\.phi\s*=/.test(text);
+  const fullKernel = /update\(t\) \{[\s\S]*this\.mesh\.position\.lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\);/.test(text);
   return {
     stage: TRIANGULAR_FLOOR_STAGE,
     session: TRIANGULAR_FLOOR_SESSION_HASH,
@@ -113,6 +114,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     uniformsOrder,
     thetaStep,
     phiExternal,
+    fullKernel,
     sample,
     snapHolds,
     inventedCases: invented,
@@ -120,7 +122,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     extrasOffSession: true,
     pasteRewritten: false,
     secrets: false,
-    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && phiExternal,
-    note: 'Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Uniforms uTime then uGravity. Phi external (referenced, never assigned in paste). Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
+    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && phiExternal && fullKernel,
+    note: 'Uniforms write order held: uTime then uGravity. Full kernel reaffirmed. Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Phi external (referenced, never assigned in paste). Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
   };
 }
