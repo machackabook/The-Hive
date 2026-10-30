@@ -1,5 +1,5 @@
-/** Stage 891 — hold torus/default tube (major + minor * cos(phi)) shared by x/z from current connecting chat paste of update(t). Uniforms order held at 890. Phi external held at 885. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 891;
+/** Stage 892 — hold phi external binding from current connecting chat paste of update(t). Torus/default tube held at 891. Uniforms order held at 890. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 892;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -125,6 +125,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && torusTube && phiExternal && fullKernel,
-    note: 'Torus/default tube (major + minor*cos(phi)) shared by x and z only; y shared with infinity. Uniforms write order held: uTime then uGravity. Full kernel reaffirmed. Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Phi external (referenced, never assigned in paste). Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
+    note: 'Phi external binding held (referenced, never assigned in paste). Torus/default tube (major + minor*cos(phi)) shared by x and z only; y shared with infinity. Uniforms write order held: uTime then uGravity. Full kernel reaffirmed. Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
   };
 }
