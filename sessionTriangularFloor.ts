@@ -1,5 +1,5 @@
-/** Stage 892 — hold phi external binding from current connecting chat paste of update(t). Torus/default tube held at 891. Uniforms order held at 890. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 892;
+/** Stage 978 — hold triangular floor snap to 2π/3 and y sector free of theta*5 from current connecting chat paste of update(t). Hamiltonian y lift free of hScale/minor held at 977. Infinity denom held at 976. Phi external binding held at 941. Torus/default tube held at 922. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 978;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -125,6 +125,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && torusTube && phiExternal && fullKernel,
-    note: 'Phi external binding held (referenced, never assigned in paste). Torus/default tube (major + minor*cos(phi)) shared by x and z only; y shared with infinity. Uniforms write order held: uTime then uGravity. Full kernel reaffirmed. Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
+    note: 'Triangular floor snap to 2π/3 and y sector free of theta*5 held from current connecting chat paste of update(t). Hamiltonian y lift free of hScale/minor held. Infinity denom shared by x/z only held. Phi external binding held (referenced, never assigned in paste). Torus/default tube (major + minor*cos(phi)) shared by x and z only; y shared with infinity. Uniforms write order held: uTime then uGravity. Full kernel reaffirmed. Session triangular floor snaps theta to 2π/3 before cos/sin of the lattice vertex. Raw theta*5 stays on the minor ripple (x/z only). Y sector free of theta*5. Theta step unread by switch. Lerp alpha literal 0.05 no modulation. Living path already matches. Paste not rewritten.',
   };
 }
