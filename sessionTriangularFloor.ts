@@ -1,5 +1,5 @@
-/** Stage 1053 — hold phi as external binding referenced but never assigned inside paste from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1053;
+/** Stage 1054 — hold theta step (0.01 + idx * 0.002) * gravityPull before major/minor from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1054;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -98,6 +98,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
   const lerpAlphaLiteral = /lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\)/.test(text);
   const uniformsOrder = /this\.material\.uniforms\.uTime\.value = t;[\s\S]*?this\.material\.uniforms\.uGravity\.value = state\.gravityPull;/.test(text);
   const thetaStep = /this\.theta \+= \(0\.01 \+ this\.idx \* 0\.002\) \* state\.gravityPull;/.test(text);
+  const thetaBeforeMajor = /this\.theta \+= \(0\.01 \+ this\.idx \* 0\.002\) \* state\.gravityPull;[\s\S]*?let major = 10 \+ \(this\.idx \* 2\);/.test(text);
   const torusTube = /x = \(major \+ minor \* Math\.cos\(this\.phi\)\) \* Math\.cos\(this\.theta\);[\s\S]*?z = \(major \+ minor \* Math\.cos\(this\.phi\)\) \* Math\.sin\(this\.theta\);/.test(text);
   const phiExternal = /this\.phi/.test(text) && !/this\.phi\s*=/.test(text);
   const fullKernel = /update\(t\) \{[\s\S]*this\.mesh\.position\.lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\);/.test(text);
@@ -114,6 +115,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     lerpAlphaLiteral,
     uniformsOrder,
     thetaStep,
+    thetaBeforeMajor,
     torusTube,
     phiExternal,
     fullKernel,
@@ -124,7 +126,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     extrasOffSession: true,
     pasteRewritten: false,
     secrets: false,
-    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && torusTube && phiExternal && fullKernel,
-    note: 'Phi external binding held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
+    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel,
+    note: 'Theta step (0.01 + idx * 0.002) * gravityPull held before major/minor from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
   };
 }
