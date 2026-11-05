@@ -1,5 +1,5 @@
-/** Stage 1054 — hold theta step (0.01 + idx * 0.002) * gravityPull before major/minor from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1054;
+/** Stage 1061 — hold major = 10 + (idx * 2); minor = 3 + (toroidalWeave * 2) placement before switch from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1061;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -102,6 +102,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
   const torusTube = /x = \(major \+ minor \* Math\.cos\(this\.phi\)\) \* Math\.cos\(this\.theta\);[\s\S]*?z = \(major \+ minor \* Math\.cos\(this\.phi\)\) \* Math\.sin\(this\.theta\);/.test(text);
   const phiExternal = /this\.phi/.test(text) && !/this\.phi\s*=/.test(text);
   const fullKernel = /update\(t\) \{[\s\S]*this\.mesh\.position\.lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\);/.test(text);
+  const majorMinorBeforeSwitch = /let major = 10 \+ \(this\.idx \* 2\);[\s\S]*?let minor = 3 \+ \(state\.toroidalWeave \* 2\);[\s\S]*?switch\(targetState\.geometry\)/.test(text);
   return {
     stage: TRIANGULAR_FLOOR_STAGE,
     session: TRIANGULAR_FLOOR_SESSION_HASH,
@@ -119,6 +120,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     torusTube,
     phiExternal,
     fullKernel,
+    majorMinorBeforeSwitch,
     sample,
     snapHolds,
     inventedCases: invented,
@@ -126,7 +128,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     extrasOffSession: true,
     pasteRewritten: false,
     secrets: false,
-    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel,
-    note: 'Theta step (0.01 + idx * 0.002) * gravityPull held before major/minor from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
+    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch,
+    note: 'Major/minor placement before switch held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
   };
 }
