@@ -1,5 +1,5 @@
-/** Stage 1135 — hold uniforms write order uTime then uGravity from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1135;
+/** Stage 1153 — hold major/minor before switch (reaffirm) from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1153;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -129,6 +129,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch,
-    note: 'Uniforms write order uTime then uGravity held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
+    note: 'Major/minor before switch held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
   };
 }
