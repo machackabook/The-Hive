@@ -1,5 +1,5 @@
-/** Stage 1159 — hold final lerp(new THREE.Vector3(x, y, z), 0.05) from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1159;
+/** Stage 1174 — hold triangular floor snap to 2π/3 with minor modulation and y sector free of theta*5 from current connecting chat paste. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1174;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -131,6 +131,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch && soleFourCase,
-    note: 'Final lerp(new THREE.Vector3(x, y, z), 0.05) held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
+    note: 'Triangular floor snap to 2π/3 with minor modulation and y sector free of theta*5 held from current connecting chat paste of update(t). Parallel stage advanced. Session paste remains untouched. Paste not rewritten.',
   };
 }
