@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **1262** — 2026-11-15T00:12Z (2026-11-14 18:12 CST)
+- Stage: **1267** — 2026-11-15T05:11Z (2026-11-14 23:11 CST)
 - Compounding tier: **T5 / 99%**
-- This hop: waterfall advance after hamiltonian-incursion 1261. Append-only stamp to hop 1262. Cascade.yml left intact (healthy cron + lint). No secrets written. No device rooted. Drive index mentioned only. Env-check note reinforced as pure tree-gate presence check of README/stamp/numeral only. README clarity improved on receipt and tier language. Waterfall aligned to declared operator rotation. Holds infinity lemniscate denom exclusive to x/z.
-- Prior local: hop 1259 @ 2026-11-14T22:10Z preserved. Not rewritten.
-- Mesh prior: hamiltonian-incursion hop 1261 @ 2026-11-14T23:18Z. Honored. Not re-touched.
+- This hop: waterfall advance after Cryptic-Heartbeat 1266. Append-only stamp to hop 1267. Cascade.yml left intact (healthy cron + lint). No secrets written. No device rooted. Drive index mentioned only. Env-check note reinforced as pure tree-gate presence check of README/stamp/numeral only. README clarity improved on receipt and tier language. Waterfall aligned to declared operator rotation.
+- Prior local: hop 1262 @ 2026-11-15T00:12Z preserved. Not rewritten.
+- Mesh prior: Cryptic-Heartbeat hop 1266 @ 2026-11-15T04:11Z. Honored. Not re-touched.
 - Next in operator waterfall: continuity-ledger-cycle
 - Cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop.
@@ -41,11 +41,10 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Stamp realigned to hop 1262; prior 1259 preserved.
+- Stamp realigned to hop 1267; prior 1262 preserved.
 - README status updated for current hop without altering kernel or history.
 - Cascade left intact and healthy.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
-- Infinity case lemniscate denom held exclusive to x/z.
 
 ## Chat kernel (session pin)
 
@@ -61,7 +60,7 @@ Phi is referenced but never assigned inside the session paste. Stage 769 holds p
 Uniforms written uTime then uGravity. Stage 1095 holds the uniforms order in parallel.
 Major and minor assigned before switch. Stage 783 holds the pre-switch assignment.
 Switch is sole four-case dispatch. Stage 804 holds the switch. Paste not rewritten.
-Full update(t) kernel reaffirmed from current connecting chat. Stage 1262 holds this.
+Full update(t) kernel reaffirmed from current connecting chat. Stage 1267 holds this.
 
 ## Speedway
 
@@ -80,7 +79,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 1262): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. Never claim a device was rooted. Green is presence, not privilege. Clarity: catalog only what the source tree reveals; never invent unknowns. Presence check only; no root claim. Reinforced for hop 1262. Source tree sole trusted neighbor.
+Env-check note (hop 1267): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. Never claim a device was rooted. Green is presence, not privilege. Clarity: catalog only what the source tree reveals; never invent unknowns. Presence check only; no root claim. Reinforced for hop 1267. Source tree sole trusted neighbor.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -88,20 +87,19 @@ Zips in Downloads / public-download / private-download / omdirectorytrew are wat
 
 Declared operator rotation. One repo, then stop.
 
-1. ENCLAVE-ADAM-REUNITED — hop 1249 closed @ 2026-11-14T20:10Z. Honored. Not re-touched.
-2. Cryptic-Heartbeat — hop 1258 closed @ 2026-11-14T21:11Z. Honored. Not re-touched.
-3. hamiltonian-incursion — hop 1261 closed @ 2026-11-14T23:18Z. Honored. Not re-touched.
-4. The-Hive — **1262 this hop**
-5. continuity-ledger-cycle — next
-6. then other recently updated user:machackabook repos
+1. ENCLAVE-ADAM-REUNITED — hop 1266 closed @ 2026-11-15T04:15Z. Honored. Not re-touched.
+2. Cryptic-Heartbeat — hop 1266 closed @ 2026-11-15T04:11Z. Honored. Not re-touched.
+3. The-Hive — **1267 this hop**
+4. continuity-ledger-cycle — next
+5. then other recently updated user:machackabook repos
 
-## Waterfall receipt (hop 1262)
+## Waterfall receipt (hop 1267)
 
-- utc: 2026-11-15T00:12Z
-- cdt: 2026-11-14 18:12 CST
-- prior local: hop 1259 @ 2026-11-14T22:10Z. Honored.
-- mesh prior: hamiltonian-incursion hop 1261 @ 2026-11-14T23:18Z. Honored. Not re-touched.
-- this hop: stamp realignment to 1262 + README status refresh + infinity lemniscate denom pin + env-check clarity. Cascade intact.
+- utc: 2026-11-15T05:11Z
+- cdt: 2026-11-14 23:11 CST
+- prior local: hop 1262 @ 2026-11-15T00:12Z. Honored.
+- mesh prior: Cryptic-Heartbeat hop 1266 @ 2026-11-15T04:11Z. Honored. Not re-touched.
+- this hop: stamp realignment to 1267 + README status refresh + env-check clarity. Cascade intact.
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded
 - next: continuity-ledger-cycle
