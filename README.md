@@ -11,11 +11,11 @@ Operating sits in the middle. Team Enhance hops one repo per run. Equalizer form
 - Language: TypeScript
 - Numeral: `137451921129154222`
 - Team: Enhance / Continuity Engine / Hamiltonian pipe / sSoS Operating
-- Stage: **1364** — 2026-11-24T21:15Z (seek next unknown in geometric field from connecting chat paste of update(t))
+- Stage: **1367** — 2026-12-02T16:19Z (parallel full kernel re-confirmation from connecting chat paste of update(t). Aligns with gaia-visualizer STAGE-1450. Session four-case intact.)
 - Compounding tier: **T5 / 99%**
-- This hop: waterfall advance after prior 1363. Append-only stamp to hop 1364. Cascade.yml left intact (healthy cron + lint). No secrets written. No device rooted. Drive index mentioned only. Env-check note reinforced as pure tree-gate presence check of README/stamp/numeral only. README clarity maintained on receipt and tier language. Waterfall aligned to declared operator rotation: ENCLAVE-ADAM-REUNITED → Cryptic-Heartbeat → The-Hive → continuity-ledger-cycle.
-- Prior local: hop 1363 @ 2026-11-24T18:12Z preserved. Not rewritten.
-- Mesh prior: Cryptic-Heartbeat hop 1301 @ 2026-11-24T17:20Z. Honored. Not re-touched. ENCLAVE-ADAM-REUNITED hop 1296 @ 2026-11-24T15:19Z. Honored. Parallel: gaia-visualizer STAGE-1397, hamiltonian-incursion STAGE-1384.
+- This hop: parallel stamp advance to 1367. Full geometric kernel re-confirmed matching current paste (lemniscate, hamiltonian parametric, triangular lattice, torus tube). Session paste remains four-case. Cascade.yml left intact. No secrets written. No device rooted. Drive index mentioned only. Env-check note reinforced as pure tree-gate. Waterfall aligned: next continuity-ledger-cycle.
+- Prior local: hop 1364 @ 2026-11-24T21:15Z preserved. Not rewritten. Parallel stages 1365/1366 honored.
+- Mesh prior: Cryptic-Heartbeat hop 1301. Honored. Parallel: gaia-visualizer STAGE-1450 (helix living), hamiltonian-incursion STAGE-1428.
 - Next in operator waterfall: continuity-ledger-cycle
 - Cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`, lint-docs requires README, SECURITY.md, stamp, numeral, no obvious secret files). Not rewritten this hop.
 - Drive mesh: GitHub remains the versioned singularity. Cloud index is Drive folder `CONTINUUM-ENCLAVE-137451921129154222` (id `1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU`). Mention only. Do not upload binaries from this hop. Google Drive enhance/advance loops FULL STOP.
@@ -42,8 +42,8 @@ Current score for this surface: **99% (T5)**.
 
 What this hop added, without rewriting prior stages:
 
-- Stamp advance to 1364 holds the kernel.
-- README status updated for current hop without altering kernel or history.
+- Stamp advance to 1367 holds the full kernel from current paste.
+- README status updated for parallel hop without altering kernel or history.
 - Cascade left intact and healthy.
 - Unknowns kept unknown: pair-code, Tailscale auth key, device voiceprint, SD mount path. Not invented.
 
@@ -62,7 +62,7 @@ Uniforms written uTime then uGravity. Stage 1350 holds the uniforms order in par
 Theta step is (0.01 + idx * 0.002) * gravityPull. Stage 1351 holds the theta increment.
 Major and minor assigned before switch. Stage 783 holds the pre-switch assignment.
 Switch is sole four-case dispatch. Stage 804 holds the switch. Paste not rewritten.
-Full update(t) kernel reaffirmed from current connecting chat. Stage 1349 holds this. Stage 1358 holds parallel confirmation. STAGE-1361-parallel holds current. Stage 1364 holds this hop.
+Full update(t) kernel reaffirmed from current connecting chat. Stage 1349 holds this. Stage 1358 holds parallel confirmation. STAGE-1361-parallel holds current. Stage 1364 holds prior. Stage 1367 holds this hop.
 
 ## Speedway
 
@@ -81,7 +81,7 @@ npx tsc --noEmit
 
 `scripts/env-check.sh` is the gate. It fails closed on empty SHA or a missing README. Run it before install. Do not skip it because the tree looks fine. If the script is absent, treat that as a failed gate and do not invent a substitute in CI.
 
-Env-check note (hop 1364): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. Never claim a device was rooted. Green is presence, not privilege. Clarity: catalog only what the source tree reveals; never invent unknowns. Presence check only; no root claim. Reinforced for hop 1364. Source tree sole trusted neighbor.
+Env-check note (hop 1367): a zero exit means README, stamp, and numeral are present in the tree. It does not mean a device was rooted, a Tailscale key is valid, or an ADB pair code was accepted. Do not commit `.env`, Tailscale auth keys, or ADB pair codes. A found key is a stop, not a stamp. Missing keys are the correct state. This hop does not probe wireless debugging and does not open a Tailscale socket. Never claim a device was rooted. Green is presence, not privilege. Clarity: catalog only what the source tree reveals; never invent unknowns. Presence check only; no root claim. Reinforced for hop 1367. Source tree sole trusted neighbor.
 
 Zips in Downloads / public-download / private-download / omdirectorytrew are watched locally only. Unpack is dry-run first. CI never unpacks operator archives. Tailscale keys and ADB pair codes stay off this tree.
 
@@ -91,19 +91,19 @@ Declared operator rotation. One repo, then stop.
 
 1. ENCLAVE-ADAM-REUNITED — hop closed (1296). Honored. Not re-touched.
 2. Cryptic-Heartbeat — hop closed (1301). Honored. Not re-touched.
-3. The-Hive — **1364 this hop**
+3. The-Hive — **1367 this hop (parallel)**
 4. continuity-ledger-cycle — next
 5. hamiltonian-incursion — subsequent
-6. gaia-visualizer — subsequent
+6. gaia-visualizer — subsequent (1450 active)
 7. then other recently updated user:machackabook repos
 
-## Waterfall receipt (hop 1364)
+## Waterfall receipt (hop 1367)
 
-- utc: 2026-11-24T21:15Z
-- cdt: 2026-11-24 15:15 CST
-- prior local: hop 1363 @ 2026-11-24T18:12Z. Honored.
-- mesh prior: Cryptic-Heartbeat hop 1301 @ 2026-11-24T17:20Z. Honored. Not re-touched. Parallel gaia-visualizer 1397, hamiltonian-incursion 1384.
-- this hop: stamp advance to 1364 + README status refresh + env-check clarity. Cascade intact.
+- utc: 2026-12-02T16:19Z
+- cdt: 2026-12-02 10:19 CST
+- prior local: hop 1364 @ 2026-11-24T21:15Z. Honored.
+- mesh prior: Cryptic-Heartbeat hop 1301. Honored. Parallel gaia-visualizer 1450, hamiltonian-incursion 1428.
+- this hop: stamp advance to 1367 + README status refresh + full kernel re-confirmation. Cascade intact.
 - cascade: `.github/workflows/cascade.yml` left intact (cron `17 * * * *`, `contents: read`)
 - cloud index mention only: CONTINUUM-ENCLAVE-137451921129154222 (id 1Ohp6ZMX02NvFayJfivgXbP4PUMztYUvU); no binaries uploaded. Drive loops FULL STOP.
 - next: continuity-ledger-cycle
