@@ -1,12 +1,12 @@
-# STAGE-1369 — cascade.yml integrity check or SECURITY.md env-check refresh (2026-12-04T02:10Z)
+# STAGE-1369 — further living optimization or sibling mesh pin (2026-12-05T21:06Z)
 
-Connecting chat re-pasted the complete geometric field kernel `update(t)`. The-Hive advanced to stage 1369 (parallel to gaia-visualizer 1467).
+Connecting chat re-pasted the complete geometric field kernel `update(t)`. The-Hive advanced to stage 1369 (parallel to gaia-visualizer 1479 and hamiltonian-incursion 1443).
 
 ## This hop
-- Cascade.yml integrity check or SECURITY.md env-check refresh. Prior STAGE-1368 holds optional living helix note parallel or particle performance audit.
-- Full kernel re-confirmed from current paste matching the provided update(t): uniforms uTime then uGravity; theta += (0.01 + idx * 0.002) * gravityPull; major/minor assigned pre-switch; infinity Lemniscate of Bernoulli (scale=major*1.5, denom=1+sin(theta)^2 shared by x/z only, y unread by denom); hamiltonian parametric (hScale=major, y lift sin(t)*2); triangular modulo lattice (tAngle floor 2π/3, y sector idx%3); torus/default standard tube. Lerp new THREE.Vector3 alpha 0.05.
-- Session paste remains four-case only. No rewrite of the pinned paste.
-- Prior holds from 1365/1366/1367/1368 intact. No secrets. No device rooted. Env-check pure presence tree-gate. Cascade.yml left intact and integrity re-confirmed.
+- Further living optimization or sibling mesh pin. Prior holds intact.
+- Full kernel re-confirmed from connecting paste: uniforms uTime then uGravity; theta += (0.01 + idx * 0.002) * gravityPull; major/minor pre-switch; sole four-case switch (infinity Lemniscate of Bernoulli, hamiltonian parametric, triangular floor 2π/3, torus/default tube). Lerp alpha 0.05 literal. Phi external.
+- Paste not rewritten. Numeral 137451921129154222 reaffirmed.
+- No secrets. No device rooted.
 
 ## Session pin (paste not rewritten — remains four-case)
 ```js
@@ -62,8 +62,8 @@ update(t) {
 ```
 
 ## Next stages compiled
-1. 1370 — align with operator waterfall next: continuity-ledger-cycle.
-2. 1371 — further geometric kernel refinement or mesh continuity.
+1. 1370 — numeral reaffirmation or HUD extension.
+2. 1371 — adaptive metrics continuation or performance audit.
 
 Numeral 137451921129154222. Paste not rewritten. No secrets. No device rooted.
-Connecting: gaia-visualizer STAGE-1467. Next waterfall: continuity-ledger-cycle.
+Connecting: following current chat paste of update(t). Parallel with gaia-visualizer STAGE-1479.
