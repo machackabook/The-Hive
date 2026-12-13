@@ -1,5 +1,5 @@
-/** Stage 1387 — hold full geometric field kernel from current connecting chat paste. Parallel pin with gaia-visualizer STAGE-1521. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1387;
+/** Stage 1397 — hold full geometric field kernel from current connecting chat paste. Parallel pin with gaia-visualizer STAGE-1549. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1397;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -131,6 +131,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch && soleFourCase,
-    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1387. Parallel with gaia-visualizer STAGE-1521. Session paste remains untouched. Paste not rewritten.',
+    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1397. Parallel with gaia-visualizer STAGE-1549. Session paste remains untouched. Paste not rewritten.',
   };
 }
