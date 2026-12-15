@@ -1,0 +1,29 @@
+{
+  "schema": "GAIA_PROJECT_MEMORY_BINDING_V1",
+  "project": "machackabook/The-Hive",
+  "fabric_authority": "machackabook/NEXUS-SENTINEL-LEDGER",
+  "role": "agent collaboration and task coordination",
+  "mode": "local-first",
+  "default_read": "deny",
+  "default_write": "local-only",
+  "raw_chat_ingestion": false,
+  "allowed_event_types": [
+    "agent.task.receipt",
+    "agent.decision.summary"
+  ],
+  "consumes_only": [
+    "approved.knowledge.card",
+    "project.status"
+  ],
+  "promotion_requires": [
+    "source_reference",
+    "revision_or_commit_sha",
+    "integrity_receipt",
+    "human_or_adam_validation"
+  ],
+  "transport": {
+    "enabled": false,
+    "endpoint_env": "GAIA_MEMORY_FABRIC_ENDPOINT",
+    "credential_env": "GAIA_MEMORY_FABRIC_TOKEN"
+  }
+}
