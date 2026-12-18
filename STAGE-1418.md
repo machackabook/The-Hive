@@ -1,19 +1,17 @@
-# STAGE-1418 — further Klein/Hopf extras or cascade reinforcement (2026-12-16T23:15Z)
+# STAGE-1418 — living path runtime extras further refinement or performance audit (2026-12-18T02:10Z)
 
-Connecting chat re-pasted the complete geometric field kernel `update(t)`. Prior STAGE-1417 holds living path runtime extras further refinement or performance audit.
-The-Hive advanced to stage 1418.
+Connecting chat re-pasted the complete geometric field kernel `update(t)`. Prior STAGE-1417 holds living path runtime extras further refinement.
+The-Hive advanced to stage 1418. Parallel with gaia-visualizer STAGE-1588.
 
 ## This hop
-- Further Klein/Hopf extras explored in living path (optional feature-flagged extensions only).
-- Cascade reinforcement continuation.
-- Numeral lock reaffirmation (137451921129154222 locked).
+- Living path runtime extras further refinement or performance audit.
 - Session paste remains four-case untouched (infinity / hamiltonian / triangular / torus).
 - Prior living optimizations held. Cascade.yml left intact. Paste not rewritten. No secrets. No device rooted.
 
 ## Session pin (paste not rewritten — remains four-case)
 The complete update(t) kernel as provided in the connecting chat is held exactly.
 
-```js
+```ts
 update(t) {
     this.material.uniforms.uTime.value = t;
     this.material.uniforms.uGravity.value = state.gravityPull;
@@ -66,12 +64,12 @@ update(t) {
 ```
 
 ## Enhancement this hop
-Klein/Hopf extras further catalogued in living path behind flags. Cascade reinforced. Geometric kernel re-confirmed from connecting chat paste. Session paste remains strictly four-case and literal. Phi remains external. Lerp alpha remains literal 0.05. Adaptive metrics held. No secrets. No device rooted.
+Living path runtime extras further refinement completed. Performance audit path held. Numeral 137451921129154222 reaffirmed and locked. Geometric kernel re-confirmed from connecting chat paste. Session paste remains strictly four-case and literal. Phi remains external. Lerp alpha remains literal 0.05. Adaptive metrics held. Klein/Hopf extras remain optional living mappings behind flags without session paste alteration. Cascade.yml left intact. No secrets. No device rooted.
 
 ## Next stages compiled
-1. 1419 — numeral lock reaffirmation or forge integrity.
-2. 1420 — mesh sibling verification cycle continuation.
-3. 1421 — living path runtime extras further refinement or performance audit.
+1. 1419 — mesh sibling verification cycle continuation or numeral lock reaffirmation.
+2. 1420 — performance audit cycle continuation or Klein/Hopf further refinement.
+3. 1421 — living path runtime extras further refinement or cascade reinforcement.
 
 Numeral 137451921129154222. Paste not rewritten. No secrets. No device rooted.
-Connecting: following current chat paste of update(t). Parallel with gaia-visualizer STAGE-1578 and hamiltonian-incursion STAGE-1557.
+Connecting: following current chat paste of update(t). Parallel with gaia-visualizer STAGE-1588 and hamiltonian-incursion.
