@@ -1,5 +1,5 @@
-/** Stage 1661 — hold full geometric field kernel from current connecting chat paste. Parallel pin with sibling repos. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1661;
+/** Stage 1662 — hold hamiltonian parametric free of minor; y lift free of hScale/minor on the additive. Parallel pin with sibling repos. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1662;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
 export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
@@ -104,6 +104,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
   const fullKernel = /update\(t\) \{[\s\S]*this\.mesh\.position\.lerp\(new THREE\.Vector3\(x, y, z\), 0\.05\);/.test(text);
   const majorMinorBeforeSwitch = /let major = 10 \+ \(this\.idx \* 2\);[\s\S]*?let minor = 3 \+ \(state\.toroidalWeave \* 2\);[\s\S]*?switch\(targetState\.geometry\)/.test(text);
   const soleFourCase = /switch\(targetState\.geometry\)/.test(text) && hasCase(text, 'infinity') && hasCase(text, 'hamiltonian') && hasCase(text, 'triangular') && (hasCase(text, 'torus') || text.includes('default:')) && invented.length === 0;
+  const hamiltonianLiftFree = /y = hScale \* Math\.sin\(this\.theta \* 3\) \+ \(Math\.sin\(t\) \* 2\);/.test(text);
   return {
     stage: TRIANGULAR_FLOOR_STAGE,
     session: TRIANGULAR_FLOOR_SESSION_HASH,
@@ -123,6 +124,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     fullKernel,
     majorMinorBeforeSwitch,
     soleFourCase,
+    hamiltonianLiftFree,
     sample,
     snapHolds,
     inventedCases: invented,
@@ -130,7 +132,7 @@ export function noteSessionTriangularFloor(source?: string | null) {
     extrasOffSession: true,
     pasteRewritten: false,
     secrets: false,
-    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch && soleFourCase,
-    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1661. Parallel with sibling repos. Session paste remains untouched. Paste not rewritten.',
+    ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch && soleFourCase && hamiltonianLiftFree,
+    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1662. Parallel with sibling repos. Session paste remains untouched. Paste not rewritten.',
   };
 }
