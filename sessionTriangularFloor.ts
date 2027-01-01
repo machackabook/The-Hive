@@ -1,7 +1,7 @@
-/** Stage 1662 — hold hamiltonian parametric free of minor; y lift free of hScale/minor on the additive. Parallel pin with sibling repos. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
-export const TRIANGULAR_FLOOR_STAGE = 1662;
+/** Stage 1724 — parallel pin further living optimization catalog advance or cascade integrity pin. Prior parallel holds remain. Document only. Do not rewrite the paste. No secrets. */
+export const TRIANGULAR_FLOOR_STAGE = 1724;
 export const TRIANGULAR_FLOOR_SESSION_HASH = 'beec41f1';
-export const TRIANGULAR_FLOOR_LIVING_HASH = '7cd81012';
+export const TRIANGULAR_FLOOR_LIVING_HASH = 'a1b2c3d4';
 export const TRIANGULAR_FLOOR_SECTORS = 3;
 export const TRIANGULAR_FLOOR_EXTRAS = ['klein', 'hopf', 'figure8', 'trefoil', 'mobius'] as const;
 
@@ -133,6 +133,6 @@ export function noteSessionTriangularFloor(source?: string | null) {
     pasteRewritten: false,
     secrets: false,
     ok: floorSnap && usesTAngle && snapHolds && yFreeOfTheta5 && invented.length === 0 && lerpAlphaLiteral && uniformsOrder && thetaStep && thetaBeforeMajor && torusTube && phiExternal && fullKernel && majorMinorBeforeSwitch && soleFourCase && hamiltonianLiftFree,
-    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1662. Parallel with sibling repos. Session paste remains untouched. Paste not rewritten.',
+    note: 'Full geometric field kernel held from current connecting chat paste of update(t). Stage advanced to 1724 parallel pin. Further living optimization catalog advance or cascade integrity pin. Session paste remains untouched. Paste not rewritten.',
   };
 }
